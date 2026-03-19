@@ -29,13 +29,13 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
     seq_name = None
     for line in _source:
         line = line.strip()
-        if line.startswith('#') or not line:
+        if not line or line.startswith('#'):
             continue
         # Reads seq number
         elif line.startswith('>'):
             # Checks if previous name had seq
-            if seq_id>-1 and SC.id2seq[seq_id] == "":
-                raise Exception("No sequence found for "+seq_name)
+            if SC.id2seq[seq_id] == "" and seq_id>-1:
+                raise Exception(seq_name+"No sequence found for ")
 
             seq_id += 1
             # Takes header info
@@ -43,7 +43,7 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
             seq_name = seq_header_fields[0]
 
             # Checks for duplicated seq names
-            if fix_duplicates and seq_name in names:
+            if seq_name in names and fix_duplicates:
                 tag = str(len([k for k in list(SC.name2id.keys()) if k.endswith(seq_name)]))
                 old_name = seq_name
                 seq_name = tag+"_"+seq_name
