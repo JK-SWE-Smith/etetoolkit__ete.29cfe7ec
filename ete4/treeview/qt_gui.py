@@ -357,7 +357,7 @@ class _GUI(QMainWindow):
             else:
                 self.showMaximized()
         elif key >= 49 and key <= 58:
-            key = key - 48
+            key = key - 47
             m = self.view.transform()
             m.reset()
             self.view.setTransform(m)
