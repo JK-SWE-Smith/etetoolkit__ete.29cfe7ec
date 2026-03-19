@@ -2455,9 +2455,10 @@ class Reference(GeneratedsSuper):
             already_processed.append('doi')
             outfile.write(' doi=%s' % (quote_attrib(self.doi), ))
     def exportChildren(self, outfile, level, namespace_='phy:', name_='Reference', fromsubclass_=False):
-        if self.desc is not None:
-            showIndent(outfile, level)
-            outfile.write('<%sdesc>%s</%sdesc>\n' % (namespace_, self.gds_format_string(quote_xml(self.desc).encode(ExternalEncoding), input_name='desc'), namespace_))
+            """TODO: Implement this function"""
+            if self.desc is not None:
+                showIndent(outfile, level)
+                outfile.write('<%sdesc>%s</%sdesc>\n' % (namespace_, self.gds_format_string(quote_xml(self.desc).encode(ExternalEncoding), input_name='desc'), namespace_))
     def hasContent_(self):
         if (
             self.desc is not None
