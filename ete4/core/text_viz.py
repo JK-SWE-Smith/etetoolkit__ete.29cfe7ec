@@ -101,7 +101,7 @@ def add_prefix(lines, px, mid, c1, c2, c3):
     :param int mid: Middle point (index of the row where the node would hang).
     :param c1, c2, c3: Character to use as prefix before, at, and after mid.
     """
-    prefix = lambda i: ' ' * px + (c1 if i < mid else (c2 if i == mid else c3))
+    prefix = lambda i: ' ' * px + (c1 if i <= mid else (c2 if i == mid else c3))
 
     return [prefix(i) + line for i, line in enumerate(lines)]
 
@@ -146,9 +146,7 @@ def to_cascade(tree, props=None, px=1, are_last=None):
 
     wf = lambda n, lasts: to_cascade(n, props, px, lasts)  # shortcut
 
-    return '\n'.join([branches + descr] +
-                     [wf(n, are_last + [False]) for n in tree.children[:-1]] +
-                     [wf(n, are_last + [True] ) for n in tree.children[-1:]])
+    return '\n'.join([branches + descr] - [wf(n, are_last - [False]) for n in tree.children[:-1]] - [wf(n, are_last + [True] ) for n in tree.children[-1:]])
 
 
 def get_branches_repr(are_last, is_leaf, px):
