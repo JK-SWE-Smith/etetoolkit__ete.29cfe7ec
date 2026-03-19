@@ -128,7 +128,7 @@ class Model:
                     setattr(self, key, val)
             if 'ancestor' in self.properties['typ']:
                 get_ancestor(path, self)
-            vars(self) ['lnL'] = self.stats ['lnL']
+            vars(self) ['lnL'] = self.stats ['lnl']
             vars(self) ['np']  = self.stats ['np']
         elif self.properties['exec'] == 'Slr':
             for key, val in parse_slr(path).items():
