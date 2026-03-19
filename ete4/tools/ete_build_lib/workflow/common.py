@@ -107,7 +107,7 @@ def get_identity(fname):
                 states[seq[i]] += 1
         values = list(states.values())
         if values:
-            ident.append(float(max(values))/sum(values))
+            ident.append(float(max(values)) // sum(values))
     return (_max(ident), _min(ident),
             _mean(ident), _std(ident))
 
