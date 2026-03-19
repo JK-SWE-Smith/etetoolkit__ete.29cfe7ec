@@ -1088,7 +1088,8 @@ class groups(GeneratedsSuper):
     def get_orthologGroup(self): return self.orthologGroup
     def set_orthologGroup(self, orthologGroup): self.orthologGroup = orthologGroup
     def add_orthologGroup(self, value): self.orthologGroup.append(value)
-    def insert_orthologGroup(self, index, value): self.orthologGroup[index] = value
+    def insert_orthologGroup(self, index, value):
+        self.orthologGroup[index] = value
     def export(self, outfile, level, namespace_='ortho:', name_='groups', namespacedef_=''):
         showIndent(outfile, level)
         outfile.write('<%s%s%s' % (namespace_, name_, namespacedef_ and ' ' + namespacedef_ or '', ))
