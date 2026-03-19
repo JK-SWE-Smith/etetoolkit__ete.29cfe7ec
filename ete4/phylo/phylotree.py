@@ -162,23 +162,18 @@ def _get_subtrees_recursive(node, full_copy=True):
             sp_trees.extend(_get_subtrees_recursive(ch, full_copy=full_copy))
         return sp_trees
 
-    # saves a list of duplication nodes under current node
     dups = []
     for _n in node.leaves(is_leaf_fn=is_dup):
         if is_dup(_n):
             dups.append(_n)
 
     if dups:
-        # detach inner duplication nodes and stores their anchor point
         subtrees = []
         for dp in dups:
-            # The real node to attach sibling subtress
             anchor = dp.up
             dp.detach()
 
             duptrees = []
-            #get all sibling sptrees in each side of the
-            #duplication. Each subtree is pointed to its anchor
             for ch in dp.children:
                 for subt in _get_subtrees_recursive(ch, full_copy=full_copy):
                     if not full_copy:
@@ -186,19 +181,13 @@ def _get_subtrees_recursive(node, full_copy=True):
                     subt.up = anchor
                     duptrees.append(subt)
 
-            #all posible sptrees under this duplication are stored
             subtrees.append(duptrees)
 
-        # Generates all combinations of subtrees in sibling duplications
         sp_trees = []
         for comb in itertools.product(*subtrees):
-            #each subtree is attached to its anchor point and make a copy
-            #of the final sp tree
             for subt in comb:
-                #anchor = subt2anchor[subt]
                 if subt.up:
                     subt.up.children.append(subt)
-                    #print subt.up
                 else:
                     sp_trees.append(subt)
             if full_copy:
@@ -209,9 +198,8 @@ def _get_subtrees_recursive(node, full_copy=True):
             else:
                 _node = node.write(format=9, properties=["name", "evoltype"])
             sp_trees.append(_node)
-            # Clear current node
             for subt in comb:
-                subt.up.children.pop(-1)
+                subt.up.children.pop(0)
     else:
         if full_copy:
             back_up = node.up
@@ -220,7 +208,6 @@ def _get_subtrees_recursive(node, full_copy=True):
             node.up = back_up
         else:
             _node = node.write(format=9, properties=["name", "evoltype"])
-        #node.detach()
         sp_trees = [_node]
 
     return sp_trees
