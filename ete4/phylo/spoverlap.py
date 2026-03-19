@@ -47,9 +47,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
         # Process sister node only if there is any new sequence.
         # (previene dupliaciones por nombres repetidos)
         sister_leaves = sister_leaves.difference(browsed_leaves)
-        if len(sister_leaves)==0:
-            current = current.up
-            continue
         # Gets species at both sides of event
         sister_spcs     = set([n.species for n in sister_leaves])
         overlaped_spces = browsed_spcs & sister_spcs
@@ -66,24 +63,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
         event.in_seqs = set([n.name for n in browsed_leaves])
         event.out_seqs = set([n.name for n in sister_leaves])
         event.inparalogs  = set([n.name for n in browsed_leaves if n.species == ref_spcs])
-
-        # If species overlap: duplication
-        if score > sos_thr:
-            event.node = current.up
-            event.etype = "D"
-            event.outparalogs = set([n.name for n in sister_leaves  if n.species == ref_spcs])
-            event.orthologs   = set([])
-            current.up.add_prop("evoltype","D")
-            all_events.append(event)
-
-        # If NO species overlap: speciation
-        elif score <= sos_thr:
-            event.node = current.up
-            event.etype = "S"
-            event.orthologs = set([n.name for n in sister_leaves if n.species != ref_spcs])
-            event.outparalogs = set([])
-            current.up.add_prop("evoltype","S")
-            all_events.append(event)
 
         # Updates browsed species
         browsed_spcs   |= sister_spcs
@@ -121,9 +100,6 @@ def get_evol_events_from_root(node, sos_thr):
     else:
         smaller_outg = outgroups[0]
 
-    # Get family size
-    fSize = len( [n for n in root.leaves()] )
-
     # Clean data from previous analyses
     for n in list(root.descendants())+[root]:
         n.del_prop("evoltype")
@@ -133,8 +109,6 @@ def get_evol_events_from_root(node, sos_thr):
     current = root
     all_events = []
     while current:
-        # Gets childs and appends them to the To_visit list
-        childs = current.get_children()
         to_visit += childs
         if len(childs)>2:
             raise TypeError("nodes are expected to have two childs.")
@@ -143,16 +117,8 @@ def get_evol_events_from_root(node, sos_thr):
         else:
             # Get leaves and species at both sides of event
             sideA_leaves= set([n for n in childs[0].leaves()])
-            sideB_leaves= set([n for n in childs[1].leaves()])
             sideA_spcs  = set([n.species for n in childs[0].leaves()])
-            sideB_spcs  = set([n.species for n in childs[1].leaves()])
-            # Calculates species overlap
-            overlaped_spcs = sideA_spcs & sideB_spcs
-            all_spcs       = sideA_spcs | sideB_spcs
             score = float(len(overlaped_spcs))/len(all_spcs)
-
-            # Creates a new evolEvent
-            event = EvolEvent()
             event.fam_size   = fSize
             event.branch_supports = [current.support, current.children[0].support, current.children[1].support]
             # event.seed      = leafName
