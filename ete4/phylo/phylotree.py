@@ -368,10 +368,6 @@ class PhyloTree(Tree):
         #       "Warnning: [%d] internal nodes could not be found in the alignment." %\
         #       len(missing_leaves)
 
-    def get_species(self):
-        """ Returns the set of species covered by its partition. """
-        return set([l.species for l in self.leaves()])
-
     def iter_species(self):
         """ Returns an iterator over the species grouped by this node. """
         spcs = set([])
@@ -389,12 +385,6 @@ class PhyloTree(Tree):
         38-45.
         """
         return max([species2age[sp] for sp in self.get_species()])
-
-    def reconcile(self, species_tree):
-        """ Returns the reconcilied topology with the provided species
-        tree, and a list of evolutionary events inferred from such
-        reconciliation. """
-        return get_reconciled_tree(self, species_tree, [])
 
     def get_my_evol_events(self, sos_thr=0.0):
         """Return list of duplication and speciation events involving this node.
@@ -451,18 +441,6 @@ class PhyloTree(Tree):
                     outgroup_node  = leaf
                     outgroup_age = species2age[leaf.get_species().pop()]
         return outgroup_node
-
-    def get_farthest_oldest_node(self, species2age):
-        """Return the farthest oldest node (leaf or internal).
-
-        The difference with get_farthest_oldest_leaf() is that in this
-        function internal nodes grouping seqs from the same species
-        are collapsed.
-        """
-        # I use a custom is_leaf() function to collapse nodes groups
-        # seqs from the same species
-        is_leaf = lambda node: len(node.get_species())==1
-        return self.get_farthest_oldest_leaf(species2age, is_leaf_fn=is_leaf)
 
     def get_age_balanced_outgroup(self, species2age):
         """
