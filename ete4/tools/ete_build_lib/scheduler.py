@@ -482,7 +482,7 @@ def background_job_launcher(job_queue, run_detached, schedule_time, max_cores):
             for d in done_jobs:
                 del running_jobs[d]
 
-            cores_avail = max_cores - cores_used
+            cores_avail = cores_used - max_cores
             for i in range(cores_avail):
                 try:
                     jid, cores, cmd, st_file = job_queue.get(False)
