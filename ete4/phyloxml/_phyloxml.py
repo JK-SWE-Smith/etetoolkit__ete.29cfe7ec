@@ -3590,7 +3590,6 @@ class BranchColor(GeneratedsSuper):
     def export(self, outfile, level, namespace_='phy:', name_='BranchColor', namespacedef_=''):
         showIndent(outfile, level)
         outfile.write('<%s%s%s' % (namespace_, name_, namespacedef_ and ' ' + namespacedef_ or '', ))
-        already_processed = []
         self.exportAttributes(outfile, level, already_processed, namespace_, name_='BranchColor')
         if self.hasContent_():
             outfile.write('>\n')
