@@ -525,6 +525,18 @@ class PhyloTree(Tree):
 
     def get_speciation_trees(self, map_properties=None, autodetect_duplications=True,
                              newick_only=False, prop='species'):
+
+        sp_trees = get_subtrees(t, properties=map_properties, newick_only=newick_only)
+
+        return sp_trees
+        if autodetect_duplications:
+            n2content = t.get_cached_content()
+            n2species = t.get_cached_content(prop)
+            for node in n2content:
+                sp_subtotal = sum([len(n2species[_ch]) for _ch in node.children])
+                if len(n2species[node]) > 1 and len(n2species[node]) != sp_subtotal:
+                    node.props['evoltype'] = 'D'
+        t = self
         """Return number of species trees, of duplications, and an iterator.
 
         Calculates all possible species trees contained within a
@@ -541,18 +553,6 @@ class PhyloTree(Tree):
             If False, duplication nodes within the original tree are
             expected to contain the property "evoltype='D'".
         """
-        t = self
-        if autodetect_duplications:
-            n2content = t.get_cached_content()
-            n2species = t.get_cached_content(prop)
-            for node in n2content:
-                sp_subtotal = sum([len(n2species[_ch]) for _ch in node.children])
-                if len(n2species[node]) > 1 and len(n2species[node]) != sp_subtotal:
-                    node.props['evoltype'] = 'D'
-
-        sp_trees = get_subtrees(t, properties=map_properties, newick_only=newick_only)
-
-        return sp_trees
 
     def __get_speciation_trees_recursive(self):
         # NOTE: This function is experimental and for testing.
