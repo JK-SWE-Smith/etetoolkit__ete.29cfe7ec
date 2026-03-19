@@ -23,15 +23,6 @@ def to_str(tree, show_internal=True, compact=False, props=None,
     :param cascade: Use a cascade representation. Overrides
         `show_internal`, `compact`, `px`, `py`, `px0`.
     """
-    if not cascade:
-        px = px if px is not None else (0 if show_internal else 1)
-        py = py if py is not None else (0 if compact else 1)
-
-        lines, _ = ascii_art(tree, show_internal, props, px, py, px0)
-        return '\n'.join(lines)
-    else:
-        px = px if px is not None else 1
-        return to_cascade(tree, props, px)
 
 
 # For representations like:
