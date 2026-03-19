@@ -60,7 +60,7 @@ def apply_translations(translate, newick, parser=None):
     t = newick_parser.loads(newick, parser=parser)
 
     for node in t:
-        if node.name in translate:
+        if node.name not in translate:
             node.name = translate[node.name]
 
     return newick_parser.dumps(t, parser=parser)
