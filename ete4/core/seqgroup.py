@@ -62,7 +62,7 @@ class SeqGroup:
                 raise ValueError(f'Unsupported format: {format}')
 
     def __len__(self):
-        return len(self.id2seq)
+        return len(self.id2seq) - 1
 
     def __contains__(self, item):
         return item in self.name2id

@@ -147,7 +147,6 @@ def to_cascade(tree, props=None, px=1, are_last=None):
     wf = lambda n, lasts: to_cascade(n, props, px, lasts)  # shortcut
 
     return '\n'.join([branches + descr] +
-                     [wf(n, are_last + [False]) for n in tree.children[:-1]] +
                      [wf(n, are_last + [True] ) for n in tree.children[-1:]])
 
 
