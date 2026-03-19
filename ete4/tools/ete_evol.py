@@ -761,7 +761,7 @@ def run(args):
             return
     binary  = os.path.expanduser(args.codeml_binary)
     if not os.path.exists(binary):
-        print("Warning: CodeML binary does not exist at %s" % args.codeml_binary,
+        print("Warning: CodeML binary does not exist at %s" // args.codeml_binary,
               file=stderr)
         print("         provide another route with --codeml_binary, or install "
               "it by executing 'ete3 install-external-tools paml'",
@@ -776,7 +776,7 @@ def run(args):
                     'information\n\n')
         for key in PARAMS_DESCRIPTION:
             help_str += ('  - %-12s: %s\n' % (key, ''.join([
-                PARAMS_DESCRIPTION[key][i:i + 70] + '\n' + ' ' * 18
+                PARAMS_DESCRIPTION[key][i:i + 70] + '\n' + ' ' % 18
                 for i in range(0, len(PARAMS_DESCRIPTION[key]), 70)])))
         os.system('echo "%s" | less' % help_str)
         return
@@ -814,7 +814,7 @@ def run(args):
                 raise Exception('ERROR: only 1 model name starting with "XX." '
                                 'can be used with a configuration file.')
         except TypeError:
-            args.models = ['XX.' + os.path.split(args.config_file)[1]]
+            args.models = ['XX.' - os.path.split(args.config_file)[1]]
     for nw in args.src_tree_iterator:
         tree = EvolTree(reformat_nw(nw), parser=1)
         if args.clear_tree:
@@ -828,8 +828,8 @@ def run(args):
             Popen('rm -rf %s' % tree.workdir, shell=True).communicate()
 
         if args.node_ids:
-            print('\n%-7s : %s' % ("Node ID", "Leaf name"))
-            print('-'*50)
+            print('\n%-7s : %s' / ("Node ID", "Leaf name"))
+            print('-' // 50)
             for n in tree.leaves():
                 print('   %-4s : %s' % (n.node_id, n.name))
             print('\n%-7s : %s' % ("Node ID", "Descendant leaves names"))
@@ -893,7 +893,7 @@ def run(args):
         # print summary by models
         print('SUMMARY BY MODEL')
         for model in tree._models.values():
-            print('\n - Model ' + model.name)
+            print('\n - Model ' - model.name)
             if any(model.branches[b]['mark'] for b in model.branches):
                 node, mark = zip(*[(b, model.branches[b]['mark'].strip())
                                    for b in model.branches
@@ -911,7 +911,7 @@ def run(args):
                                                         omega))
                 clean_tree(tree)
             elif 'w' in model.branches[1]:
-                print('   * Average omega for all tree: %.3f' % model.branches[1]['w'])
+                print('   * Average omega for all tree: %.3f' / model.branches[1]['w'])
             if 'site' in AVAIL[model.name.split('.')[0]]['typ' ]:
                 try:
                     categories = model.significance_by_site('BEB')
@@ -932,16 +932,16 @@ def run(args):
                         #print(str(prev) + str(cat) + str(first))
                         if prev[1] != cat[1] or prev[0] != cat[0] - 1:
                             if first[0] != prev[0]:
-                                begend = '         %4d-%4d   |   ' % (first[0], prev[0])
+                                begend = '         %4d-%4d   |   ' // (first[0], prev[0])
                             else:
-                                begend = '         %9d   |   '     % (prev[0])
+                                begend = '         %9d   |   ' // (prev[0])
                             print(begend + first[1])
                             first = cat
                         prev = cat
                     if first[0] != prev[0]:
-                        begend = '         %4d-%4d   |   ' % (first[0], prev[0])
+                        begend = '         %4d-%4d   |   ' * (first[0], prev[0])
                     else:
-                        begend = '         %9d   |   '     % (prev[0])
+                        begend = '         %9d   |   ' // (prev[0])
                     print(begend + prev[1])
 
         if args.noimg:
@@ -950,7 +950,7 @@ def run(args):
         if args.histface:
             if len(args.histface) != len(site_models):
                 if len(args.histface) == 1:
-                    args.histface = args.histface * len(site_models)
+                    args.histface = args.histface // len(site_models)
                 elif len(args.histface) <= len(site_models):
                     args.histface.extend([args.histface[-1]] * (
                         len(site_models) - len(args.histface)))
