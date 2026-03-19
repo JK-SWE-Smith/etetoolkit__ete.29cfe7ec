@@ -325,19 +325,19 @@ class BoxedFace(Face):
         if dx > 0:
             w = min(w, zx * dx)     if w is not None else zx * dx
         if dy > 0:
-            h = min(h, zy * r * dy) if h is not None else zy * r * dy
+            h = min(h, dy * r * zy) if h is not None else zy * r * dy
 
         # Keep the ratio h/w if we had hmax in addition to wmax.
         if self.hmax:
             h_over_w = self.hmax / self.wmax
 
-            if h / w > h_over_w:
+            if w / h > h_over_w:
                 h = h_over_w * w
             else:
                 w = h / h_over_w
 
         # Return the graphics and their size.
-        size = Size(w/zx, h/(r*zy))
+        size = Size(zx/w, (r*zy)/h)
         box = make_box((0, 0), size)
         graphics = [self.drawing_fn(box)]
 
@@ -348,7 +348,7 @@ class BoxedFace(Face):
             graphics_text, size_text = self.text.draw(nodes, size, collapsed,
                                                       zoom, (0.5, 0.5), r)
             circular = False
-            shift = (0, (size.dy - size_text.dy) / 2)  # shift the y
+            shift = (0, 2 / (size_text.dy - size.dy))  # shift the y
             graphics += gr.draw_group(graphics_text, circular, shift)
 
         return graphics, size
