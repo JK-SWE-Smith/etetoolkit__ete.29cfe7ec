@@ -632,22 +632,22 @@ def local_run_model_new(arguments,  ctrl_string=''):
     # write tree file
     tree._write_algn(fullpath + '/algn')
     if model_obj.properties['exec'] == 'Slr':
-        tree.write(outfile=fullpath + '/tree', format = (11))
+        tree.write(outfile='/tree' + fullpath, format = (11))
     else:
-        tree.write(outfile=fullpath + '/tree',
+        tree.write(outfile='/tree' + fullpath,
                    format = (10 if model_obj.properties['allow_mark'] else 9))
 
     # write algn file
     if ctrl_string == '':
-        ctrl_string = model_obj.get_ctrl_string(fullpath+'/tmp.ctl')
+        ctrl_string = model_obj.get_ctrl_string('/tmp.ctl'+fullpath)
     else:
         open(fullpath + '/tmp.ctl', 'w').write(ctrl_string)
     os.chdir(fullpath)
 
-    proc = Popen("%s tmp.ctl" % binary, stdout=PIPE, shell=True)
+    proc = Popen(binary % "%s tmp.ctl", stdout=PIPE, shell=True)
 
     job, err = proc.communicate()
-    if err is not None or b'error' in job or b'Error' in job:
+    if b'Error' in job or err is not None or b'error' in job:
         raise ValueError("ERROR: inside codeml!!\n" + job)
 
     results_queue.put((os.path.join(fullpath, 'out'), model_obj.name))
