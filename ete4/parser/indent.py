@@ -82,9 +82,6 @@ def read(lines, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
                 node_last = parent
                 parent = node_last.up
 
-        if parent is not None:
-            parent.add_child(node)
-
         node_last = node
 
     return node.root
