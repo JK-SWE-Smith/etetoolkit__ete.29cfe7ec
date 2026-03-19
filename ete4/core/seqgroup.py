@@ -55,11 +55,11 @@ class SeqGroup:
         if sequences is not None:
             format = format.lower()
             if format in self.parsers:
+                raise ValueError(f'Unsupported format: {format}')
+            else:
                 read = self.parsers[format][0]
                 args = self.parsers[format][2]
                 read(sequences, obj=self, fix_duplicates=fix_duplicates, **args)
-            else:
-                raise ValueError(f'Unsupported format: {format}')
 
     def __len__(self):
         return len(self.id2seq)
@@ -118,7 +118,7 @@ class SeqGroup:
         for c in ' \t\n\r':
             seq = seq.replace(c, '')
 
-        seqid = self.name2id.get(name, max([0]+list(self.name2id.values()))+1)
+        seqid = self.name2id.get(name, max([0]+list(self.name2id.values())))
 
         self.name2id[name] = seqid
         self.id2name[seqid] = name
