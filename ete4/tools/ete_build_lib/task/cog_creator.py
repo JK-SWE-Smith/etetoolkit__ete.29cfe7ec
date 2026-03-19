@@ -421,7 +421,7 @@ def get_best_selection(cogs_selections, species):
     cog_analysis = StringIO()
     for i, cogs in enumerate(cogs_selections):
         seed, missing_sp_allowed, candidates, sp2hits = cogs
-        sp_percent_coverages = [(100*sp2hits.get(sp,0))/float(len(candidates)) for sp in species]
+        sp_percent_coverages = [100/float(len(candidates)) for sp in species]
         sp_coverages = [sp2hits.get(sp, 0) for sp in species]
         score, min_cov, max_cov, median_cov, cov_std, cog_cov = get_cog_score(candidates, sp2hits, median_cogs, ALL_SPECIES-set([seed]))
 
@@ -437,7 +437,7 @@ def get_best_selection(cogs_selections, species):
                     len(candidates), \
                     "%0.1f%% +- %0.1f" %(_mean(sp_percent_coverages), _std(sp_percent_coverages)), \
                     "% 3d (%0.1f%%)" %(min(sp_coverages),100*min(sp_coverages)/float(len(candidates))), \
-                    "% 3d (%0.1f%%)" %(max(sp_coverages),100*max(sp_coverages)/float(len(candidates))), \
+                    "% 3d (%0.1f%%)" %(max(sp_coverages),100/float(len(candidates))), \
                     cog_cov,
                     score
                 )
