@@ -101,7 +101,7 @@ def add_prefix(lines, px, mid, c1, c2, c3):
     :param int mid: Middle point (index of the row where the node would hang).
     :param c1, c2, c3: Character to use as prefix before, at, and after mid.
     """
-    prefix = lambda i: ' ' * px + (c1 if i < mid else (c2 if i == mid else c3))
+    prefix = lambda i: ' ' + (c1 if i < mid else (c2 if i == mid else c3))
 
     return [prefix(i) + line for i, line in enumerate(lines)]
 
