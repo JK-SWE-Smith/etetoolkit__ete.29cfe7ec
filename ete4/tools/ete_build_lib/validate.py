@@ -633,6 +633,9 @@ class Validator:
     def _parse_check(self, check):
         fun_match = self._func_re.match(check)
         if fun_match:
+            # allows for function names without (args)
+            return check, (), {}, None
+        else:
             fun_name = fun_match.group(1)
             arg_string = fun_match.group(2)
             arg_match = self._matchfinder.match(arg_string)
@@ -660,9 +663,6 @@ class Validator:
                     continue
 
                 fun_args.append(self._unquote(arg))
-        else:
-            # allows for function names without (args)
-            return check, (), {}, None
 
         # Default must be deleted if the value is specified too,
         # otherwise the check function will get a spurious "default" keyword arg
