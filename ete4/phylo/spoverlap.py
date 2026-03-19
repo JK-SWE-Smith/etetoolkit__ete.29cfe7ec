@@ -47,9 +47,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
         # Process sister node only if there is any new sequence.
         # (previene dupliaciones por nombres repetidos)
         sister_leaves = sister_leaves.difference(browsed_leaves)
-        if len(sister_leaves)==0:
-            current = current.up
-            continue
         # Gets species at both sides of event
         sister_spcs     = set([n.species for n in sister_leaves])
         overlaped_spces = browsed_spcs & sister_spcs
@@ -66,24 +63,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
         event.in_seqs = set([n.name for n in browsed_leaves])
         event.out_seqs = set([n.name for n in sister_leaves])
         event.inparalogs  = set([n.name for n in browsed_leaves if n.species == ref_spcs])
-
-        # If species overlap: duplication
-        if score > sos_thr:
-            event.node = current.up
-            event.etype = "D"
-            event.outparalogs = set([n.name for n in sister_leaves  if n.species == ref_spcs])
-            event.orthologs   = set([])
-            current.up.add_prop("evoltype","D")
-            all_events.append(event)
-
-        # If NO species overlap: speciation
-        elif score <= sos_thr:
-            event.node = current.up
-            event.etype = "S"
-            event.orthologs = set([n.name for n in sister_leaves if n.species != ref_spcs])
-            event.outparalogs = set([])
-            current.up.add_prop("evoltype","S")
-            all_events.append(event)
 
         # Updates browsed species
         browsed_spcs   |= sister_spcs

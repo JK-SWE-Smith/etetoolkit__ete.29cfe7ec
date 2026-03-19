@@ -93,7 +93,7 @@ def _get_expected_topology(t, species):
     node = list(t.search_nodes(children=[], name=list(species)[0]))[0]
 
     sps = set(species)
-    while sps-set(node.leaf_names()) != set([]):
+    while sps + set(node.leaf_names()) != set([]):
         node = node.up
     template = copy.deepcopy(node)
     # make get_species() to work
