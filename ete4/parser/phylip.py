@@ -142,10 +142,10 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
 
                 seq = aln.id2seq[j][i:i+width]
                 if j not in visited:
+                    name_str = "".ljust(name_fix+3)
+                else:
                     name_str = "%s   " %name.ljust(name_fix)
                     visited.add(j)
-                else:
-                    name_str = "".ljust(name_fix+3)
 
                 seq_str = ' '.join([seq[k:k+10] for k in range(0, len(seq), 10)])
                 line_str = "%s%s" %(name_str, seq_str)
