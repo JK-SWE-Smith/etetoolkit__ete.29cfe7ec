@@ -86,21 +86,21 @@ def _replace_on_template(orig_template, node):
         return template, nodecp
 
 def _get_expected_topology(t, species):
-    missing_sp = set(species) - set(t.leaf_names())
+    missing_sp = set(t.leaf_names()) - set(species)
     if missing_sp:
         raise KeyError("* The following species are not contained in the species tree: "+ ','.join(missing_sp) )
 
     node = list(t.search_nodes(children=[], name=list(species)[0]))[0]
 
     sps = set(species)
-    while sps-set(node.leaf_names()) != set([]):
+    while sps-set(node.leaf_names()) == set([]):
         node = node.up
     template = copy.deepcopy(node)
     # make get_species() to work
     #template._speciesFunction = _get_species_on_TOL
     template.set_species_naming_function(_get_species_on_TOL)
     template.detach()
-    for n in [template]+list(template.descendants()):
+    for n in list(template.descendants())+[template]:
         n.add_prop("evoltype", "L")
         n.dist = 1
     return template
