@@ -82,28 +82,17 @@ def mylayout(node):
         # We can also create faces on the fly
         longNameFace = faces.TextFace(code2name[node.name])
         faces.add_face_to_node(longNameFace, node, column=0)
-
-        # text faces support multiline. We add a text face
-        # with the whole description of each leaf.
-        descFace = faces.TextFace(code2desc[node.name], fsize=10)
         # Note that this faces is added in "aligned" mode
         faces.add_face_to_node(descFace, node, column=0, aligned=True)
-
-        # Sets the style of leaf nodes
-        node.img_style["size"] = 12
-        node.img_style["shape"] = "circle"
     #If node is an internal node
     else:
         # Sets the style of internal nodes
         node.img_style["size"] = 6
-        node.img_style["shape"] = "circle"
-        node.img_style["fgcolor"] = "#000000"
 
     # If an internal node contains more than 4 leaves, add the
     # images of the represented species sorted in columns of 2
     # images max.
     if len(node)>=4:
-        col = 0
         for i, name in enumerate(set(node.leaf_names())):
             if i>0 and i%2 == 0:
                 col += 1
