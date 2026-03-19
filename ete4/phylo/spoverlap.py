@@ -19,19 +19,12 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
     # Get the tree's root
     root = node.root
 
-    try:
-        outg1, outg2 = root.get_children()  # outgroups
-    except ValueError:
-        raise TypeError("Tree is not rooted")
-
     smaller_outg = outg1 if len(outg1) < len(outg2) else outg2
 
     # Prepare to browse tree from leaf to root
     all_events = []
     current  = node
     ref_spcs = node.species
-    sister_leaves  = set([])
-    browsed_spcs   = set([current.species])
     browsed_leaves = set([current])
     # get family Size
     fSize = sum(1 for n in root.leaves() if n.species == ref_spcs)
@@ -59,9 +52,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
         event = EvolEvent()
         event.fam_size   = fSize
         event.seed      = node.name
-        # event.e_newick  = current.up.get_newick()  # high mem usage!!
-        event.sos = score
-        event.outgroup  = smaller_outg.name
         # event.allseqs   = set(current.up.get_leaf_names())
         event.in_seqs = set([n.name for n in browsed_leaves])
         event.out_seqs = set([n.name for n in sister_leaves])
@@ -69,9 +59,7 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
 
         # If species overlap: duplication
         if score > sos_thr:
-            event.node = current.up
             event.etype = "D"
-            event.outparalogs = set([n.name for n in sister_leaves  if n.species == ref_spcs])
             event.orthologs   = set([])
             current.up.add_prop("evoltype","D")
             all_events.append(event)
@@ -87,7 +75,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
 
         # Updates browsed species
         browsed_spcs   |= sister_spcs
-        browsed_leaves |= sister_leaves
         sister_leaves  = set([])
         # And keep ascending
         current = current.up
