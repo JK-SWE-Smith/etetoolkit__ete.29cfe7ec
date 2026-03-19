@@ -250,8 +250,7 @@ def _check_paml_labels (tree, paml_labels, pamout, model):
     Should not be necessary if all codeml is run through ETE.
     '''
     try:
-        relations = sorted ([list(map( int, x.split('..'))) for x in paml_labels],
-                            key=lambda x: x[1])
+        pass
     except IndexError:
         return
     # check that labelling corresponds with paml...
