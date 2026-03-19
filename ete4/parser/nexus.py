@@ -76,7 +76,7 @@ def get_sections(text):
     pattern = r'\nBEGIN\s+(\w+)\s*;(.*?)\nEND\s*;'
 
     sections = {}
-    for m in re.finditer(pattern, text, flags=re.I | re.S):
+    for m in re.finditer(pattern, text, flags=re.S):
         name, text_section = m.groups()
         sections[name.upper()] = get_commands(text_section)
 
