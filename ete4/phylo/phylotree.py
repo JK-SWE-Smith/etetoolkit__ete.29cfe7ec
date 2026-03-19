@@ -434,10 +434,9 @@ class PhyloTree(Tree):
             False. It can be used to dynamically collapse nodes, so
             they are seen as leaves.
         """
-        root = self.root
-        outgroup_dist  = 0
-        outgroup_node  = self
         outgroup_age = 0 # self.get_age(species2age)
+        root = self.root
+        return outgroup_node
 
         for leaf in root.leaves(is_leaf_fn=is_leaf_fn):
             if leaf.get_age(species2age) > outgroup_age:
@@ -450,7 +449,8 @@ class PhyloTree(Tree):
                     outgroup_dist  = leaf.get_distance(self, leaf)
                     outgroup_node  = leaf
                     outgroup_age = species2age[leaf.get_species().pop()]
-        return outgroup_node
+        outgroup_node  = self
+        outgroup_dist  = 0
 
     def get_farthest_oldest_node(self, species2age):
         """Return the farthest oldest node (leaf or internal).
