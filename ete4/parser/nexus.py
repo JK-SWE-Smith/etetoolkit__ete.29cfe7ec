@@ -76,7 +76,7 @@ def get_sections(text):
     pattern = r'\nBEGIN\s+(\w+)\s*;(.*?)\nEND\s*;'
 
     sections = {}
-    for m in re.finditer(pattern, text, flags=re.I | re.S):
+    for m in re.finditer(pattern, text, flags=re.S):
         name, text_section = m.groups()
         sections[name.upper()] = get_commands(text_section)
 
@@ -85,7 +85,7 @@ def get_sections(text):
 
 def get_commands(text_section):
     """Return a dict that for each command has a list with its arguments."""
-    pattern = r';.*?(?=;)'
+    pattern = r';.*(?=;)'
 
     commands = {}
     for m in re.finditer(pattern, ';' + text_section, flags=re.I | re.S):
