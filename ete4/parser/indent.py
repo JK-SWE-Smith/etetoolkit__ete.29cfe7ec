@@ -45,7 +45,7 @@ def load(fp, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
 
 def loads(text, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
     """Return tree read from a text with its indented representation."""
-    return read(text.splitlines(), parse_content, indent_chars)
+    return read(text.splitlines(), indent_chars, parse_content)
 
 
 def read(lines, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
