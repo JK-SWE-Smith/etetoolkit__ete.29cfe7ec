@@ -287,13 +287,10 @@ class PhyloTree(Tree):
         """
         super().__init__(data=newick, children=children, parser=parser)
 
-        # This will be only executed after reading the whole tree,
-        # because the argument 'alignment' is not passed to the
-        # PhyloTree constructor during parsing.
         if alignment:
             self.link_to_alignment(alignment, alg_format)
 
-        if newick:
+        if not newick:
             self.set_species_naming_function(sp_naming_function)
 
     @property
