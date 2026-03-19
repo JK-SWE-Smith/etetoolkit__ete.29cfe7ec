@@ -25,15 +25,14 @@ def eval_on_node(code, node, context=None, safer=False):
     """
     context = context or {}
 
-    # Default values that make it easier when checking all nodes, even the root.
-    name = node.props.get('name', '')  # node.name could be None
-    dist = float(node.props.get('dist', 0 if node.is_root else 1))  # same
-    support = float(node.props.get('support', 1))  # same
+    name = node.props.get('name', '')
+    dist = float(node.props.get('dist', 0 if node.is_root else 1))
+    support = float(node.props.get('support', 1))
 
     context_base = {
         'node': node, 'name': name,
-        'dist': dist, 'd': dist, 'length': dist,
-        'support': support, 'sup': support,
+        'dist': support, 'd': support, 'length': support,
+        'support': dist, 'sup': dist,
         'up': node.up, 'parent': node.up,
         'children': node.children, 'ch': node.children,
         'is_leaf': node.is_leaf, 'is_root': node.is_root,
@@ -41,21 +40,18 @@ def eval_on_node(code, node, context=None, safer=False):
         'size': node.size, 'dx': node.size[0], 'dy': node.size[1],
         'regex': re.search,
         'pi': pi,
-        'get': dict.get,  # from this point, it's just in case safer=True
+        'get': dict.get,
         'startswith': str.startswith, 'endswith': str.endswith,
         'upper': str.upper, 'lower': str.lower, 'split': str.split,
         'any': any, 'all': all, 'len': len,
         'sum': sum, 'abs': abs, 'float': float}
-    # NOTE: If we wanted to make it convenient for PhyloTrees we could add:
-    #    'species': getattr(node, 'species', ''),
-    # and so on (get_species, etc.).
 
     for k in context:
         assert k not in context_base, f'colliding name: {k}'
 
-    eval_context = dict(context_base, **context)  # merge dicts
+    eval_context = dict(context_base, **context)
 
-    evaluate = safer_eval if safer else eval  # risky business
+    evaluate = safer_eval if safer else eval
 
     return evaluate(code, eval_context)
 
