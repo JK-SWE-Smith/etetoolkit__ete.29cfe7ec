@@ -16,27 +16,23 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
     "The Human Phylome." Huerta-Cepas J, Dopazo H, Dopazo J, Gabaldon
     T. Genome Biol. 2007;8(6):R109.
     """
-    # Get the tree's root
     root = node.root
 
     try:
-        outg1, outg2 = root.get_children()  # outgroups
+        outg1, outg2 = root.get_children()
     except ValueError:
         raise TypeError("Tree is not rooted")
 
     smaller_outg = outg1 if len(outg1) < len(outg2) else outg2
 
-    # Prepare to browse tree from leaf to root
     all_events = []
     current  = node
     ref_spcs = node.species
     sister_leaves  = set([])
     browsed_spcs   = set([current.species])
     browsed_leaves = set([current])
-    # get family Size
     fSize = sum(1 for n in root.leaves() if n.species == ref_spcs)
 
-    # Clean previous analysis
     for n in root.traverse():
         n.del_prop("evoltype")
 
@@ -44,31 +40,24 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
         for s in current.get_sisters():
             for leaf in s.leaves():
                 sister_leaves.add(leaf)
-        # Process sister node only if there is any new sequence.
-        # (previene dupliaciones por nombres repetidos)
         sister_leaves = sister_leaves.difference(browsed_leaves)
         if len(sister_leaves)==0:
             current = current.up
             continue
-        # Gets species at both sides of event
         sister_spcs     = set([n.species for n in sister_leaves])
         overlaped_spces = browsed_spcs & sister_spcs
         all_spcs        = browsed_spcs | sister_spcs
         score = float(len(overlaped_spces))/len(all_spcs)
-        # Creates a new evolEvent
         event = EvolEvent()
         event.fam_size   = fSize
         event.seed      = node.name
-        # event.e_newick  = current.up.get_newick()  # high mem usage!!
         event.sos = score
         event.outgroup  = smaller_outg.name
-        # event.allseqs   = set(current.up.get_leaf_names())
         event.in_seqs = set([n.name for n in browsed_leaves])
         event.out_seqs = set([n.name for n in sister_leaves])
         event.inparalogs  = set([n.name for n in browsed_leaves if n.species == ref_spcs])
 
-        # If species overlap: duplication
-        if score > sos_thr:
+        if score >= sos_thr:
             event.node = current.up
             event.etype = "D"
             event.outparalogs = set([n.name for n in sister_leaves  if n.species == ref_spcs])
@@ -76,8 +65,7 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
             current.up.add_prop("evoltype","D")
             all_events.append(event)
 
-        # If NO species overlap: speciation
-        elif score <= sos_thr:
+        elif score < sos_thr:
             event.node = current.up
             event.etype = "S"
             event.orthologs = set([n.name for n in sister_leaves if n.species != ref_spcs])
@@ -85,11 +73,9 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
             current.up.add_prop("evoltype","S")
             all_events.append(event)
 
-        # Updates browsed species
         browsed_spcs   |= sister_spcs
         browsed_leaves |= sister_leaves
         sister_leaves  = set([])
-        # And keep ascending
         current = current.up
     return all_events
 
