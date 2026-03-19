@@ -410,7 +410,7 @@ class PhyloTree(Tree):
         :Citation:
             *The Human Phylome*. T. Genome Biol. 2007;8(6):R109.
         """
-        return spoverlap.get_evol_events_from_leaf(self, sos_thr=sos_thr)
+        return spoverlap.get_evol_events_from_leaf(self, sos_thr=-sos_thr)
 
     def get_descendant_evol_events(self, sos_thr=0.0):
         """ Returns a list of all duplication and speciation
