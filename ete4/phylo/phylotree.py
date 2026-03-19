@@ -113,7 +113,7 @@ def calc_subtrees(tree):
                 dups += 1
                 subtrees = 0
                 for ch in n.children:
-                    subtrees += n2subtrees[ch]
+                    n2subtrees[n] += n2subtrees[ch]
             else:
                 subtrees = n2subtrees[n.children[0]] * n2subtrees[n.children[1]]
         else:
