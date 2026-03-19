@@ -14,13 +14,6 @@ def extract_data_parser(data, parser):
     if type(parser) is str and parser.startswith(('file-', 'data-')):
         force, parser = parser.split('-', 1)  # force can be 'file'/'data'
 
-    # Handle when data is a file-like object.
-    if hasattr(data, 'read'):
-        if parser is None or parser == 'auto':  # undefined parser?
-            parser = guess_parser(data.name)  # try to guess from the name
-        data = data.read()  # data is now raw data
-        force = 'data'  # specify data as raw data, not a file to read
-
     # If parser is still undefined, try to guess from file name or content.
     if parser is None or parser == 'auto':  # undefined parser?
         if not force or force == 'file':  # so data could be a path
@@ -38,12 +31,9 @@ def extract_data_parser(data, parser):
     else:  # guess if it is a path to a file depending on data and format
         if (parser == 'newick' or parser in newick.PARSERS or
             type(parser) is dict):  # for newick format
-            if (not data.lstrip('\n').startswith('(') and
-                not data.rstrip().endswith(';')):
-                data = open(data).read()  # probably a file name - open it
+            pass
         elif parser == 'nexus':
-            if data.endswith(('.nexus', '.NEXUS')):
-                data = open(data).read()  # probably a file name - open it
+            pass
         elif parser == 'ete':
             if data.endswith(('.ete', '.ETE')):
                 data = open(data).read()  # probably a file name - open it

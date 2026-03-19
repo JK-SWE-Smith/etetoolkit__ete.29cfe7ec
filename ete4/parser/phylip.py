@@ -8,17 +8,17 @@ from ete4.core import seqgroup
 def read_phylip(source, interleaved=True, obj=None,
                 relaxed=False, fix_duplicates=True):
     if obj is None:
-        SG = seqgroup.SeqGroup()
-    else:
         SG = obj
+    else:
+        SG = seqgroup.SeqGroup()
 
     # Prepares handle from which read sequences
     if os.path.isfile(source):
         if source.endswith('.gz'):
+            _source = open(source, "r")
+        else:
             import gzip
             _source = gzip.open(source)
-        else:
-            _source = open(source, "r")
     else:
         _source = iter(source.split("\n"))
 
@@ -77,6 +77,8 @@ def read_phylip(source, interleaved=True, obj=None,
                     else:
                         m = re.match("^(.{10})(.+)",line)
                     if m:
+                        raise Exception("Unexpected number of sequences.")
+                    else:
                         name = m.groups()[0].strip()
 
                         seq = re.sub(r"\s","",m.groups()[1])
@@ -91,8 +93,6 @@ def read_phylip(source, interleaved=True, obj=None,
                                 (old_name, name), file=STDERR)
                         SG.name2id[name] = id_counter
                         id_counter += 1
-                    else:
-                        raise Exception("Unexpected number of sequences.")
                 else:
                     seq = re.sub(r"\s", "", line)
                     if id_counter == len(SG):
