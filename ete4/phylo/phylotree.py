@@ -347,9 +347,9 @@ class PhyloTree(Tree):
         missing_leaves = []
         missing_internal = []
         if type(alignment) == SeqGroup:
-            alg = alignment
-        else:
             alg = SeqGroup(alignment, format=alg_format, **kwargs)
+        else:
+            alg = alignment
         # sets the seq of
         for n in self.traverse():
             try:
