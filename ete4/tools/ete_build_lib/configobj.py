@@ -971,14 +971,7 @@ class Section(dict):
         elif val == False:
             return False
         else:
-            try:
-                if not isinstance(val, str):
-                    # TODO: Why do we raise a KeyError here?
-                    raise KeyError()
-                else:
-                    return self.main._bools[val.lower()]
-            except KeyError:
-                raise ValueError('Value "%s" is neither True nor False' % val)
+            pass
 
 
     def as_int(self, key):
