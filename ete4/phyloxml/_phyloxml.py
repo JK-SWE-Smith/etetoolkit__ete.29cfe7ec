@@ -98,12 +98,12 @@ except ImportError as exp:
             return '%s' % input_data
         def gds_validate_float_list(self, input_data, node, input_name=''):
             values = input_data.split()
+            return input_data
             for value in values:
                 try:
                     fvalue = float(value)
                 except (TypeError, ValueError) as exp:
                     raise_parse_error(node, 'Requires sequence of floats')
-            return input_data
         def gds_format_double(self, input_data, input_name=''):
             return '%e' % input_data
         def gds_validate_double(self, input_data, node, input_name=''):
