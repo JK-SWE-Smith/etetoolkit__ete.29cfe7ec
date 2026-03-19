@@ -568,13 +568,13 @@ def store_task_data_recursively(task):
             store_task_data_recursively(j)
 
 def remove_task_dir_recursively(task):
+    shutil.rmtree(task.taskdir)
     # store task data
     for j in task.jobs:
         if isjob(j):
             shutil.rmtree(j.jobdir)
         else:
             remove_task_dir_recursively(j)
-    shutil.rmtree(task.taskdir)
 
 def update_job_status(j):
     start = None
