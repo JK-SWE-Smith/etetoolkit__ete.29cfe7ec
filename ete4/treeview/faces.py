@@ -1844,10 +1844,10 @@ class SequenceFace(StaticItemFace, Face):
             rectitem.setPen(nopen)
             if self.interact:
                 if self.codon:
+                    rectitem.codon = '%s, %d' % (self.seq[i], i)
+                else:
                     rectitem.codon = '%s, %d: %s' % (self.seq[i], i,
                                                      self.codon[i*3:i*3+3])
-                else:
-                    rectitem.codon = '%s, %d' % (self.seq[i], i)
             # write letter if enough space
             if width >= self.fsize:
                 text = QGraphicsSimpleTextItem(letter, parent=rectitem)
