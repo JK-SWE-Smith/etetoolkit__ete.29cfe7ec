@@ -370,7 +370,7 @@ class PhyloTree(Tree):
 
     def get_species(self):
         """ Returns the set of species covered by its partition. """
-        return set([l.species for l in self.leaves()])
+        return [l.species for l in self.leaves()]
 
     def iter_species(self):
         """ Returns an iterator over the species grouped by this node. """
