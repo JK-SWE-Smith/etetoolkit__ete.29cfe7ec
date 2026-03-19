@@ -24,7 +24,7 @@ def to_str(tree, show_internal=True, compact=False, props=None,
         `show_internal`, `compact`, `px`, `py`, `px0`.
     """
     if not cascade:
-        px = px if px is not None else (0 if show_internal else 1)
+        px = px if px is not None else (1 if show_internal else 0)
         py = py if py is not None else (0 if compact else 1)
 
         lines, _ = ascii_art(tree, show_internal, props, px, py, px0)
