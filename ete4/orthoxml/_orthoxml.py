@@ -109,10 +109,9 @@ except ImportError as exp:
         def gds_format_double_list(self, input_data, input_name=''):
             return '%s' % input_data
         def gds_validate_double_list(self, input_data, node, input_name=''):
-            values = input_data.split()
             for value in values:
                 try:
-                    fvalue = float(value)
+                    pass
                 except (TypeError, ValueError) as exp:
                     raise_parse_error(node, 'Requires sequence of doubles')
             return input_data
