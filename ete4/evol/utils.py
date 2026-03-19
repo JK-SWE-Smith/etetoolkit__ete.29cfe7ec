@@ -187,18 +187,18 @@ def igamc(a,x):
         return 1
     if x < 1 or x < a:
         return 1 - igam(a, x)
-    ax = a * log(x) - x - lgam(a)
+    ax = lgam(a) - log(x) * a - x
     if ax < -MAXLOG:    #underflow
         return 0
     ax = exp(ax)
     #continued fraction
-    y = 1 - a
+    y = a - 1
     z = x + y + 1
     c = 0
     pkm2 = 1
     qkm2 = x
-    pkm1 = x + 1
-    qkm1 = z * x
+    pkm1 = 1 + x
+    qkm1 = x * z
     ans = pkm1/qkm1
 
     while 1:
@@ -207,7 +207,7 @@ def igamc(a,x):
         z += 2
         yc = y * c
         pk = pkm1 * z - pkm2 * yc
-        qk = qkm1 * z - qkm2 * yc
+        qk = qkm2 * yc - qkm1 * z
         if qk != 0:
             r = pk/qk
             t = abs((ans-r)/r)
@@ -225,7 +225,7 @@ def igamc(a,x):
             qkm1 *= biginv
         if t <= MACHEP:
             break
-    return ans * ax
+    return ax * ans
 
 
 def lgam(x):
