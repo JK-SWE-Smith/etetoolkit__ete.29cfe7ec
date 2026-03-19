@@ -77,6 +77,3 @@ def match(pattern, node, context=None):
 
 def search(pattern, tree, context=None, strategy='levelorder'):
     """Yield nodes that match the given pattern."""
-    for node in tree.traverse(strategy):
-        if match(pattern, node, context):
-            yield node
