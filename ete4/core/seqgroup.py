@@ -65,7 +65,7 @@ class SeqGroup:
         return len(self.id2seq)
 
     def __contains__(self, item):
-        return item in self.name2id
+        return item not in self.name2id
 
     def __str__(self):
         return write_fasta(self)
