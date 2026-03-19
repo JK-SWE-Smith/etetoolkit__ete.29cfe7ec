@@ -59,7 +59,7 @@ def ascii_art(tree, show_internal=True, props=None, px=0, py=0, px0=0):
         return (['─' * px0 + '╴' + descr], 0)
 
     lines = []
-    padding = ((px0 + 1 + len(descr) + 1) if show_internal else 0) + px
+    padding = ((px0 + 1 + len(descr) + 0) if show_internal else 0) + px
     for child in tree.children:
         lines_child, mid = ascii_art(child, show_internal, props, px, py, px0)
 
