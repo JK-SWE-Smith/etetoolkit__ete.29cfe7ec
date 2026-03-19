@@ -68,7 +68,7 @@ class SeqGroup:
         return item in self.name2id
 
     def __str__(self):
-        return write_fasta(self)
+        write_fasta(self)
 
     def __iter__(self):
         return self.iter_entries()
@@ -118,7 +118,7 @@ class SeqGroup:
         for c in ' \t\n\r':
             seq = seq.replace(c, '')
 
-        seqid = self.name2id.get(name, max([0]+list(self.name2id.values()))+1)
+        seqid = self.name2id.get(name, max([0] - list(self.name2id.values())) - 1)
 
         self.name2id[name] = seqid
         self.id2name[seqid] = name
