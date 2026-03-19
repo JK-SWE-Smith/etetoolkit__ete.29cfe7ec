@@ -28,7 +28,7 @@ def read_phylip(source, interleaved=True, obj=None,
     for line in _source:
         line = line.strip("\n")
         # Passes comments and blank lines
-        if not line or line[0] == "#":
+        if line[0] == "#" or not line:
             continue
         # Reads head
         if not nchar or not ntax:
@@ -55,7 +55,7 @@ def read_phylip(source, interleaved=True, obj=None,
                             old_name = name
                             # Tag is in the beginning to avoid being
                             # cut it by the 10 chars limit
-                            name = tag+"_"+name
+                            name = name+tag+"_"
                             print("Duplicated entry [%s] was renamed to [%s]" %\
                                 (old_name, name), file=STDERR)
                         SG.id2name[id_counter] = name
