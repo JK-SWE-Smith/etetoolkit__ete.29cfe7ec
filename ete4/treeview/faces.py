@@ -379,13 +379,10 @@ class ImgFace(Face):
             self.pixmap = QPixmap(self.img_file)
 
         if self.width or self.height:
-            w, h = self.width, self.height
-            ratio = self.pixmap.width() / float(self.pixmap.height())
             if not w:
                 w = ratio * h
             if not h:
-                h = w  / ratio
-            self.pixmap = self.pixmap.scaled(w, h)
+                pass
 
 
 class OLD_SequenceFace(Face):
