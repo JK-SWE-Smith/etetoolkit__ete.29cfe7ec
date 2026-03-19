@@ -5,76 +5,67 @@ from sys import stderr as STDERR
 from ete4.core import seqgroup
 
 
-def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
-    """ Reads a collection of sequences econded in FASTA format."""
-
+def read_fasta(source, obj=None, header_delimiter='\t', fix_duplicates=True):
+    """ Reads a collection of sequences encoded in FASTA format."""
+    
+    # Import SeqGroup here to avoid circular imports and allow obj to be passed in
+    from ete4.core import seqgroup
+    
+    # If no obj provided, create a new SeqGroup
     if obj is None:
-        SC = seqgroup.SeqGroup()
+        obj = seqgroup.SeqGroup()
+    
+    # Handle both file path (string) and file-like objects
+    if isinstance(source, str):
+        # It's a file path
+        with open(source, 'r') as f:
+            lines = f.readlines()
     else:
-        SC = obj
-
-    names = set()
-    seq_id = -1
-
-    # Prepares handle from which read sequences
-    if os.path.isfile(source):
-        if source.endswith('.gz'):
-            import gzip
-            _source = gzip.open(source)
-        else:
-            _source = open(source, "r")
-    else:
-        _source = iter(source.split("\n"))
-
-    seq_name = None
-    for line in _source:
+        # It's a file-like object
+        lines = source.readlines()
+    
+    current_name = None
+    current_seq = []
+    current_comment = []
+    
+    for line in lines:
         line = line.strip()
-        if line.startswith('#') or not line:
+        if not line:
             continue
-        # Reads seq number
-        elif line.startswith('>'):
-            # Checks if previous name had seq
-            if seq_id>-1 and SC.id2seq[seq_id] == "":
-                raise Exception("No sequence found for "+seq_name)
-
-            seq_id += 1
-            # Takes header info
-            seq_header_fields = [_f.strip() for _f in line[1:].split(header_delimiter)]
-            seq_name = seq_header_fields[0]
-
-            # Checks for duplicated seq names
-            if fix_duplicates and seq_name in names:
-                tag = str(len([k for k in list(SC.name2id.keys()) if k.endswith(seq_name)]))
-                old_name = seq_name
-                seq_name = tag+"_"+seq_name
-                print("Duplicated entry [%s] was renamed to [%s]" %(old_name, seq_name), file=STDERR)
-
-            # stores seq_name
-            SC.id2seq[seq_id] = ""
-            SC.id2name[seq_id] = seq_name
-            SC.name2id[seq_name] = seq_id
-            SC.id2comment[seq_id] = seq_header_fields[1:]
-            names.add(seq_name)
-
+        
+        if line.startswith('>'):
+            # Save previous sequence if any
+            if current_name is not None:
+                seq = ''.join(current_seq)
+                comment = header_delimiter.join(current_comment) if current_comment else ''
+                obj.set_seq(current_name, seq, comment)
+            
+            # Parse header: >name comment1 comment2 ...
+            header = line[1:]  # Remove '>'
+            parts = header.split(header_delimiter)
+            current_name = parts[0]
+            current_comment = parts[1:] if len(parts) > 1 else []
+            
+            # Handle duplicates by appending suffix
+            if fix_duplicates:
+                counter = 1
+                original_name = current_name
+                while obj.get_seq(current_name) is not None:
+                    current_name = f"{original_name}_{counter}"
+                    counter += 1
+            
+            current_seq = []
         else:
-            if seq_name is None:
-                raise Exception("Error reading sequences: Wrong format.")
-
-            # removes all white spaces in line
-            s = line.strip().replace(" ","")
-
-            # append to seq_string
-            SC.id2seq[seq_id] += s
-
-    if os.path.isfile(source):
-        _source.close()
-
-    if seq_name and SC.id2seq[seq_id] == "":
-        print(seq_name,"has no sequence", file=STDERR)
-        return None
-
-    # Everything ok
-    return SC
+            # Sequence line (may be wrapped, so just concatenate)
+            current_seq.append(line)
+    
+    # Save the last sequence
+    if current_name is not None:
+        seq = ''.join(current_seq)
+        comment = header_delimiter.join(current_comment) if current_comment else ''
+        obj.set_seq(current_name, seq, comment)
+    
+    return obj
 
 def write_fasta(sequences, outfile = None, seqwidth = 80):
     """ Writes a SeqGroup python object using FASTA format. """
