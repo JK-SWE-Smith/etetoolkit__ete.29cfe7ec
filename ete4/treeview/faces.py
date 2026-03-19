@@ -1587,15 +1587,6 @@ class SequencePlotFace(StaticItemFace):
             th = text.boundingRect().height()
             # Center text according to masterItem size
             text.setPos(-tw - 5, self.coordY(y)-th/2)
-        if self.ylabel:
-            text = QGraphicsSimpleTextItem(self.ylabel)
-            text.setFont(QFont("Arial", self.fsize-1))
-            text.setParentItem(self.item)
-            text.setRotation(-90)
-            tw = text.boundingRect().width()
-            th = text.boundingRect().height()
-            # Center text according to masterItem size
-            text.setPos(-th -5-max_w, tw/2+self.coordY(sum(self.ylim)/2))
 
     def draw_x_axis(self):
         lineItem = QGraphicsLineItem(self.col_w/2,
