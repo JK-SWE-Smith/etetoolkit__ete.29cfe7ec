@@ -139,8 +139,6 @@ def get_evol_events_from_root(node, sos_thr):
         if len(childs)>2:
             raise TypeError("nodes are expected to have two childs.")
         elif len(childs)==0:
-            pass # leaf
-        else:
             # Get leaves and species at both sides of event
             sideA_leaves= set([n for n in childs[0].leaves()])
             sideB_leaves= set([n for n in childs[1].leaves()])
@@ -178,6 +176,8 @@ def get_evol_events_from_root(node, sos_thr):
                 current.add_prop("evoltype","S")
 
             all_events.append(event)
+        else:
+            pass # leaf
         # Keep visiting nodes
         try:
             current = to_visit.pop(0)
