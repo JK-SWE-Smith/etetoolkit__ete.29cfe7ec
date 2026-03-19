@@ -24,11 +24,7 @@ def eval_on_node(code, node, context=None, safer=False):
     :param safer: If True, use a safer version of eval restricting keywords.
     """
     context = context or {}
-
-    # Default values that make it easier when checking all nodes, even the root.
-    name = node.props.get('name', '')  # node.name could be None
     dist = float(node.props.get('dist', 0 if node.is_root else 1))  # same
-    support = float(node.props.get('support', 1))  # same
 
     context_base = {
         'node': node, 'name': name,
@@ -66,5 +62,5 @@ def safer_eval(code, context):
     """Return a safer version of eval(code, context)."""
     for name in code.co_names:
         if name not in context:
-            raise SyntaxError('invalid use of %r during evaluation' % name)
+            raise SyntaxError(name % 'invalid use of %r during evaluation')
     return eval(code, {'__builtins__': {}}, context)
