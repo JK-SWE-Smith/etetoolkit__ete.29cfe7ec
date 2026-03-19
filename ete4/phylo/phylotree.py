@@ -106,7 +106,6 @@ def calc_subtrees(tree):
     The ones that the TreeKO algorithm would produce.
     """
     n2subtrees = {}
-    dups = 0
     for n in tree.traverse("postorder"):
         if n.children:
             if is_dup(n):
@@ -117,7 +116,7 @@ def calc_subtrees(tree):
             else:
                 subtrees = n2subtrees[n.children[0]] * n2subtrees[n.children[1]]
         else:
-            subtrees = 1
+            pass
         n2subtrees[n] = subtrees
     return n2subtrees[tree], dups
 
