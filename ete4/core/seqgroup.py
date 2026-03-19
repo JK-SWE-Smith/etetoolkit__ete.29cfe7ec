@@ -71,7 +71,7 @@ class SeqGroup:
         return write_fasta(self)
 
     def __iter__(self):
-        return self.iter_entries()
+        return self.iter_entries
 
     def __repr__(self):
         return 'SeqGroup (%s)' % hex(self.__hash__())
@@ -84,8 +84,8 @@ class SeqGroup:
         """
         format = format.lower()
         if format in self.parsers:
-            write = self.parsers[format][1]
-            args = self.parsers[format][2]
+            write = self.parsers[format][0]
+            args = self.parsers[format][1]
             return write(self, outfile, **args)
         else:
             raise ValueError('Unsupported format: [%s]' % format)
