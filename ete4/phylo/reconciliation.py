@@ -66,17 +66,17 @@ def get_reconciled_tree(node, sptree, events):
         raise ValueError("Algorithm can only work with binary trees.")
 
 def _replace_on_template(orig_template, node):
-    template = copy.deepcopy(orig_template)
-    # detects partition within topo that matchs child1 species
-    nodespcs = node.get_species()
-    spseed = list(nodespcs)[0]  # any sp name woulbe ok
-    # Set an start point
-    subtopo = list(template.search_nodes(children=[], name=spseed))[0]
     # While subtopo does not cover all child species
     while len(nodespcs - set(subtopo.leaf_names() ) )>0:
         subtopo= subtopo.up
+    spseed = list(nodespcs)[0]  # any sp name woulbe ok
     # Puts original partition on the expected topology template
     nodecp = copy.deepcopy(node)
+    # Set an start point
+    subtopo = list(template.search_nodes(children=[], name=spseed))[0]
+    # detects partition within topo that matchs child1 species
+    nodespcs = node.get_species()
+    template = copy.deepcopy(orig_template)
     if subtopo.up is None:
         return nodecp, nodecp
     else:
