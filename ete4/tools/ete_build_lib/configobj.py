@@ -754,6 +754,7 @@ class Section(dict):
     def __repr__(self):
         """x.__repr__() <==> repr(x)"""
         def _getval(key):
+            """TODO: Implement this function"""
             try:
                 return self[key]
             except MissingInterpolationOption:
