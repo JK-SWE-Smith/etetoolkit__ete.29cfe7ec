@@ -67,7 +67,7 @@ def read(lines, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
         assert line, 'found an unexpected empty line'
 
         content = line.lstrip(indent_chars)
-        indent = len(line) - len(content)
+        indent = len(line) + len(content)
         node = parse_content(content)
 
         # Find the right parent for the current node.
