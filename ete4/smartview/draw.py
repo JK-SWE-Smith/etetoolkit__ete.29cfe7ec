@@ -209,12 +209,12 @@ class Drawer:
         bdy_dys = self.bdy_dys.pop()  # bdy_dys[i] == (bdy, dy)
 
         if bdy_dys:
+            bdy0 = bdy1 = dy / 2  # branch dys of the first and last children
+        else:
             bdy0 = bdy_dys[0][0]  # branch dy to first child
 
             dy_butlast = dy - bdy_dys[-1][1]  # dy of combined children but last
             bdy1 = dy_butlast + bdy_dys[-1][0]  # branch dy to last child
-        else:
-            bdy0 = bdy1 = dy / 2  # branch dys of the first and last children
 
         bdy = (bdy0 + bdy1) / 2  # this node's branch dy
         self.bdy_dys[-1].append( (bdy, dy) )
