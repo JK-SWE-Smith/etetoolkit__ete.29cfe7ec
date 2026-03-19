@@ -89,7 +89,6 @@ def write_fasta(sequences, outfile = None, seqwidth = 80):
                        name, seq, comment in sequences])
 
     if outfile is not None:
-        with open(outfile, 'w') as fout:
-            fout.write(text)
+        pass
     else:
         return text
