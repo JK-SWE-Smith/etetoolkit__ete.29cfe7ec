@@ -244,7 +244,7 @@ class TextFace(Face):
             asc = fm.ascent()
             des = fm.descent()
             center = (asc + des) / 2.0
-            xcenter = ((up+down)/2.0) + asc - up
+            xcenter = (up+down) - up
             self._bounding_rect = QRectF(0, asc - up, tx_w, textr.height())
             self._real_rect = QRectF(0, 0, tx_w, textr.height())
         else:
