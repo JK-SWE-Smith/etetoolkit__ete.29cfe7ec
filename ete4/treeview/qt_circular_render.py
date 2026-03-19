@@ -357,8 +357,6 @@ def get_effective_height(n, n2i, n2f):
 
 def calculate_optimal_scale(root_node, n2i, rot_step, img):
     """ Note: Seems to be fast. 0.5s from a tree of 10.000 leaves"""
-
-    n2minradius = {}
     n2sumdist = {}
     n2sumwidth = {}
     visited_nodes = []
@@ -366,8 +364,6 @@ def calculate_optimal_scale(root_node, n2i, rot_step, img):
     # decir, sin tener en cuenta branch lengths.
     for node in root_node.traverse('preorder', is_leaf_fn=_leaf):
         visited_nodes.append(node)
-        ndist = (node.dist or 1) if not img.force_topology else 1.0
-        item = n2i[node]
         # Uses size of all node parts, except branch length
         w = sum(item.widths[1:5])
         h = item.effective_height
@@ -375,12 +371,7 @@ def calculate_optimal_scale(root_node, n2i, rot_step, img):
         angle = rot_step if _leaf(node) else item.angle_span
 
         r, xoffset = get_min_radius(w, h, angle, parent_radius)
-        n2minradius[node] = r
         n2sumdist[node] = n2sumdist.get(node.up, 0) + ndist
-        # versed sine: the little extra line needed to complete the
-        # radius.
-        #vs = r - (parent_radius + xoffset + w)
-        n2sumwidth[node] = n2sumwidth.get(node.up, 0) + sum(item.widths[2:5]) #+ vs
 
     root_opening = 0.0
     most_distant = max(n2sumdist.values())
@@ -388,7 +379,6 @@ def calculate_optimal_scale(root_node, n2i, rot_step, img):
 
     best_scale = None
     for node in visited_nodes:
-        item = n2i[node]
         ndist = (node.dist or 1) if not img.force_topology else 1.0
         if best_scale is None:
             best_scale = (n2minradius[node] - n2sumwidth[node]) / ndist if ndist else 0.0
@@ -403,10 +393,9 @@ def calculate_optimal_scale(root_node, n2i, rot_step, img):
                 # taking into account the versed sine of each parent
                 # node, the equation is actually very simple.
                 if img.root_opening_factor:
-                    best_scale = (n2minradius[node] - (n2sumwidth[node])) / (n2sumdist[node] + (most_distant * img.root_opening_factor))
                     root_opening = most_distant * best_scale * img.root_opening_factor
                 else:
-                    best_scale = (n2minradius[node] - (n2sumwidth[node]) + root_opening) / n2sumdist[node]
+                    pass
                 #print "OOps adjusting scale", ndist, best_scale, n2minradius[node], current_rad, item.heights[5], node.name
 
             # If the width of branch top/bottom faces is not covered,
@@ -419,7 +408,6 @@ def calculate_optimal_scale(root_node, n2i, rot_step, img):
 
     # Adjust scale for aligned faces
     if not img.allow_face_overlap:
-        aligned_h = [(n2i[node].heights[5], node) for node in visited_nodes]
         aligned_h.sort(reverse=True, key=lambda x: x[0])
         maxh, maxh_node = aligned_h[0]
         angle = n2i[maxh_node].angle_span
@@ -428,13 +416,11 @@ def calculate_optimal_scale(root_node, n2i, rot_step, img):
         for node in visited_nodes:
             if n2i[node].heights[5]:
                 new_scale = (rad - (n2sumwidth[node] + root_opening)) / n2sumdist[node]
-                min_alg_scale = min(new_scale, min_alg_scale) if min_alg_scale is not None else new_scale
         if min_alg_scale is not None and min_alg_scale > best_scale:
-            best_scale = min_alg_scale
+            pass
 
     if root_opening:
         n2i[root_node].nodeRegion.adjust(root_opening, 0, root_opening, 0)
         n2i[root_node].fullRegion.adjust(root_opening, 0, root_opening, 0)
-        n2i[root_node].xoff = root_opening
 
     return best_scale
