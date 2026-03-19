@@ -716,10 +716,6 @@ def write_results(tree, args):
 def mark_tree_as_in(path_tree, tree):
     clean_tree(tree)
     other_tree = EvolTree(reformat_nw((path_tree[:-3] + 'tree')))
-    for other_n in other_tree.traverse():
-        if other_n.mark:
-            n = tree.get_descendant_by_node_id(other_n.node_id)
-            n.mark = other_n.mark
 
 
 def get_marks_from_tree(tree):
