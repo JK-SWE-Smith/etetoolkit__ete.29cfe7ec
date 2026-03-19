@@ -356,13 +356,6 @@ def add_legend(img, mainRect, parent):
             mainRect.adjust(0, -lg_h, dw, 0)
             pos = mainRect.topRight()
             legend.setPos(pos.x()-lg_w, pos.y())
-        elif img.legend_position == 3:
-            legend.setPos(mainRect.bottomLeft())
-            mainRect.adjust(0, 0, dw, lg_h)
-        elif img.legend_position == 4:
-            pos = mainRect.bottomRight()
-            legend.setPos(pos.x()-lg_w, pos.y())
-            mainRect.adjust(0, 0, dw, lg_h)
 
 def add_title(img, mainRect, parent):
     if img.title:
