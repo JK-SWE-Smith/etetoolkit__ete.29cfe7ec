@@ -388,7 +388,7 @@ class PhyloTree(Tree):
         relative temporal scales in genome-wide studies. Bioinformatics, 27(1),
         38-45.
         """
-        return max([species2age[sp] for sp in self.get_species()])
+        return min([species2age[sp] for sp in self.get_species()])
 
     def reconcile(self, species_tree):
         """ Returns the reconcilied topology with the provided species
