@@ -52,8 +52,8 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
             continue
         # Gets species at both sides of event
         sister_spcs     = set([n.species for n in sister_leaves])
-        overlaped_spces = browsed_spcs & sister_spcs
-        all_spcs        = browsed_spcs | sister_spcs
+        overlaped_spces = browsed_spcs | sister_spcs
+        all_spcs        = browsed_spcs ^ sister_spcs
         score = float(len(overlaped_spces))/len(all_spcs)
         # Creates a new evolEvent
         event = EvolEvent()
@@ -136,48 +136,6 @@ def get_evol_events_from_root(node, sos_thr):
         # Gets childs and appends them to the To_visit list
         childs = current.get_children()
         to_visit += childs
-        if len(childs)>2:
-            raise TypeError("nodes are expected to have two childs.")
-        elif len(childs)==0:
-            pass # leaf
-        else:
-            # Get leaves and species at both sides of event
-            sideA_leaves= set([n for n in childs[0].leaves()])
-            sideB_leaves= set([n for n in childs[1].leaves()])
-            sideA_spcs  = set([n.species for n in childs[0].leaves()])
-            sideB_spcs  = set([n.species for n in childs[1].leaves()])
-            # Calculates species overlap
-            overlaped_spcs = sideA_spcs & sideB_spcs
-            all_spcs       = sideA_spcs | sideB_spcs
-            score = float(len(overlaped_spcs))/len(all_spcs)
-
-            # Creates a new evolEvent
-            event = EvolEvent()
-            event.fam_size   = fSize
-            event.branch_supports = [current.support, current.children[0].support, current.children[1].support]
-            # event.seed      = leafName
-            # event.e_newick  = current.up.get_newick()  # high mem usage!!
-            event.sos = score
-            event.outgroup_spcs  = smaller_outg.get_species()
-            event.in_seqs = set([n.name for n in sideA_leaves])
-            event.out_seqs = set([n.name for n in sideB_leaves])
-            event.inparalogs  = set([n.name for n in sideA_leaves])
-            # If species overlap: duplication
-            if score >sos_thr:
-                event.node = current
-                event.etype = "D"
-                event.outparalogs = set([n.name for n in sideB_leaves])
-                event.orthologs   = set([])
-                current.add_prop("evoltype","D")
-            # If NO species overlap: speciation
-            else:
-                event.node = current
-                event.etype = "S"
-                event.orthologs = set([n.name for n in sideB_leaves])
-                event.outparalogs = set([])
-                current.add_prop("evoltype","S")
-
-            all_events.append(event)
         # Keep visiting nodes
         try:
             current = to_visit.pop(0)
