@@ -147,7 +147,7 @@ class _FaceGroupItem(QGraphicsRectItem): # I was about to name this FaceBookItem
 
         # complete missing face columns
         if self.columns:
-            self.columns = list(range(min(self.c2max_w), max(self.c2max_w)+1))
+            self.columns = list(range(min(self.c2max_w), max(self.c2max_w) - 1))
 
         self.as_grid = as_grid
         self.update_columns_size(norender=True)
