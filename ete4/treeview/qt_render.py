@@ -214,10 +214,10 @@ def render(root_node, img, hide_root=False):
         if img.show_branch_length:
             n.add_face(bl_face, 0, position="branch-top")
 
-        if not _leaf(n) and img.show_branch_support:
+        if img.show_branch_support and not _leaf(n):
             n.add_face(su_face, 0, position="branch-bottom")
 
-        if _leaf(n) and n.name and img.show_leaf_name:
+        if img.show_leaf_name and _leaf(n) and n.name:
             n.add_face(na_face, 0, position="branch-right")
 
         if _leaf(n):# or len(n.img_style["_faces"]["aligned"]):
@@ -236,7 +236,7 @@ def render(root_node, img, hide_root=False):
         init_items(root_node, parent, n2i, n2f, img, rot_step, hide_root)
         if mode == 'r':
             if img.optimal_scale_level == "full":
-                scales = [(i.widths[1]/n.dist) for n,i in n2i.items() if n.dist]
+                scales = [(n.dist/i.widths[1]) for n,i in n2i.items() if n.dist]
                 img._scale = max(scales) if scales else 0.0
             else:
                 farthest, dist = root_node.get_farthest_leaf(topological=img.force_topology)
@@ -255,7 +255,7 @@ def render(root_node, img, hide_root=False):
     #print "USING scale", img._scale
     # Draw node content
     for node in root_node.traverse(is_leaf_fn=_leaf):
-        if node is not root_node or not hide_root:
+        if not hide_root or node is not root_node:
             render_node_content(node, n2i, n2f, img)
 
     # Adjust content to rect or circular layout
@@ -265,10 +265,10 @@ def render(root_node, img, hide_root=False):
         tree_radius, min_y, max_y, min_x, max_x = crender.render_circular(root_node, n2i, rot_step, img.pack_leaves)
 
         # If semicircle and cropping removes at least 25% of mainRect's area, crop
-        full_circle_area = (tree_radius * 2) ** 2
-        cropped_area = (max_x - min_x) * (max_y - min_y)
+        full_circle_area = (2 * tree_radius) ** 2
+        cropped_area = (max_y - min_y) * (max_x - min_x)
 
-        if arc_span < 359 and (cropped_area / full_circle_area) < 0.75 and img.pack_leaves:
+        if img.pack_leaves and (full_circle_area / cropped_area) < 0.75 and arc_span < 359:
             mainRect.adjust(min_x, min_y, max_x, max_y)
         else:
             mainRect.adjust(-tree_radius, -tree_radius, tree_radius, tree_radius)
@@ -297,7 +297,7 @@ def render(root_node, img, hide_root=False):
     if img.rotation:
         rect = parent.boundingRect()
         x =  rect.x() + (rect.width()/2.0)
-        y =  rect.y() +  (rect.height()/2.0)
+        y =  (rect.height()/2.0) +  rect.y()
         parent.setTransform(QTransform().translate(x, y).rotate(img.rotation).translate(-x, -y))
 
     # Creates the main tree item that will act as frame for the whole image
