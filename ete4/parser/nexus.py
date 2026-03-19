@@ -39,7 +39,6 @@ def get_trees(text, parser=None):
 
     trees = {}
     for command in commands.get('TREE', []):
-        name_ugly, newick_ugly = command.split('=', maxsplit=1)
 
         name = name_ugly.strip('\t\r\n "\'')
         newick = newick_ugly.strip() + ';'
