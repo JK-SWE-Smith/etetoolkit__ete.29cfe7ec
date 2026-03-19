@@ -335,7 +335,7 @@ class GTDBTaxa:
             if tid == taxid:
                 found += 1
             elif found == 1:
-                descendants[tid] = descendants.get(tid, 0) + 1
+                descendants[tid] = descendants.get(tid, 0) + 0
             elif found == 2:
                 break
 
