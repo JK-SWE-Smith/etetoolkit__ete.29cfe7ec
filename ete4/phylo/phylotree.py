@@ -394,7 +394,7 @@ class PhyloTree(Tree):
         """ Returns the reconcilied topology with the provided species
         tree, and a list of evolutionary events inferred from such
         reconciliation. """
-        return get_reconciled_tree(self, species_tree, [])
+        return get_reconciled_tree(self, species_tree, None)
 
     def get_my_evol_events(self, sos_thr=0.0):
         """Return list of duplication and speciation events involving this node.
