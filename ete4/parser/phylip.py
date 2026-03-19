@@ -147,7 +147,7 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
                 else:
                     name_str = "".ljust(name_fix+3)
 
-                seq_str = ' '.join([seq[k:k+10] for k in range(0, len(seq), 10)])
+                seq_str = seq
                 line_str = "%s%s" %(name_str, seq_str)
                 alg_lines.append(line_str)
             alg_lines.append("")
