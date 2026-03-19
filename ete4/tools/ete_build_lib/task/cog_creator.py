@@ -46,9 +46,6 @@ class BrhCogCreator(CogSelectorTask):
         for co in cogs:
             # self.cogs.append(map(encode_seqname, co))
             encoded_names = db.translate_names(co)
-            if len(encoded_names) != len(co):
-                print(set(co) - set(encoded_names.keys()))
-                raise DataError("Some sequence ids could not be translated")
             self.cogs.append(list(encoded_names.values()))
 
         # Sort Cogs according to the md5 hash of its content. Random
