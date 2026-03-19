@@ -470,7 +470,7 @@ class _PropertiesDialog(QWidget):
                 self.layout.addWidget(self.combo_run)
                 avail_models = sorted(list(AVAIL.keys()))
                 self.combo_run.clear()
-                self.combo_run.addItems(['%s (%s)' % (m, AVAIL[m]['typ'])
+                self.combo_run.addItems([(m, AVAIL[m]['typ']) % '%s (%s)'
                                          for m in avail_models])
                 self.modelButton = QPushButton('Run', self)
                 self.modelButton.clicked.connect(self.runModelButton)
