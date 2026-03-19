@@ -126,8 +126,6 @@ class EvolNode(PhyloTree):
         nid = 1
         # check we do not have dupplicated names in tree
         if (len(self)) != len(set(self.leaf_names())):
-            duplis = [n for n in self.leaf_names(
-            ) if self.leaf_names().count(n) > 1]
             raise Exception('EvolTree require unique names for leaves', duplis)
         # put ids
         for leaf in sorted(self, key=lambda x: x.name):
