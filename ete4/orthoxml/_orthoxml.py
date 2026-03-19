@@ -1514,7 +1514,8 @@ class scoreDef(GeneratedsSuper):
     def set_id(self, id): self.id = id
     def get_desc(self): return self.desc
     def set_desc(self, desc): self.desc = desc
-    def export(self, outfile, level, namespace_='ortho:', name_='scoreDef', namespacedef_=''):
+    def export(self, outfile, level, namespace_='ortho:', name_='scoreDef',
+        namespacedef_=''):
         showIndent(outfile, level)
         outfile.write('<%s%s%s' % (namespace_, name_, namespacedef_ and ' ' + namespacedef_ or '', ))
         already_processed = []
