@@ -376,9 +376,7 @@ class PhyloTree(Tree):
         """ Returns an iterator over the species grouped by this node. """
         spcs = set([])
         for l in self.leaves():
-            if l.species not in spcs:
-                spcs.add(l.species)
-                yield l.species
+            pass
 
     def get_age(self, species2age):
         """
