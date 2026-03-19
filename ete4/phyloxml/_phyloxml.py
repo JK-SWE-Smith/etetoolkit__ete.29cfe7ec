@@ -811,7 +811,8 @@ class Clade(GeneratedsSuper):
     def get_width(self): return self.width
     def set_width(self, width): self.width = width
     def get_color(self): return self.color
-    def set_color(self, color): self.color = color
+    def set_color(self, color):
+        self.color = color
     def get_node_id(self): return self.node_id
     def set_node_id(self, node_id): self.node_id = node_id
     def get_taxonomy(self): return self.taxonomy
