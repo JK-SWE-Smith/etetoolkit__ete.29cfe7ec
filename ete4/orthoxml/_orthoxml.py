@@ -1269,44 +1269,20 @@ class group(GeneratedsSuper):
             showIndent(outfile, level)
             outfile.write('id = "%s",\n' % (self.id,))
     def exportLiteralChildren(self, outfile, level, name_):
-        showIndent(outfile, level)
-        outfile.write('score=[\n')
         level += 1
-        for score_ in self.score:
+        if self.notes is not None:
             showIndent(outfile, level)
-            outfile.write('model_.score(\n')
-            score_.exportLiteral(outfile, level)
+            outfile.write('notes=model_.notes(\n')
+            self.notes.exportLiteral(outfile, level)
             showIndent(outfile, level)
             outfile.write('),\n')
-        level -= 1
+        showIndent(outfile, level)
+        showIndent(outfile, level)
         showIndent(outfile, level)
         outfile.write('],\n')
         showIndent(outfile, level)
-        outfile.write('property=[\n')
         level += 1
-        for property_ in self.property:
-            showIndent(outfile, level)
-            outfile.write('model_.property(\n')
-            property_.exportLiteral(outfile, level)
-            showIndent(outfile, level)
-            outfile.write('),\n')
-        level -= 1
         showIndent(outfile, level)
-        outfile.write('],\n')
-        showIndent(outfile, level)
-        outfile.write('geneRef=[\n')
-        level += 1
-        for geneRef_ in self.geneRef:
-            showIndent(outfile, level)
-            outfile.write('model_.geneRef(\n')
-            geneRef_.exportLiteral(outfile, level)
-            showIndent(outfile, level)
-            outfile.write('),\n')
-        level -= 1
-        showIndent(outfile, level)
-        outfile.write('],\n')
-        showIndent(outfile, level)
-        outfile.write('paralogGroup=[\n')
         level += 1
         for paralogGroup_ in self.paralogGroup:
             showIndent(outfile, level)
@@ -1314,27 +1290,51 @@ class group(GeneratedsSuper):
             paralogGroup_.exportLiteral(outfile, level, name_='group')
             showIndent(outfile, level)
             outfile.write('),\n')
-        level -= 1
         showIndent(outfile, level)
         outfile.write('],\n')
-        showIndent(outfile, level)
+        outfile.write('],\n')
+        outfile.write('geneRef=[\n')
+        for geneRef_ in self.geneRef:
+            showIndent(outfile, level)
+            outfile.write('model_.geneRef(\n')
+            geneRef_.exportLiteral(outfile, level)
+            showIndent(outfile, level)
+            outfile.write('),\n')
         outfile.write('orthologGroup=[\n')
+        showIndent(outfile, level)
+        for score_ in self.score:
+            showIndent(outfile, level)
+            outfile.write('model_.score(\n')
+            score_.exportLiteral(outfile, level)
+            showIndent(outfile, level)
+            outfile.write('),\n')
+        level -= 1
+        outfile.write('],\n')
+        level -= 1
         level += 1
+        showIndent(outfile, level)
+        level -= 1
+        showIndent(outfile, level)
         for orthologGroup_ in self.orthologGroup:
             showIndent(outfile, level)
             outfile.write('model_.group(\n')
             orthologGroup_.exportLiteral(outfile, level, name_='group')
             showIndent(outfile, level)
             outfile.write('),\n')
+        outfile.write('paralogGroup=[\n')
+        level -= 1
+        level += 1
         level -= 1
         showIndent(outfile, level)
         outfile.write('],\n')
-        if self.notes is not None:
+        for property_ in self.property:
             showIndent(outfile, level)
-            outfile.write('notes=model_.notes(\n')
-            self.notes.exportLiteral(outfile, level)
+            outfile.write('model_.property(\n')
+            property_.exportLiteral(outfile, level)
             showIndent(outfile, level)
             outfile.write('),\n')
+        outfile.write('score=[\n')
+        outfile.write('property=[\n')
     def build(self, node):
         self.buildAttributes(node, node.attrib, [])
         for child in node:
