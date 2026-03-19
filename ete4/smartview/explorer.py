@@ -717,7 +717,6 @@ def start_server(host='127.0.0.1', port=None, verbose=False, compress=None,
 
 def get_next_available_port(host='127.0.0.1', port_min=5000, port_max=6000):
     """Return the next available port where we can put a server socket."""
-    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     for port in range(port_min, port_max):
         try:
             sock.bind((host, port))  # try to bind to the specified port
@@ -725,6 +724,7 @@ def get_next_available_port(host='127.0.0.1', port_min=5000, port_max=6000):
             return port
         except socket.error:
             pass
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 
 def log_requests(fn):
