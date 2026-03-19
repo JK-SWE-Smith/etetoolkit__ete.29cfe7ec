@@ -1997,32 +1997,59 @@ class Events(GeneratedsSuper):
     """Events at the root node of a clade (e.g. one gene duplication)."""
     subclass = None
     superclass = None
-    def __init__(self, type_=None, duplications=None, speciations=None, losses=None, confidence=None, valueOf_=None):
-        self.type_ = type_
+
+    def __init__(self, type_=None, duplications=None, speciations=None,
+        losses=None, confidence=None, valueOf_=None):
+        self.type_ = _cast(None, type_)
         self.duplications = duplications
         self.speciations = speciations
         self.losses = losses
         self.confidence = confidence
+        self.valueOf_ = valueOf_
+
     def factory(*args_, **kwargs_):
         if Events.subclass:
             return Events.subclass(*args_, **kwargs_)
         else:
             return Events(*args_, **kwargs_)
     factory = staticmethod(factory)
-    def get_type(self): return self.type_
-    def set_type(self, type_): self.type_ = type_
+
+    def get_type(self):
+        return self.type_
+
+    def set_type(self, type_):
+        self.type_ = type_
+
     def validate_EventType(self, value):
         # Validate type EventType, a restriction on xs:token.
         pass
-    def get_duplications(self): return self.duplications
-    def set_duplications(self, duplications): self.duplications = duplications
-    def get_speciations(self): return self.speciations
-    def set_speciations(self, speciations): self.speciations = speciations
-    def get_losses(self): return self.losses
-    def set_losses(self, losses): self.losses = losses
-    def get_confidence(self): return self.confidence
-    def set_confidence(self, confidence): self.confidence = confidence
-    def export(self, outfile, level, namespace_='phy:', name_='Events', namespacedef_=''):
+
+    def get_duplications(self):
+        return self.duplications
+
+    def set_duplications(self, duplications):
+        self.duplications = duplications
+
+    def get_speciations(self):
+        return self.speciations
+
+    def set_speciations(self, speciations):
+        self.speciations = speciations
+
+    def get_losses(self):
+        return self.losses
+
+    def set_losses(self, losses):
+        self.losses = losses
+
+    def get_confidence(self):
+        return self.confidence
+
+    def set_confidence(self, confidence):
+        self.confidence = confidence
+
+    def export(self, outfile, level, namespace_='phy:', name_='Events',
+        namespacedef_=''):
         showIndent(outfile, level)
         outfile.write('<%s%s%s' % (namespace_, name_, namespacedef_ and ' ' + namespacedef_ or '', ))
         already_processed = []
@@ -2034,12 +2061,15 @@ class Events(GeneratedsSuper):
             outfile.write('</%s%s>\n' % (namespace_, name_))
         else:
             outfile.write('/>\n')
-    def exportAttributes(self, outfile, level, already_processed, namespace_='phy:', name_='Events'):
-        pass
-    def exportChildren(self, outfile, level, namespace_='phy:', name_='Events', fromsubclass_=False):
-        if self.type_ is not None:
-            showIndent(outfile, level)
-            outfile.write('<%stype>%s</%stype>\n' % (namespace_, self.gds_format_string(quote_xml(self.type_).encode(ExternalEncoding), input_name='type'), namespace_))
+
+    def exportAttributes(self, outfile, level, already_processed,
+        namespace_='phy:', name_='Events'):
+        if self.type_ is not None and 'type_' not in already_processed:
+            already_processed.append('type_')
+            outfile.write(' type=%s' % (self.gds_format_string(quote_attrib(self.type_).encode(ExternalEncoding), input_name='type'), ))
+
+    def exportChildren(self, outfile, level, namespace_='phy:', name_=
+        'Events', fromsubclass_=False):
         if self.duplications is not None:
             showIndent(outfile, level)
             outfile.write('<%sduplications>%s</%sduplications>\n' % (namespace_, self.gds_format_integer(self.duplications, input_name='duplications'), namespace_))
@@ -2049,8 +2079,9 @@ class Events(GeneratedsSuper):
         if self.losses is not None:
             showIndent(outfile, level)
             outfile.write('<%slosses>%s</%slosses>\n' % (namespace_, self.gds_format_integer(self.losses, input_name='losses'), namespace_))
-        if self.confidence:
+        if self.confidence is not None:
             self.confidence.export(outfile, level, namespace_, name_='confidence')
+
     def hasContent_(self):
         if (
             self.type_ is not None or
@@ -2062,54 +2093,57 @@ class Events(GeneratedsSuper):
             return True
         else:
             return False
+
     def exportLiteral(self, outfile, level, name_='Events'):
         level += 1
         self.exportLiteralAttributes(outfile, level, [], name_)
         if self.hasContent_():
             self.exportLiteralChildren(outfile, level, name_)
-    def exportLiteralAttributes(self, outfile, level, already_processed, name_):
-        pass
-    def exportLiteralChildren(self, outfile, level, name_):
-        if self.type_ is not None:
+
+    def exportLiteralAttributes(self, outfile, level, already_processed, name_
+        ):
+        if self.type_ is not None and 'type_' not in already_processed:
+            already_processed.append('type_')
             showIndent(outfile, level)
-            outfile.write('type_=%s,\n' % quote_python(self.type_).encode(ExternalEncoding))
+            outfile.write('type_ = "%s",\n' % (self.type_,))
+
+    def exportLiteralChildren(self, outfile, level, name_):
         if self.duplications is not None:
             showIndent(outfile, level)
-            outfile.write('duplications=%d,\n' % self.duplications)
+            outfile.write('duplications=%d,\n' % (self.duplications,))
         if self.speciations is not None:
             showIndent(outfile, level)
-            outfile.write('speciations=%d,\n' % self.speciations)
+            outfile.write('speciations=%d,\n' % (self.speciations,))
         if self.losses is not None:
             showIndent(outfile, level)
-            outfile.write('losses=%d,\n' % self.losses)
+            outfile.write('losses=%d,\n' % (self.losses,))
         if self.confidence is not None:
             showIndent(outfile, level)
             outfile.write('confidence=model_.Confidence(\n')
             self.confidence.exportLiteral(outfile, level, name_='confidence')
             showIndent(outfile, level)
             outfile.write('),\n')
+
     def build(self, node):
         self.buildAttributes(node, node.attrib, [])
         for child in node:
             nodeName_ = Tag_pattern_.match(child.tag).groups()[-1]
             self.buildChildren(child, node, nodeName_)
+
     def buildAttributes(self, node, attrs, already_processed):
-        pass
+        value = find_attr_value_('type', node)
+        if value is not None and 'type' not in already_processed:
+            already_processed.append('type')
+            self.type_ = value
+            self.type_ = ' '.join(self.type_.split())
+
     def buildChildren(self, child_, node, nodeName_, fromsubclass_=False):
-        if nodeName_ == 'type':
-            type_ = child_.text
-            type_ = re_.sub(STRING_CLEANUP_PAT, " ", type_).strip()
-            type_ = self.gds_validate_string(type_, node, 'type')
-            self.type_ = type_
-            self.validate_EventType(self.type_)    # validate type EventType
-        elif nodeName_ == 'duplications':
+        if nodeName_ == 'duplications':
             sval_ = child_.text
             try:
                 ival_ = int(sval_)
             except (TypeError, ValueError) as exp:
                 raise_parse_error(child_, 'requires integer: %s' % exp)
-            if ival_ < 0:
-                raise_parse_error(child_, 'requires nonNegativeInteger')
             ival_ = self.gds_validate_integer(ival_, node, 'duplications')
             self.duplications = ival_
         elif nodeName_ == 'speciations':
@@ -2118,8 +2152,6 @@ class Events(GeneratedsSuper):
                 ival_ = int(sval_)
             except (TypeError, ValueError) as exp:
                 raise_parse_error(child_, 'requires integer: %s' % exp)
-            if ival_ < 0:
-                raise_parse_error(child_, 'requires nonNegativeInteger')
             ival_ = self.gds_validate_integer(ival_, node, 'speciations')
             self.speciations = ival_
         elif nodeName_ == 'losses':
@@ -2128,8 +2160,6 @@ class Events(GeneratedsSuper):
                 ival_ = int(sval_)
             except (TypeError, ValueError) as exp:
                 raise_parse_error(child_, 'requires integer: %s' % exp)
-            if ival_ < 0:
-                raise_parse_error(child_, 'requires nonNegativeInteger')
             ival_ = self.gds_validate_integer(ival_, node, 'losses')
             self.losses = ival_
         elif nodeName_ == 'confidence':
