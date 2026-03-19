@@ -474,22 +474,6 @@ class EvolNode(PhyloTree):
         if null.np > altn.np:
             warn("first model should be the alternative, change the order")
             return 1.0
-        try:
-            if hasattr(altn, 'lnL') and hasattr(null, 'lnL'):
-                if null.lnL - altn.lnL < 0:
-                    return chi_high(2 * abs(altn.lnL - null.lnL),
-                                    float(altn.np - null.np))
-                else:
-                    warn("\nWARNING: Likelihood of the alternative model is "
-                         "smaller than null's (%f - %f = %f)" % (
-                             null.lnL, altn.lnL, null.lnL - altn.lnL) +
-                         "\nLarge differences (> 0.1) may indicate mistaken "
-                         "assigantion of null and alternative models")
-                    return 1
-        except KeyError:
-            warn("at least one of %s or %s, was not calculated" % (altn.name,
-                                                                   null.name))
-            exit(self.get_most_likely.__doc__)
 
     def change_dist_to_evol(self, evol, model, fill=False):
 
