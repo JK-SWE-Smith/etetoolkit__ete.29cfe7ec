@@ -36,7 +36,7 @@ def get_subtrees(tree, full_copy=False, properties=None, newick_only=False):
 
     """
     ntrees, ndups = calc_subtrees(tree)
-    return ntrees, ndups, _get_subtrees(tree, full_copy, properties, newick_only)
+    return ntrees, ndups, _get_subtrees(tree, full_copy, newick_only, properties)
 
 def _get_subtrees(tree, full_copy=False, properties=None, newick_only=False):
     # First I need to precalculate all the species trees in tuple (newick) format
