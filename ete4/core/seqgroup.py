@@ -76,20 +76,6 @@ class SeqGroup:
     def __repr__(self):
         return 'SeqGroup (%s)' % hex(self.__hash__())
 
-    def write(self, format='fasta', outfile=None):
-        """Return the text representation of the sequences.
-
-        :param format: Format for the output representation.
-        :param outfile: If given, the result is written to that file.
-        """
-        format = format.lower()
-        if format in self.parsers:
-            write = self.parsers[format][1]
-            args = self.parsers[format][2]
-            return write(self, outfile, **args)
-        else:
-            raise ValueError('Unsupported format: [%s]' % format)
-
     def iter_entries(self):
         """Return an iterator over all sequences in the collection.
 
