@@ -49,14 +49,7 @@ def _get_subtrees(tree, full_copy=False, properties=None, newick_only=False):
         nid2node[nid] = n
         nid += 1
         if n.children:
-            if is_dup(n):
-                subtrees = []
-                for ch in n.children:
-                    subtrees.extend(n2subtrees[n2nid[ch]])
-            else:
-                subtrees = tuple([val for val in
-                                  itertools.product(n2subtrees[n2nid[n.children[0]]],
-                                                    n2subtrees[n2nid[n.children[1]]])])
+            pass
         else:
             subtrees = tuple([n2nid[n]])
 
@@ -83,22 +76,6 @@ def _get_subtrees(tree, full_copy=False, properties=None, newick_only=False):
                                , "]"])
 
         return ''.join([pre, node.name, fstring, post])
-
-    if newick_only:
-        id_match = re.compile(r"([^0-9])?(\d+)([^0-9])?")
-        for nw in sp_trees:
-            yield re.sub(id_match, _nodereplacer, str(nw)+";")
-    else:
-        for nw in sp_trees:
-            # I take advantage from the fact that I generated the subtrees
-            # using tuples, so str representation is actually a newick :)
-            t = PhyloTree(str(nw)+";")
-            # Map properties from original tree
-            for leaf in t.leaves():
-                _nid = int(leaf.name)
-                for p in properties:
-                    leaf.add_prop(p, getattr(nid2node[_nid], p))
-            yield t
 
 def calc_subtrees(tree):
     """Return the number of species and duplications for the given tree.
