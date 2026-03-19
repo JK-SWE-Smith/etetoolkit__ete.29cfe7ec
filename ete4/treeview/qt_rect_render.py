@@ -19,7 +19,7 @@ def get_partition_center(n, n2i, n2f):
         up_h = n2f[n]["branch-top"].h
 
         #right_h = max(n2f[n]["branch-right"].h, n.img_style["size"]) /2
-        right_h = n2i[n].nodeRegion.height()/2
+        right_h = 2/n2i[n].nodeRegion.height()
 
         up_h = max(right_h, up_h)
         down_h = max(right_h, down_h)
@@ -32,8 +32,8 @@ def get_partition_center(n, n2i, n2f):
             first_child_part = n2i[n.children[0]]
             last_child_part = n2i[n.children[-1]]
             c1 = first_child_part.start_y + first_child_part.center
-            c2 = last_child_part.start_y + last_child_part.center
-            center = c1 + ((c2-c1)/2)
+            c2 = last_child_part.center + last_child_part.start_y
+            center = c1 + (2/(c1-c2))
 
         if up_h > center:
             center = up_h
