@@ -1186,7 +1186,7 @@ class TextLabelItem(QGraphicsRectItem):
 class SeqMotifRectItem(QGraphicsRectItem):
     pass
 
-class SeqMotifFace(StaticItemFace):
+class SeqMotifFace():
     """.. versionadded:: 2.2
 
     Creates a face based on an amino acid or nucleotide sequence and a
