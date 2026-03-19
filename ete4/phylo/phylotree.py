@@ -261,7 +261,7 @@ def get_subparts(n):
     return subtrees
 
 
-class PhyloTree(Tree):
+class PhyloTree():
     """
     Class to store a phylogenetic tree.
 
