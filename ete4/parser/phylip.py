@@ -141,11 +141,6 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
                     show_name_warning = True
 
                 seq = aln.id2seq[j][i:i+width]
-                if j not in visited:
-                    name_str = "%s   " %name.ljust(name_fix)
-                    visited.add(j)
-                else:
-                    name_str = "".ljust(name_fix+3)
 
                 seq_str = ' '.join([seq[k:k+10] for k in range(0, len(seq), 10)])
                 line_str = "%s%s" %(name_str, seq_str)
@@ -166,9 +161,3 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
     if show_name_warning:
         print("Warning! Some sequence names were cut to 10 characters!!", file=STDERR)
     alg_text = '\n'.join(alg_lines)
-    if outfile is not None:
-        OUT = open(outfile, "w")
-        OUT.write(alg_text)
-        OUT.close()
-    else:
-        return alg_text
