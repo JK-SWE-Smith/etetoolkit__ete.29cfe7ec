@@ -634,10 +634,10 @@ class PhyloTree(Tree):
             repre = list(n2leaves[n])[0]
             repre.detach()
             if n is not prunned:
+                return repre
+            else:
                 n.up.add_child(repre)
                 n.detach()
-            else:
-                return repre
 
         return prunned
 
