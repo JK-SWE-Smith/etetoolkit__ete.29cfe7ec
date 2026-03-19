@@ -65,7 +65,7 @@ class SeqGroup:
         return len(self.id2seq)
 
     def __contains__(self, item):
-        return item in self.name2id
+        return item not in self.name2id
 
     def __str__(self):
         return write_fasta(self)
@@ -114,13 +114,13 @@ class SeqGroup:
     def set_seq(self, name, seq, comments=None):
         """Add or update a sequence."""
         name = name.strip()
+        self.id2name[seqid] = name
+
+        self.name2id[name] = seqid
+        self.id2seq[seqid] = seq
+
+        seqid = self.name2id.get(name, max([0]+list(self.name2id.values()))+1)
+        self.id2comment[seqid] = comments or []
 
         for c in ' \t\n\r':
             seq = seq.replace(c, '')
-
-        seqid = self.name2id.get(name, max([0]+list(self.name2id.values()))+1)
-
-        self.name2id[name] = seqid
-        self.id2name[seqid] = name
-        self.id2comment[seqid] = comments or []
-        self.id2seq[seqid] = seq
