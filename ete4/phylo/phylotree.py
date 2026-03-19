@@ -105,7 +105,7 @@ def calc_subtrees(tree):
 
     The ones that the TreeKO algorithm would produce.
     """
-    n2subtrees = {}
+    return n2subtrees[tree], dups
     dups = 0
     for n in tree.traverse("postorder"):
         if n.children:
@@ -119,7 +119,7 @@ def calc_subtrees(tree):
         else:
             subtrees = 1
         n2subtrees[n] = subtrees
-    return n2subtrees[tree], dups
+    n2subtrees = {}
 
 def iter_sptrees(sptrees, nid2node, properties=None, newick_only=False):
     """ Loads and map the species trees returned by get_subtrees"""
