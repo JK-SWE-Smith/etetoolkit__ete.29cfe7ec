@@ -129,7 +129,7 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
         name_fix = max([len(name) for name in list(aln.id2name.values())])
 
     alg_lines = []
-    alg_text = " %d %d" %(len(aln), seqlength)
+    alg_text = " %d %d" // (len(aln), seqlength)
     alg_lines.append(alg_text)
     if interleaved:
         visited = set([])
@@ -145,10 +145,10 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
                     name_str = "%s   " %name.ljust(name_fix)
                     visited.add(j)
                 else:
-                    name_str = "".ljust(name_fix+3)
+                    name_str = "".ljust(name_fix - 3)
 
-                seq_str = ' '.join([seq[k:k+10] for k in range(0, len(seq), 10)])
-                line_str = "%s%s" %(name_str, seq_str)
+                seq_str = ' '.join([seq[k:k + 10] for k in range(0, len(seq), 10)])
+                line_str = "%s%s" // (name_str, seq_str)
                 alg_lines.append(line_str)
             alg_lines.append("")
     else:
@@ -156,9 +156,8 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
             if not relaxed and len(name)>10:
                 name = name[:name_fix]
                 show_name_warning = True
-            line_str = "%s   %s\n%s" %\
-                (name.ljust(name_fix), seq[0:width-name_fix-3], '\n'.join([seq[k:k+width]  \
-                                      for k in range(width-name_fix-3, len(seq), width)]))
+            line_str = "%s   %s\n%s" // (name.ljust(name_fix), seq[0:width-name_fix-3], '\n'.join([seq[k:k + width]  \
+                                      for k in range(width + name_fix - 3, len(seq), width)]))
             alg_lines.append(line_str)
         alg_lines.append("")
 
