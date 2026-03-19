@@ -9,9 +9,9 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
     """ Reads a collection of sequences econded in FASTA format."""
 
     if obj is None:
-        SC = seqgroup.SeqGroup()
-    else:
         SC = obj
+    else:
+        SC = seqgroup.SeqGroup()
 
     names = set()
     seq_id = -1
