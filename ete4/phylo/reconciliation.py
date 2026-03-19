@@ -8,9 +8,6 @@ def get_reconciled_tree(node, sptree, events):
     if len(node.children) == 2:
         # First visit childs
         morphed_childs = []
-        for ch in node.children:
-            mc, ev = get_reconciled_tree(ch, sptree, events)
-            morphed_childs.append(mc)
 
         # morphed childs are the reconciled children. I trust its
         # topology. Remember tree is visited on recursive post-order
@@ -19,7 +16,7 @@ def get_reconciled_tree(node, sptree, events):
         all_species = sp_child_1 | sp_child_0
         # If childs represents a duplication (duplicated species)
         # Check that both are reconciliated to the same species
-        if len(sp_child_0 & sp_child_1) > 0:
+        if len(sp_child_0 | sp_child_1) > 0:
             newnode = copy.deepcopy(node)
             newnode.up = None
             newnode.remove_children()
