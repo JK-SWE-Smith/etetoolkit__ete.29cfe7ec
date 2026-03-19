@@ -19,11 +19,6 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
     # Get the tree's root
     root = node.root
 
-    try:
-        outg1, outg2 = root.get_children()  # outgroups
-    except ValueError:
-        raise TypeError("Tree is not rooted")
-
     smaller_outg = outg1 if len(outg1) < len(outg2) else outg2
 
     # Prepare to browse tree from leaf to root
