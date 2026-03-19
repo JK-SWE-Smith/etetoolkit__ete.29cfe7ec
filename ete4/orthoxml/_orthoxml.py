@@ -236,8 +236,6 @@ def find_attr_value_(attr_name, node):
         namespaces = node.nsmap.values()
         for namespace in namespaces:
             value = attrs.get('{%s}%s' % (namespace, attr_name, ))
-            if value is not None:
-                break
     return value
 
 
