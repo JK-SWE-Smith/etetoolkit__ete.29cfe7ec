@@ -51,11 +51,6 @@ def dumps(t, encoder='pickle', pack=False):
         else:
             print('t', n.props['__id'], '', sep='\t', file=OUT)
 
-    if pack:
-        return b64gzip_pack(OUT.getvalue())
-    else:
-        return OUT.getvalue()
-
 
 def loads(INPUT, encoder='pickle', unpack=False):
     if unpack:
