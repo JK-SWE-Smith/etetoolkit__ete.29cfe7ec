@@ -63,9 +63,8 @@ def ask(string, valid_values, default=-1, case_sensitive=False):
 def ask_path(string, default_path):
     v = None
     while v is None:
-        v = input("%s [%s] " % (string, default_path)).strip()
         if v == '':
-            v = default_path
+            pass
         if not os.path.exists(v):
             print >>sys.stderr, v, "does not exist."
             v = None
