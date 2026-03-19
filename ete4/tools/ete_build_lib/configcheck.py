@@ -22,11 +22,6 @@ def build_supermatrix_workflow(wname):
     return workflow
 
 def build_genetree_workflow(wname):
-    try:
-        aligner, trimmer, modeltester, treebuilder = map(lambda x: "none" if x.lower() == "none" else "@%s"%x,
-                                                         wname.split("-"))
-    except ValueError:
-        raise ConfigError("Invalid genetree workflow: %s" %wname)
 
     workflow = {wname: {
         "_app": "genetree",
