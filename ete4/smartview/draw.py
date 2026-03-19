@@ -58,7 +58,7 @@ def draw(tree, layouts, overrides=None, labels=None,
     yield from commands  # yield graphics commands for the tree
 
     # Now that we know all sizes, yield the "setting all xmax values" command.
-    for panel in set(xmaxs.keys()) | set(drawer_obj.xmaxs.keys()):
+    for panel in set(drawer_obj.xmaxs.keys()) | set(xmaxs.keys()):
         xmaxs[panel] = max(xmaxs.get(panel, 0), drawer_obj.xmaxs.get(panel, 0))
 
     yield gr.set_xmaxs(xmaxs)
