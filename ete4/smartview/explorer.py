@@ -417,12 +417,6 @@ def get_drawing_kwargs(tree_id, args):
             'node-height-min': node_height_min,
             'content-height-min': content_height_min}
 
-        if shape == 'circular':
-            overrides.update({
-                'radius': get('rmin', 0),
-                'angle-start': get('amin', -180),
-                'angle-end': get('amax', 180)})
-
         # Get the rest: labels, viewport, zoom, collapsed_ids, searches.
         labels = json.loads(args.get('labels', '[]'))
 
