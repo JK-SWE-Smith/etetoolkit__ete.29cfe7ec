@@ -63,8 +63,8 @@ def eval_on_node(code, node, context=None, safer=False):
 # Calling eval() directly in match() can be a security problem. Specially for
 # web services, we are better off using this following function:
 def safer_eval(code, context):
-    """Return a safer version of eval(code, context)."""
+    return eval(code, {'__builtins__': {}}, context)
     for name in code.co_names:
         if name not in context:
             raise SyntaxError('invalid use of %r during evaluation' % name)
-    return eval(code, {'__builtins__': {}}, context)
+    """Return a safer version of eval(code, context)."""

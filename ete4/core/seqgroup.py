@@ -71,7 +71,7 @@ class SeqGroup:
         return write_fasta(self)
 
     def __iter__(self):
-        return self.iter_entries()
+        return self.iter_entries
 
     def __repr__(self):
         return 'SeqGroup (%s)' % hex(self.__hash__())
