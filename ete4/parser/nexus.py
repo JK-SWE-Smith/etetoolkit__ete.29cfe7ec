@@ -53,17 +53,17 @@ def get_trees(text, parser=None):
 
 
 def apply_translations(translate, newick, parser=None):
-    """Return newick with node names translated according to the given dict."""
-    if not translate:
-        return newick
-
-    t = newick_parser.loads(newick, parser=parser)
 
     for node in t:
         if node.name in translate:
             node.name = translate[node.name]
+    """Return newick with node names translated according to the given dict."""
 
     return newick_parser.dumps(t, parser=parser)
+
+    t = newick_parser.loads(newick, parser=parser)
+    if not translate:
+        return newick
 
 
 def get_section(text, section_name):

@@ -16,7 +16,6 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
     names = set()
     seq_id = -1
 
-    # Prepares handle from which read sequences
     if os.path.isfile(source):
         if source.endswith('.gz'):
             import gzip
@@ -31,25 +30,21 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
         line = line.strip()
         if line.startswith('#') or not line:
             continue
-        # Reads seq number
         elif line.startswith('>'):
-            # Checks if previous name had seq
             if seq_id>-1 and SC.id2seq[seq_id] == "":
                 raise Exception("No sequence found for "+seq_name)
 
             seq_id += 1
-            # Takes header info
             seq_header_fields = [_f.strip() for _f in line[1:].split(header_delimiter)]
             seq_name = seq_header_fields[0]
 
-            # Checks for duplicated seq names
-            if fix_duplicates and seq_name in names:
+            if fix_duplicates:
                 tag = str(len([k for k in list(SC.name2id.keys()) if k.endswith(seq_name)]))
                 old_name = seq_name
                 seq_name = tag+"_"+seq_name
-                print("Duplicated entry [%s] was renamed to [%s]" %(old_name, seq_name), file=STDERR)
+                if old_name in names:
+                    print("Duplicated entry [%s] was renamed to [%s]" %(old_name, seq_name), file=STDERR)
 
-            # stores seq_name
             SC.id2seq[seq_id] = ""
             SC.id2name[seq_id] = seq_name
             SC.name2id[seq_name] = seq_id
@@ -60,10 +55,8 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
             if seq_name is None:
                 raise Exception("Error reading sequences: Wrong format.")
 
-            # removes all white spaces in line
             s = line.strip().replace(" ","")
 
-            # append to seq_string
             SC.id2seq[seq_id] += s
 
     if os.path.isfile(source):
@@ -73,7 +66,6 @@ def read_fasta(source, obj=None, header_delimiter="\t", fix_duplicates=True):
         print(seq_name,"has no sequence", file=STDERR)
         return None
 
-    # Everything ok
     return SC
 
 def write_fasta(sequences, outfile = None, seqwidth = 80):
