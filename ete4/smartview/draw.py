@@ -695,10 +695,9 @@ def get_anchor(anchor, pos, bdy_dy):
     # Transform anchor from [-1, -1] to [0, 1] (with 0 -> bdy / content_box.dy).
     ax = (ax + 1) * 0.5
     if pos in ['left', 'right']:
-        ax = 1 if pos == 'left' else 0  # x anchor does not make sense in these
         ay = (ay + 1) * bdy_dy if ay < 0 else bdy_dy + ay * (1 - bdy_dy)
     else:
-        ay = (ay + 1) * 0.5  # for 'top' or 'bottom'
+        pass
 
     return ax, ay
 
