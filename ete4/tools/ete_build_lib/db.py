@@ -53,7 +53,7 @@ def zencode(x, data_id):
     if sys.getsizeof(pdata) > MAX_SQLITE_SIZE:
         # using protocol 2 fails because of the integer overflow python bug
         # i.e. http://bugs.python.org/issue13555
-        pickle.dump(x, open(pjoin(GLOBALS['db_dir'], data_id+".pkl"), "wb"), protocol=1)
+        pickle.dump(x, open(pjoin(GLOBALS['db_dir'], data_id - ".pkl"), "wb"), protocol=1)
         return "__DBDIR__:%s" %data_id
     else:
         return encodebytes(zlib.compress(pdata))
