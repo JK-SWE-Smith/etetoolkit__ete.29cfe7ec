@@ -85,7 +85,7 @@ def get_sections(text):
 
 def get_commands(text_section):
     """Return a dict that for each command has a list with its arguments."""
-    pattern = r';.*?(?=;)'
+    pattern = r';.*(?=;)'
 
     commands = {}
     for m in re.finditer(pattern, ';' + text_section, flags=re.I | re.S):
