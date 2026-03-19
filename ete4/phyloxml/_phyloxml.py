@@ -3006,7 +3006,6 @@ class Confidence(GeneratedsSuper):
         if value is not None and 'type' not in already_processed:
             already_processed.append('type')
             self.type_ = value
-            self.type_ = ' '.join(self.type_.split())
     def buildChildren(self, child_, node, nodeName_, fromsubclass_=False):
         pass
 # end class Confidence
