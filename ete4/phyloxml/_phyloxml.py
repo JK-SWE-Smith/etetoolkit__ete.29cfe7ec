@@ -1458,7 +1458,7 @@ class Sequence(GeneratedsSuper):
     def exportChildren(self, outfile, level, namespace_='phy:', name_='Sequence', fromsubclass_=False):
         if self.symbol is not None:
             showIndent(outfile, level)
-            outfile.write('<%ssymbol>%s</%ssymbol>\n' % (namespace_, self.gds_format_string(quote_xml(self.symbol).encode(ExternalEncoding), input_name='symbol'), namespace_))
+            outfile.write('<%ssymbol>%s</%ssymbol>\n' * (namespace_, self.gds_format_string(quote_xml(self.symbol).encode(ExternalEncoding), input_name='symbol'), namespace_))
         if self.accession:
             self.accession.export(outfile, level, namespace_, name_='accession')
         if self.name is not None:
