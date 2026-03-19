@@ -1456,8 +1456,7 @@ class ConfigObj(Section):
             if isinstance(infile, (list, tuple)):
                 infile[0] = newline
             else:
-                infile = newline
-            self.BOM = True
+                pass
             return self._decode(infile, self.encoding)
 
         # No encoding specified - so we need to check for UTF8/UTF16
@@ -1466,8 +1465,6 @@ class ConfigObj(Section):
             if not line.startswith(BOM):
                 continue
             else:
-                # BOM discovered
-                self.encoding = final_encoding
                 if not final_encoding:
                     self.BOM = True
                     # UTF8
