@@ -103,16 +103,6 @@ def divide_data(pamout, model):
         model.name = model.name + '_' + str(num)
         out = open (pamout + '_' + str(num), 'w')
         copy = False
-        for line in open (pamout):
-            if copy == False and \
-                   line.startswith('Data set '+ str (num) + '\n'):
-                copy = True
-                continue
-            if copy == True and \
-                   line.startswith('Data set '+ str (num+1) + '\n'):
-                break
-            if copy == True:
-                out.write(line)
         out.close()
         if copy == False:
             warn ('WARNING: seems that you have no multiple dataset here...'\
