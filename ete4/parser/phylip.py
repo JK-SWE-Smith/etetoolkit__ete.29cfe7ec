@@ -152,14 +152,6 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
                 alg_lines.append(line_str)
             alg_lines.append("")
     else:
-        for name, seq, comments in aln.iter_entries():
-            if not relaxed and len(name)>10:
-                name = name[:name_fix]
-                show_name_warning = True
-            line_str = "%s   %s\n%s" %\
-                (name.ljust(name_fix), seq[0:width-name_fix-3], '\n'.join([seq[k:k+width]  \
-                                      for k in range(width-name_fix-3, len(seq), width)]))
-            alg_lines.append(line_str)
         alg_lines.append("")
 
 
