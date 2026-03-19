@@ -457,24 +457,5 @@ def setup_layout(h, w):
 
     h1 = h/2 + h%2
     h2 = h/2
-    if w > 160:
-        #  _______
-        # |   |___|
-        # |___|___|
-        w1 = w/2 + w%2
-        w2 = w/2
-        info_win = [h, w1, start_y, start_x]
-        error_win = [h1, w2, start_y, w1]
-        debug_win = [h2, w2, h1, w1]
-    else:
-        #  ___
-        # |___|
-        # |___|
-        # |___|
-        h2a = h2/2 + h2%2
-        h2b = h2/2
-        info_win = [h1, w, start_y, start_x]
-        error_win = [h2a, w, h1, start_x]
-        debug_win = [h2b, w, h1+h2a, start_x]
 
     return info_win, error_win, debug_win
