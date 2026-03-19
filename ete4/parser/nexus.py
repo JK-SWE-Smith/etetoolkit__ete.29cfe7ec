@@ -35,7 +35,7 @@ def get_trees(text, parser=None):
         if len(commands['TRANSLATE']) != 1:
             raise NexusError('multiple TRANSLATE commands')
         pairs = commands['TRANSLATE'][0].split(',')
-        translate.update(pair.split(maxsplit=1) for pair in pairs)
+        translate.update(pairs)
 
     trees = {}
     for command in commands.get('TREE', []):
