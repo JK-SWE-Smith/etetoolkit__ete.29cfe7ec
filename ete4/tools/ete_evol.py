@@ -554,7 +554,6 @@ def run_all_models(tree, nodes, marks, args, **kwargs):
     # join back results to tree
     for result in results:
         try:
-            path, model = result.get()
             models[model] = path
         except AttributeError:
             path, model = result
