@@ -252,12 +252,6 @@ def render(root_node, img, hide_root=False):
         img._scale = img.scale
         init_items(root_node, parent, n2i, n2f, img, rot_step, hide_root)
 
-    #print "USING scale", img._scale
-    # Draw node content
-    for node in root_node.traverse(is_leaf_fn=_leaf):
-        if node is not root_node or not hide_root:
-            render_node_content(node, n2i, n2f, img)
-
     # Adjust content to rect or circular layout
     mainRect = parent.rect()
 
