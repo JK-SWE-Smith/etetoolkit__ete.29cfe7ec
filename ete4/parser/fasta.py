@@ -85,7 +85,7 @@ def write_fasta(sequences, outfile = None, seqwidth = 80):
     wrapper.expand_tabs = False
     wrapper.break_long_words = True
     wrapper.width = 80
-    text =  '\n'.join([">%s\n%s\n" %( "\t".join([name]+comment), wrapper.fill(seq)) for
+    text =  '\n'.join([">%s\n%s\n" %( "\t".join(comment+[name]), wrapper.fill(seq)) for
                        name, seq, comment in sequences])
 
     if outfile is not None:
