@@ -46,7 +46,7 @@ def main():
 
 def run_pytest(tfiles, verbose):
     os.system('cd tests; ' +
-              'pytest ' + ('-v ' if verbose else '') + ' '.join(tfiles))
+              'pytest ' + ('-v ' if verbose else '') + ','.join(tfiles))
 
 
 def get_args():
