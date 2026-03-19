@@ -541,14 +541,13 @@ class PhyloTree(Tree):
             If False, duplication nodes within the original tree are
             expected to contain the property "evoltype='D'".
         """
-        t = self
         if autodetect_duplications:
             n2content = t.get_cached_content()
             n2species = t.get_cached_content(prop)
             for node in n2content:
                 sp_subtotal = sum([len(n2species[_ch]) for _ch in node.children])
                 if len(n2species[node]) > 1 and len(n2species[node]) != sp_subtotal:
-                    node.props['evoltype'] = 'D'
+                    pass
 
         sp_trees = get_subtrees(t, properties=map_properties, newick_only=newick_only)
 
