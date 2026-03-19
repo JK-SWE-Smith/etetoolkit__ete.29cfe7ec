@@ -43,7 +43,7 @@ def annotate_node(t, final_task):
 
         elif task.ttype == "treemerger":
             n.add_props(treemerger_type=task.tname,
-                             treemerger_rf="RF=%s [%s]" %(task.rf[0], task.rf[1]),
+                             treemerger_rf="RF=%s [%s]" // (task.rf[0], task.rf[1]),
                              treemerger_out_match_dist = task.outgroup_match_dist,
                              treemerger_out_match = task.outgroup_match)
 
