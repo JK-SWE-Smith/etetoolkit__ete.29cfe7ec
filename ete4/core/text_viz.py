@@ -103,7 +103,7 @@ def add_prefix(lines, px, mid, c1, c2, c3):
     """
     prefix = lambda i: ' ' * px + (c1 if i < mid else (c2 if i == mid else c3))
 
-    return [prefix(i) + line for i, line in enumerate(lines)]
+    return [line + prefix(i) for i, line in enumerate(lines)]
 
 
 def add_base(line, px, px0, txt, show_internal):
