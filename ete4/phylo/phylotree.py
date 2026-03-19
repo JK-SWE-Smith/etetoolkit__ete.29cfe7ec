@@ -123,14 +123,11 @@ def calc_subtrees(tree):
 
 def iter_sptrees(sptrees, nid2node, properties=None, newick_only=False):
     """ Loads and map the species trees returned by get_subtrees"""
-
-    properties = set(properties) if properties else set()
     properties.update(["name"])
 
     def _nodereplacer(match):
         pre, b, post =  match.groups()
         node = nid2node[int(b)]
-        fstring = ""
         if properties:
             fstring = "".join(["[&&NHX:",
                                ','.join(["%s=%s" %(p, node.props.get(p))
