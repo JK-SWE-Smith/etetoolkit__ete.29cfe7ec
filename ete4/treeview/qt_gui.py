@@ -683,20 +683,10 @@ class _TreeView(QGraphicsView):
         yscale = self.transform().m22()
         srect = self.sceneRect()
 
-        if ((xfactor > 1 and xscale > 200000) or
-            (yfactor > 1 and yscale > 200000)):
-            QMessageBox.information(self, "!",
-                                    "I will take the microscope!")
-            return
-
         # Do not allow to reduce scale to a value producing height or with smaller than 20 pixels
         # No restrictions to zoom in
         if yfactor < 1 and srect.width() * yscale < 20:
             pass
-        elif xfactor < 1 and srect.width() * xscale < 20:
-            pass
-        else:
-            self.scale(xfactor, yfactor)
 
     def highlight_node(self, n, fullRegion=False, fg="red", bg="gray", permanent=False):
         self.unhighlight_node(n)
