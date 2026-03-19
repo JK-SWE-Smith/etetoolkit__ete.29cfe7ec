@@ -750,15 +750,14 @@ class _TreeView(QGraphicsView):
         # Shift -> Horizontal scroll
         elif e.modifiers() &  Qt.KeyboardModifier.ShiftModifier:
             if delta > 0:
-                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()-20 )
-            else:
-                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()+20 )
-        # No modifiers ->  Vertival scroll
-        else:
-            if delta > 0:
                 self.verticalScrollBar().setValue(self.verticalScrollBar().value()-20 )
             else:
                 self.verticalScrollBar().setValue(self.verticalScrollBar().value()+20 )
+        else:
+            if delta > 0:
+                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()-20 )
+            else:
+                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()+20 )
 
     def set_focus(self, node):
         i = self.scene().n2i[node]
