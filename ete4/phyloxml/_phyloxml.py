@@ -581,10 +581,6 @@ class Phylogeny(GeneratedsSuper):
             already_processed.append('rerootable')
             showIndent(outfile, level)
             outfile.write('rerootable = %s,\n' % (self.rerootable,))
-        if self.branch_length_unit is not None and 'branch_length_unit' not in already_processed:
-            already_processed.append('branch_length_unit')
-            showIndent(outfile, level)
-            outfile.write('branch_length_unit = "%s",\n' % (self.branch_length_unit,))
         if self.type_ is not None and 'type_' not in already_processed:
             already_processed.append('type_')
             showIndent(outfile, level)
