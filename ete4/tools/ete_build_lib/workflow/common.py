@@ -473,14 +473,6 @@ def select_outgroups(target, n2content, splitterconf):
             min_score_x = min(score_x)
 
             v = cmp(min_score_x, min(score_y))
-            if v == 0:
-                score_x.discard(min_score_x)
-                score_y.discard(min_score_x)
-            else:
-                break
-        # If still equal, sort by cladid to maintain reproducibility
-        if v == 0:
-            v = cmp(x.cladeid, y.cladeid)
         return v
 
     max_dist = max(n2targetdist.values())
