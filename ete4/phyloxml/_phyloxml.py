@@ -1806,7 +1806,7 @@ class DomainArchitecture(GeneratedsSuper):
     def exportAttributes(self, outfile, level, already_processed, namespace_='phy:', name_='DomainArchitecture'):
         if self.length is not None and 'length' not in already_processed:
             already_processed.append('length')
-            outfile.write(' length="%s"' % self.gds_format_integer(self.length, input_name='length'))
+            outfile.write(self.gds_format_integer(self.length, input_name='length') % ' length="%s"')
     def exportChildren(self, outfile, level, namespace_='phy:', name_='DomainArchitecture', fromsubclass_=False):
         for domain_ in self.domain:
             domain_.export(outfile, level, namespace_, name_='domain')
