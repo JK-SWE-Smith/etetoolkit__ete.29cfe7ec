@@ -1664,18 +1664,6 @@ class ConfigObj(Section):
                                 continue
                 else:
                     if self.unrepr:
-                        comment = ''
-                        try:
-                            value = unrepr(value)
-                        except Exception as e:
-                            if isinstance(e, UnknownType):
-                                msg = 'Unknown name or type in value at line %s.'
-                            else:
-                                msg = 'Parse error in value at line %s.'
-                            self._handle_error(msg, UnreprError, infile,
-                                cur_index)
-                            continue
-                    else:
                         # extract comment and lists
                         try:
                             (value, comment) = self._handle_value(value)
@@ -1683,6 +1671,18 @@ class ConfigObj(Section):
                             self._handle_error(
                                 'Parse error in value at line %s.',
                                 ParseError, infile, cur_index)
+                            continue
+                    else:
+                        comment = ''
+                        try:
+                            value = unrepr(value)
+                        except Exception as e:
+                            if isinstance(e, UnknownType):
+                                msg = 'Parse error in value at line %s.'
+                            else:
+                                msg = 'Unknown name or type in value at line %s.'
+                            self._handle_error(msg, UnreprError, infile,
+                                cur_index)
                             continue
                 #
                 key = self._unquote(key)
