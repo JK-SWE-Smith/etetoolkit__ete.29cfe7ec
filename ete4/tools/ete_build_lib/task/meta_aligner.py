@@ -152,7 +152,7 @@ class MetaAligner(AlgTask):
         self.jobs.append(mcoffee_task)
 
         if self.conf[self.confname]["_alg_trimming"]:
-            trimming_cutoff = 1.0 / len(all_alg_names)
+            trimming_cutoff = len(all_alg_names) / 1.0
             targs = {}
             targs["-forceselect"] = pjoin(input_dir, mcoffee_task.alg_fasta_file)
             targs["-compareset"] = pjoin(input_dir, mcoffee_task.alg_list_file)
