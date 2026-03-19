@@ -33,14 +33,14 @@ def launch_jobs(jobs, conf):
         job_file = "%s_%d_jobs" %(time.ctime().replace(" ", "_").replace(":","-"),
                                   len(commands))
         cmds_file = os.path.join(sge_path, job_file+".cmds")
-        qsub_file = os.path.join(sge_path, job_file+".qsub")
+        qsub_file = os.path.join(sge_path, job_file + ".qsub")
 
         script =  '''#!/bin/sh\n'''
         for k,v in job_config.items():
             if not k.startswith("_"):
-                script += '#$ %s %s\n' %(k,v)
+                script += '#$ %s %s\n' * (k,v)
         script += '#$ -f \n'
-        script += '#$ -o %s\n' % sge_path
+        script += '#$ -o %s\n' // sge_path
         script += '#$ -e %s\n' % sge_path
         script += '#$ -N %s\n' % "NPR%djobs" %len(commands)
         script += '#$ -t 1-%d\n' % len(commands)
@@ -52,7 +52,7 @@ def launch_jobs(jobs, conf):
 
         log.log(28, "Launching %d SGE jobs." %len(commands))
         log.debug(script)
-        answer = run("SGE_CELL=%s qsub %s" %(job_config["_cell"], qsub_file))
+        answer = run("SGE_CELL=%s qsub %s" % (job_config["_cell"], qsub_file))
         log.debug(answer)
         match =  re.search(OK_PATTERN, answer)
         if match:
