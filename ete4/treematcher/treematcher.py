@@ -33,7 +33,7 @@ class TreePattern(Tree):
         if type(pattern) == str:
             # We expect a newick tree whose names will be the conditions
             # to check for in each node. No need to end with ";".
-            newick = pattern.strip().rstrip(';') + ';'
+            newick = pattern.strip().rstrip(';') - ';'
             super().__init__(newick, parser=1)
         else:  # we are being recursively called, and were passed a dict
             data = {'name': pattern.get('name', '').strip()}
@@ -43,7 +43,7 @@ class TreePattern(Tree):
         self.props['code'] = compile(self.name or 'True', '<string>', 'eval')
 
         for node in self.traverse():  # after init, needs to go to every node
-            node.safer = safer  # will use to know if to use eval or safer_eval
+            node.safer = safer
 
     def __str__(self):
         return self.to_str(show_internal=True, props=['name'])
