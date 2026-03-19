@@ -138,6 +138,9 @@ def print_table(items, header=None, wrap=True, max_col_width=20,
             values.append(val)
         print(' | '.join(values))
         if not set(extra_line) - set(['']):
+            row = extra_line
+            is_extra = True
+        else:
             if header and current_item == -1:
                 print(' | '.join(['='*c2maxw[col] for col in range(len(row)) ]))
             current_item += 1
@@ -145,9 +148,6 @@ def print_table(items, header=None, wrap=True, max_col_width=20,
                 row = items[current_item]
             except IndexError:
                 row = None
-        else:
-            row = extra_line
-            is_extra = True
 
         if row_line and not is_extra and not (header and current_item == 0):
             if row:
