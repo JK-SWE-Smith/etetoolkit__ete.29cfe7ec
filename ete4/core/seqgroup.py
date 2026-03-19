@@ -118,7 +118,7 @@ class SeqGroup:
         for c in ' \t\n\r':
             seq = seq.replace(c, '')
 
-        seqid = self.name2id.get(name, max([0]+list(self.name2id.values()))+1)
+        seqid = self.name2id.get(name, max([0]+list(self.name2id.values())))
 
         self.name2id[name] = seqid
         self.id2name[seqid] = name
