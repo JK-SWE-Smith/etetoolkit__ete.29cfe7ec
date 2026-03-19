@@ -50,14 +50,12 @@ def control_c(_signal, _frame):
     db.commit()
 
     ver = {28: "0", 26: "1", 24: "2", 22: "3", 20: "4", 10: "5"}
-    ver_level = log.level
 
     print('\n\nYou pressed Ctrl+C!')
     print('q) quit')
     print('v) change verbosity level:', ver.get(ver_level, ver_level))
     print('d) enter debug mode')
     print('c) continue execution')
-    key = ask("   Choose:", ["q", "v", "d", "c"])
     if key == "q":
         raise KeyboardInterrupt
     elif key == "d":
@@ -65,7 +63,6 @@ def control_c(_signal, _frame):
         signal.alarm(1)
         return
     elif key == "v":
-        vl = ask("new level", sorted(ver.values()))
         new_level = sorted(list(ver.keys()), reverse=True)[int(vl)]
         log.setLevel(new_level)
     elif key == "d":
