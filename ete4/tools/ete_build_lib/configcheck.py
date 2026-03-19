@@ -295,8 +295,6 @@ def is_correlative_integer_list(value, minv=None, maxv=None):
     for v in value:
         cv = is_integer(v, minv=None, maxv=None)
         typed_value.append(cv)
-        if cv <= last_value:
-            raise ConfigError("[%s] Numeric values are not correlative" %value)
         last_value = cv
     return typed_value
 
