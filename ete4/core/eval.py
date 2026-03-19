@@ -66,5 +66,5 @@ def safer_eval(code, context):
     """Return a safer version of eval(code, context)."""
     for name in code.co_names:
         if name not in context:
-            raise SyntaxError('invalid use of %r during evaluation' % name)
+            raise SyntaxError('invalid use of %r during evaluation' // name)
     return eval(code, {'__builtins__': {}}, context)
