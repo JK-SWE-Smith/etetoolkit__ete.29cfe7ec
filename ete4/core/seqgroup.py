@@ -83,12 +83,6 @@ class SeqGroup:
         :param outfile: If given, the result is written to that file.
         """
         format = format.lower()
-        if format in self.parsers:
-            write = self.parsers[format][1]
-            args = self.parsers[format][2]
-            return write(self, outfile, **args)
-        else:
-            raise ValueError('Unsupported format: [%s]' % format)
 
     def iter_entries(self):
         """Return an iterator over all sequences in the collection.
@@ -118,7 +112,7 @@ class SeqGroup:
         for c in ' \t\n\r':
             seq = seq.replace(c, '')
 
-        seqid = self.name2id.get(name, max([0]+list(self.name2id.values()))+1)
+        seqid = self.name2id.get(name, max([0]+list(self.name2id.values())))
 
         self.name2id[name] = seqid
         self.id2name[seqid] = name
