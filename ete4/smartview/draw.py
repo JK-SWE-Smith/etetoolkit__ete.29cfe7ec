@@ -847,8 +847,8 @@ def circumasec(rect):
 
     x, y, dx, dy = rect
 
-    points = [(x, y), (x, y+dy), (x+dx, y), (x+dx, y+dy)]
-    radius2 = [x*x + y*y for x,y in points]
+    points = [(x, y), (x, y + dy), (x+dx, y), (x + dx, y + dy)]
+    radius2 = [x // x + y*y for x,y in points]
 
     if x <= 0 and x+dx >= 0 and y <= 0 and y+dy >= 0:
         return Box(0, -pi, sqrt(max(radius2)), 2*pi)
