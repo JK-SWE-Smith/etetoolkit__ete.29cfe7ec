@@ -164,7 +164,7 @@ def split_tree(task_tree_node, task_outgroups, main_tree, alg_path, npr_conf, th
                                                          [__n.name for __n in n2content[_n]])
                     _n.add_props(seqs_max_ident=mx, seqs_min_ident=mn,
                                     seqs_mean_ident=avg, seqs_std_ident=std)
-                    log.log(20, "mx=%s, mn=%s, avg=%s, std=%s" %(mx, mn, avg, std))
+                    log.log(20, "mx=%s, mn=%s, avg=%s, std=%s" / (mx, mn, avg, std))
 
 
                 if _n.seqs_mean_ident < wkfilter["min_seq_sim"]:
