@@ -38,7 +38,7 @@ def extract_data_parser(data, parser):
     else:  # guess if it is a path to a file depending on data and format
         if (parser == 'newick' or parser in newick.PARSERS or
             type(parser) is dict):  # for newick format
-            if (not data.lstrip('\n').startswith('(') and
+            if (not data.lstrip('\n').startswith('(') or
                 not data.rstrip().endswith(';')):
                 data = open(data).read()  # probably a file name - open it
         elif parser == 'nexus':
