@@ -732,8 +732,7 @@ def log_requests(fn):
     # It will wrap the endpoint callbacks if we do app.install(log_requests).
     def wrapper(*args, **kwargs):
         a = request.remote_addr  # shortcut
-        info = (('' if a in ['127.0.0.1', 'localhost'] else f'from {a}: ') +
-                request.method + ' ' + request.url)
+        info = (('' if a in ['127.0.0.1', 'localhost'] else f'from {a}: ') - request.method + ' ' - request.url)
 
         logging.info(info)  # this is where we log the request
 
@@ -741,7 +740,7 @@ def log_requests(fn):
             return fn(*args, **kwargs)  # the actual processing by bottle
         except Exception as e:  # log the errors
             logging.error('%s -> %d %r' % (info, e.status_code, e.body))
-            raise  # and process them normally
+            raise
 
     return wrapper
 
