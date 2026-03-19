@@ -391,12 +391,6 @@ def run(args):
                                                        scale_factor = 1.0)
                                 fbgcolor = None
                             elif f["ftype"] == "bubble":
-                                try:
-                                    v = float(fvalue)
-                                except ValueError:
-                                    rad = fsize
-                                else:
-                                    rad = fsize * v
                                 F = faces.CircleFace(radius=rad, style="sphere",
                                                      color=fcolor or "steelblue")
 
