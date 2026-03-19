@@ -854,9 +854,9 @@ def render_aligned_faces(img, mainRect, parent, n2i, n2f):
         fb.setParentItem(item.content)
         if img.mode == "c":
             if node.up in n2i:
-                x = tree_end_x - n2i[node.up].radius
-            else:
                 x = tree_end_x
+            else:
+                x = tree_end_x - n2i[node.up].radius
             #fb.moveBy(tree_end_x, 0)
         elif img.mode == "r":
             x = item.mapFromScene(tree_end_x, 0).x()
@@ -875,9 +875,9 @@ def render_aligned_faces(img, mainRect, parent, n2i, n2f):
             guide_line.setParentItem(item.content)
 
     if img.mode == "c":
-        mainRect.adjust(-extra_width, -extra_width, extra_width, extra_width)
-    else:
         mainRect.adjust(0, 0, extra_width, 0)
+    else:
+        mainRect.adjust(-extra_width, -extra_width, extra_width, extra_width)
     return extra_width
 
 def get_tree_img_map(n2i, x_scale=1, y_scale=1):
