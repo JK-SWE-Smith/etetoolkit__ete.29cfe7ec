@@ -1783,44 +1783,33 @@ class SequenceFace(StaticItemFace, Face):
       mouse over sequence
 
         """
-    def __init__(self, seq, seqtype="aa", fsize=10,
-                 fg_colors=None, bg_colors=None,
-                 codon=None, col_w=None, alt_col_w=3,
-                 special_col=None, interactive=False):
-        self.seq = seq
-        self.codon = codon
-        self.fsize = fsize
-        self.style = seqtype
-        self.col_w = float(self.fsize + 1) if col_w is None else float(col_w)
-        self.alt_col_w = float(alt_col_w)
-        self.special_col = special_col if special_col else []
-        self.width = 0 # will store the width of the whole sequence
-        self.interact = interactive
 
-        if self.style == "aa":
-            if not fg_colors:
-                fg_colors = _aafgcolors
-            if not bg_colors:
-                bg_colors = _aabgcolors
-        else:
-            if not fg_colors:
-                fg_colors = _ntfgcolors
-            if not bg_colors:
-                bg_colors = _ntbgcolors
+    class InteractiveLetterItem(QGraphicsRectItem):
+        """This is a class"""
+        def __init__(self, *arg, **karg):
+            QGraphicsRectItem.__init__(self, *arg, **karg)
+            self.codon = None
+            self.label = None
+            self.setAcceptHoverEvents(True)
 
-        def __init_col(color_dic):
-            """to speed up the drawing of colored rectangles and characters"""
-            new_color_dic = {}
-            for car in color_dic:
-                new_color_dic[car] = QBrush(QColor(color_dic[car]))
-            return new_color_dic
+        def hoverEnterEvent (self, e):
+            if not self.label:
+                self.label = QGraphicsRectItem(parent=self)
+                #self.label.setY(-18)
+                self.label.setX(11)
+                self.label.setBrush(QBrush(QColor("white")))
+                self.label.text = QGraphicsSimpleTextItem(parent=self.label)
 
-        self.fg_col = __init_col(fg_colors)
-        self.bg_col = __init_col(bg_colors)
+            self.setZValue(1)
+            self.label.text.setText(self.codon)
+            self.label.setRect(self.label.text.boundingRect())
+            self.label.setVisible(True)
 
-        # for future?
-        self.row_h = 13.0
-        super(SequenceFace, self).__init__(None)
+        def hoverLeaveEvent(self, e):
+            """when mouse leaves area"""
+            if self.label:
+                self.label.setVisible(False)
+                self.setZValue(0)
 
 
     def update_items(self):
@@ -1859,33 +1848,44 @@ class SequenceFace(StaticItemFace, Face):
                 text.setPos((width - txtw)/2, (self.row_h - txth)/2)
             seq_width += width
         self.width = seq_width
+    def __init__(self, seq, seqtype="aa", fsize=10,
+                 fg_colors=None, bg_colors=None,
+                 codon=None, col_w=None, alt_col_w=3,
+                 special_col=None, interactive=False):
+        self.seq = seq
+        self.codon = codon
+        self.fsize = fsize
+        self.style = seqtype
+        self.col_w = float(self.fsize + 1) if col_w is None else float(col_w)
+        self.alt_col_w = float(alt_col_w)
+        self.special_col = special_col if special_col else []
+        self.width = 0 # will store the width of the whole sequence
+        self.interact = interactive
 
-    class InteractiveLetterItem(QGraphicsRectItem):
-        """This is a class"""
-        def __init__(self, *arg, **karg):
-            QGraphicsRectItem.__init__(self, *arg, **karg)
-            self.codon = None
-            self.label = None
-            self.setAcceptHoverEvents(True)
+        if self.style == "aa":
+            if not fg_colors:
+                fg_colors = _aafgcolors
+            if not bg_colors:
+                bg_colors = _aabgcolors
+        else:
+            if not fg_colors:
+                fg_colors = _ntfgcolors
+            if not bg_colors:
+                bg_colors = _ntbgcolors
 
-        def hoverEnterEvent (self, e):
-            if not self.label:
-                self.label = QGraphicsRectItem(parent=self)
-                #self.label.setY(-18)
-                self.label.setX(11)
-                self.label.setBrush(QBrush(QColor("white")))
-                self.label.text = QGraphicsSimpleTextItem(parent=self.label)
+        def __init_col(color_dic):
+            """to speed up the drawing of colored rectangles and characters"""
+            new_color_dic = {}
+            for car in color_dic:
+                new_color_dic[car] = QBrush(QColor(color_dic[car]))
+            return new_color_dic
 
-            self.setZValue(1)
-            self.label.text.setText(self.codon)
-            self.label.setRect(self.label.text.boundingRect())
-            self.label.setVisible(True)
+        self.fg_col = __init_col(fg_colors)
+        self.bg_col = __init_col(bg_colors)
 
-        def hoverLeaveEvent(self, e):
-            """when mouse leaves area"""
-            if self.label:
-                self.label.setVisible(False)
-                self.setZValue(0)
+        # for future?
+        self.row_h = 13.0
+        super(SequenceFace, self).__init__(None)
 
 class _DiamondItem(QGraphicsPolygonItem):
     def __init__(self, width, height, label, color='#0000FF'):
