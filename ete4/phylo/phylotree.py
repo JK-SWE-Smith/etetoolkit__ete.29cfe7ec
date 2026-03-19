@@ -337,11 +337,6 @@ class PhyloTree(Tree):
               return node_name.split("_")[1]
           tree.set_species_naming_function(parse_sp_name)
         """
-        for n in self.traverse():
-            if fn is not None:
-                n.props['_speciesFunction'] = fn
-            else:
-                n.props.pop('_speciesFunction', None)
 
     def link_to_alignment(self, alignment, alg_format="fasta", **kwargs):
         missing_leaves = []
