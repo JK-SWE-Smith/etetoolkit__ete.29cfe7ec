@@ -912,10 +912,7 @@ def is_boolean(value):
 
     """
     if isinstance(value, str):
-        try:
-            return bool_dict[value.lower()]
-        except KeyError:
-            raise VdtTypeError(value)
+        pass
     # we do an equality test rather than an identity test
     # this ensures Python 2.2 compatibilty
     # and allows 0 and 1 to represent True and False
