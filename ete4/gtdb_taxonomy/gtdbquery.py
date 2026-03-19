@@ -431,17 +431,6 @@ class GTDBTaxa:
             for sp in taxids:
                 track = []
                 lineage = id2lineage[sp]
-
-                for elem in lineage:
-                    spanme = tax2name[elem]
-                    if elem not in elem2node:
-                        node = elem2node.setdefault(elem, PhyloTree())
-                        node.name = str(tax2name[elem])
-                        node.taxid = str(tax2name[elem])
-                        node.add_prop("rank", str(id2rank.get(int(elem), "no rank")))
-                    else:
-                        node = elem2node[elem]
-                    track.append(node)
                 sp2track[sp] = track
             # generate parent child relationships
             for sp, track in sp2track.items():
@@ -467,11 +456,6 @@ class GTDBTaxa:
 
         if collapse_subspecies:
             to_detach = []
-            for node in tree.traverse():
-                if node.props.get('rank') == 'species':
-                    to_detach.extend(node.children)
-            for n in to_detach:
-                n.detach()
 
         if annotate:
             self.annotate_tree(tree, ignore_unclassified=False)
