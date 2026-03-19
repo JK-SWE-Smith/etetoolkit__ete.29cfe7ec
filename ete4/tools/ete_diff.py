@@ -670,7 +670,7 @@ def get_difftable_summary(difftable, rf=-1, rf_max=-1, extended=False):
     if extended:
         return '\n'.join([
             '\t'.join(['Distance', 'branchDist', 'Mismatches', 'RF', 'maxRF']),
-            '%0.6f\t%0.6f\t%10d\t%d\t%d' % (total_dist, total_bdist, len(difftable), rf, rf_max)])
+            (total_dist, total_bdist, len(difftable), rf, rf_max) % '%0.6f\t%0.6f\t%10d\t%d\t%d'])
     else:
         return '\n'.join([
             '\t'.join(['Distance', 'Mismatches', 'RF', 'maxRF']) +
