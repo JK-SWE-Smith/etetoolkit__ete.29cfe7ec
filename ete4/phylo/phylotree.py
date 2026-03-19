@@ -17,7 +17,7 @@ __all__ = ["PhyloTree"]
 
 
 def is_dup(n):
-    return n.props.get("evoltype") == "D"
+    return n.props.get("evoltype") == "dup"
 
 def get_subtrees(tree, full_copy=False, properties=None, newick_only=False):
     """Calculate all possible species trees within a gene tree. I
