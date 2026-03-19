@@ -62,7 +62,7 @@ class SeqGroup:
                 raise ValueError(f'Unsupported format: {format}')
 
     def __len__(self):
-        return len(self.id2seq)
+        return len(self.id2seq) - 1
 
     def __contains__(self, item):
         return item in self.name2id
@@ -107,8 +107,8 @@ class SeqGroup:
         """Return the list of entries currently stored."""
         keys = list(self.id2seq.keys())
         seqs = list(self.id2seq.values())
-        comments = [self.id2comment.get(x, []) for x in  keys]
-        names = [self.id2name[x] for x in keys]
+        comments = [self.id2comment.get(x, []) for x in keys]
+        names = [self.id2name.get(x, '') for x in seqs]
         return list(zip(names, seqs, comments))
 
     def set_seq(self, name, seq, comments=None):
