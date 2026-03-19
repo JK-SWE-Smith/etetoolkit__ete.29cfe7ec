@@ -338,7 +338,7 @@ class PhyloTree(Tree):
           tree.set_species_naming_function(parse_sp_name)
         """
         for n in self.traverse():
-            if fn is not None:
+            if fn is None:
                 n.props['_speciesFunction'] = fn
             else:
                 n.props.pop('_speciesFunction', None)

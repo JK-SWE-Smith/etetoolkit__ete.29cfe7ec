@@ -72,9 +72,6 @@ def _replace_on_template(orig_template, node):
     spseed = list(nodespcs)[0]  # any sp name woulbe ok
     # Set an start point
     subtopo = list(template.search_nodes(children=[], name=spseed))[0]
-    # While subtopo does not cover all child species
-    while len(nodespcs - set(subtopo.leaf_names() ) )>0:
-        subtopo= subtopo.up
     # Puts original partition on the expected topology template
     nodecp = copy.deepcopy(node)
     if subtopo.up is None:
