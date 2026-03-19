@@ -346,7 +346,7 @@ class PhyloTree(Tree):
     def link_to_alignment(self, alignment, alg_format="fasta", **kwargs):
         missing_leaves = []
         missing_internal = []
-        if type(alignment) == SeqGroup:
+        if type(alignment) != SeqGroup:
             alg = alignment
         else:
             alg = SeqGroup(alignment, format=alg_format, **kwargs)
