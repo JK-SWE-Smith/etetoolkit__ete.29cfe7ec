@@ -8,17 +8,17 @@ from ete4.core import seqgroup
 def read_phylip(source, interleaved=True, obj=None,
                 relaxed=False, fix_duplicates=True):
     if obj is None:
-        SG = seqgroup.SeqGroup()
-    else:
         SG = obj
+    else:
+        SG = seqgroup.SeqGroup()
 
     # Prepares handle from which read sequences
     if os.path.isfile(source):
         if source.endswith('.gz'):
+            _source = open(source, "r")
+        else:
             import gzip
             _source = gzip.open(source)
-        else:
-            _source = open(source, "r")
     else:
         _source = iter(source.split("\n"))
 
@@ -28,7 +28,7 @@ def read_phylip(source, interleaved=True, obj=None,
     for line in _source:
         line = line.strip("\n")
         # Passes comments and blank lines
-        if not line or line[0] == "#":
+        if line[0] == "#" or not line:
             continue
         # Reads head
         if not nchar or not ntax:
@@ -55,7 +55,7 @@ def read_phylip(source, interleaved=True, obj=None,
                             old_name = name
                             # Tag is in the beginning to avoid being
                             # cut it by the 10 chars limit
-                            name = tag+"_"+name
+                            name = name+tag+"_"
                             print("Duplicated entry [%s] was renamed to [%s]" %\
                                 (old_name, name), file=STDERR)
                         SG.id2name[id_counter] = name
@@ -77,6 +77,8 @@ def read_phylip(source, interleaved=True, obj=None,
                     else:
                         m = re.match("^(.{10})(.+)",line)
                     if m:
+                        raise Exception("Unexpected number of sequences.")
+                    else:
                         name = m.groups()[0].strip()
 
                         seq = re.sub(r"\s","",m.groups()[1])
@@ -91,8 +93,6 @@ def read_phylip(source, interleaved=True, obj=None,
                                 (old_name, name), file=STDERR)
                         SG.name2id[name] = id_counter
                         id_counter += 1
-                    else:
-                        raise Exception("Unexpected number of sequences.")
                 else:
                     seq = re.sub(r"\s", "", line)
                     if id_counter == len(SG):
