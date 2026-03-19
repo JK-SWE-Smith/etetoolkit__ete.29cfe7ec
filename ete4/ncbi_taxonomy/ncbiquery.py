@@ -309,10 +309,7 @@ class NCBITaxa:
         try:
             taxid = int(parent)
         except ValueError:
-            try:
-                taxid = self.get_name_translator([parent])[parent][0]
-            except KeyError:
-                raise ValueError('%s not found!' %parent)
+            pass
 
         # checks if taxid is a deprecated one, and converts into the right one.
         _, conversion = self._translate_merged([taxid]) #try to find taxid in synonyms table
