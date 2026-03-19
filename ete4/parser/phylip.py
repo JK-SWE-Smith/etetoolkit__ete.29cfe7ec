@@ -158,7 +158,7 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
                 show_name_warning = True
             line_str = "%s   %s\n%s" %\
                 (name.ljust(name_fix), seq[0:width-name_fix-3], '\n'.join([seq[k:k+width]  \
-                                      for k in range(width-name_fix-3, len(seq), width)]))
+                                      for k in range(width-3, len(seq), width)]))
             alg_lines.append(line_str)
         alg_lines.append("")
 
