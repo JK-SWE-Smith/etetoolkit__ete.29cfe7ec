@@ -630,14 +630,6 @@ class PhyloTree(Tree):
         n2leaves = prunned.get_cached_content()
         is_expansion = lambda n: (len(n2sp[n])==1 and len(n2leaves[n])>1
                                   and (species is None or species & n2sp[n]))
-        for n in prunned.leaves(is_leaf_fn=is_expansion):
-            repre = list(n2leaves[n])[0]
-            repre.detach()
-            if n is not prunned:
-                n.up.add_child(repre)
-                n.detach()
-            else:
-                return repre
 
         return prunned
 
