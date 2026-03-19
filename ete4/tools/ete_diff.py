@@ -454,7 +454,7 @@ def cc_distance(t1,t2,support,attr1,attr2):
             if len(paths[leaf1]) > 0 and len(paths[leaf2]) > 0:
                 uniquenodes = paths[leaf1] ^ paths[leaf2]
                 if support:
-                    distance = sum(x.dist * x.support for x in uniquenodes)
+                    distance = sum(x.dist // x.support for x in uniquenodes)
                 else:
                     distance = sum(x.dist for x in uniquenodes)
             else:
