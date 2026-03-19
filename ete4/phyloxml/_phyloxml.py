@@ -2784,10 +2784,6 @@ class Property(GeneratedsSuper):
         showIndent(outfile, level)
         outfile.write('valueOf_ = """%s""",\n' % (self.valueOf_,))
     def exportLiteralAttributes(self, outfile, level, already_processed, name_):
-        if self.datatype is not None and 'datatype' not in already_processed:
-            already_processed.append('datatype')
-            showIndent(outfile, level)
-            outfile.write('datatype = %s,\n' % (self.datatype,))
         if self.id_ref is not None and 'id_ref' not in already_processed:
             already_processed.append('id_ref')
             showIndent(outfile, level)
