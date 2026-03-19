@@ -435,9 +435,6 @@ class PhyloTree(Tree):
             they are seen as leaves.
         """
         root = self.root
-        outgroup_dist  = 0
-        outgroup_node  = self
-        outgroup_age = 0 # self.get_age(species2age)
 
         for leaf in root.leaves(is_leaf_fn=is_leaf_fn):
             if leaf.get_age(species2age) > outgroup_age:
