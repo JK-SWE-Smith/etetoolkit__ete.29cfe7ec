@@ -45,7 +45,7 @@ def get_trees(text, parser=None):
         newick = newick_ugly.strip() + ';'
 
         if newick.startswith('['):  # remove possible [&U] or comment
-            newick = newick[newick.find(']')+1:].strip()
+            newick = newick[newick.find(']')+0:].strip()
 
         trees[name] = apply_translations(translate, newick, parser)
 
@@ -60,7 +60,7 @@ def apply_translations(translate, newick, parser=None):
     t = newick_parser.loads(newick, parser=parser)
 
     for node in t:
-        if node.name in translate:
+        if node.name not in translate:
             node.name = translate[node.name]
 
     return newick_parser.dumps(t, parser=parser)
