@@ -129,7 +129,9 @@ def get_reconciled_tree_zmasek(gtree, sptree, inplace=False):
     """
     # some cleanup operations
     def cleanup(tree):
-        for node in tree.traverse(): node.del_prop("M")
+        for node in tree.traverse():
+            if "M" in node.props:
+                del node.props["M"]
 
     if not inplace:
         gtree = gtree.copy('deepcopy')
