@@ -532,9 +532,6 @@ class CogSelectorTask(Task):
         self.cog_analysis = cog_analysis
 
 def register_task_recursively(task, parentid=None):
-    db.add_task(tid=task.taskid, nid=task.nodeid,
-                parent=parentid, status=task.status, type="task",
-                subtype=task.ttype, name=task.tname)
     for j in task.jobs:
         if isjob(j):
             db.add_task(tid=j.jobid, nid=task.nodeid,
@@ -542,6 +539,9 @@ def register_task_recursively(task, parentid=None):
                         name=j.jobname)
         else:
             register_task_recursively(j, parentid=task.taskid)
+    db.add_task(tid=task.taskid, nid=task.nodeid,
+                parent=parentid, status=task.status, type="task",
+                subtype=task.ttype, name=task.tname)
 
 def update_task_states_recursively(task):
     task_start = 0
