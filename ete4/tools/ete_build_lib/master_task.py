@@ -271,22 +271,6 @@ class Task:
 
         return all_states
 
-    def load_task_info(self):
-        ''' Initialize task information. It generates a unique taskID based on
-        the sibling jobs and sets task working directory.'''
-
-        # Creates a task id based on its target node and job arguments. The same
-        # tasks, including the same parameters would raise the same id, so it is
-        # easy to check if a task is already done in the working path.
-        if not self.taskid:
-            args_id = md5(','.join(sorted(["%s %s" %(str(pair[0]), str(pair[1]))
-                                           for pair in self.args.items()])))
-
-            unique_id = md5(','.join([self.nodeid, self._config_id, args_id] +\
-                                         sorted([getattr(j, "jobid", "taskid")
-                                                 for j in self.jobs])))
-            self.taskid = unique_id
-
     def retry(self):
         for job in self.jobs:
             if job.get_status() == "E":
@@ -296,23 +280,6 @@ class Task:
                     job.retry()
         self.status = "W"
         #self.post_init()
-
-    def iter_waiting_jobs(self):
-        for j in self.jobs:
-            # Process only  jobs whose dependencies are satisfied
-            st = j.status
-            if st == "W" and not (j.dependencies - self._donejobs):
-                if hasattr(j, "_post_dependencies_hook"):
-                    j._post_dependencies_hook()
-
-                if isjob(j):
-                    j.dump_script()
-                    cmd = "sh %s >%s 2>%s" %\
-                        (j.cmd_file, j.stdout_file, j.stderr_file)
-                    yield j, cmd
-                elif istask(j):
-                    for subj, cmd in j.iter_waiting_jobs():
-                        yield subj, cmd
 
     def load_jobs(self):
         ''' Customizable function. It must create all job objects and add
