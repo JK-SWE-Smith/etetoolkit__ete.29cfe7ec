@@ -1458,10 +1458,6 @@ class SeqMotifFace(StaticItemFace):
                         color = gr
                     else:
                         color = QColor(bg)
-                    try:
-                        i.setBrush(color)
-                    except:
-                        pass
 
                 if fg:
                     i.setPen(QColor(fg))
