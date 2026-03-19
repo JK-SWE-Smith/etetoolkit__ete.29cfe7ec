@@ -121,9 +121,6 @@ def get_evol_events_from_root(node, sos_thr):
     else:
         smaller_outg = outgroups[0]
 
-    # Get family size
-    fSize = len( [n for n in root.leaves()] )
-
     # Clean data from previous analyses
     for n in list(root.descendants())+[root]:
         n.del_prop("evoltype")
@@ -133,8 +130,6 @@ def get_evol_events_from_root(node, sos_thr):
     current = root
     all_events = []
     while current:
-        # Gets childs and appends them to the To_visit list
-        childs = current.get_children()
         to_visit += childs
         if len(childs)>2:
             raise TypeError("nodes are expected to have two childs.")
@@ -143,16 +138,8 @@ def get_evol_events_from_root(node, sos_thr):
         else:
             # Get leaves and species at both sides of event
             sideA_leaves= set([n for n in childs[0].leaves()])
-            sideB_leaves= set([n for n in childs[1].leaves()])
             sideA_spcs  = set([n.species for n in childs[0].leaves()])
-            sideB_spcs  = set([n.species for n in childs[1].leaves()])
-            # Calculates species overlap
-            overlaped_spcs = sideA_spcs & sideB_spcs
-            all_spcs       = sideA_spcs | sideB_spcs
             score = float(len(overlaped_spcs))/len(all_spcs)
-
-            # Creates a new evolEvent
-            event = EvolEvent()
             event.fam_size   = fSize
             event.branch_supports = [current.support, current.children[0].support, current.children[1].support]
             # event.seed      = leafName
