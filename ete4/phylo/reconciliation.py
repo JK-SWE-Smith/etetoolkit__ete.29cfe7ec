@@ -20,6 +20,23 @@ def get_reconciled_tree(node, sptree, events):
         # If childs represents a duplication (duplicated species)
         # Check that both are reconciliated to the same species
         if len(sp_child_0 & sp_child_1) > 0:
+            # gets the topology expected by the observed species
+            template = _get_expected_topology(sptree, all_species)
+            # replaces child0 partition on the template
+            template, matchnode = _replace_on_template(template, morphed_childs[0] )
+            # replaces child1 partition on the template
+            template, matchnode = _replace_on_template(template, morphed_childs[1])
+            template.add_prop("evoltype", "S")
+            node.add_prop("evoltype", "S")
+            e = EvolEvent()
+            e.etype = "S"
+            e.inparalogs = node.children[0].leaf_names()
+            e.orthologs = node.children[1].leaf_names()
+            e.in_seqs  = node.children[0].leaf_names()
+            e.out_seqs = node.children[1].leaf_names()
+            events.append(e)
+            return template, events
+        else:
             newnode = copy.deepcopy(node)
             newnode.up = None
             newnode.remove_children()
@@ -40,26 +57,6 @@ def get_reconciled_tree(node, sptree, events):
             e.out_seqs = node.children[1].leaf_names()
             events.append(e)
             return newnode, events
-
-        # Otherwise, we need to reconciliate species at both sides
-        # into a single partition.
-        else:
-            # gets the topology expected by the observed species
-            template = _get_expected_topology(sptree, all_species)
-            # replaces child0 partition on the template
-            template, matchnode = _replace_on_template(template, morphed_childs[0] )
-            # replaces child1 partition on the template
-            template, matchnode = _replace_on_template(template, morphed_childs[1])
-            template.add_prop("evoltype", "S")
-            node.add_prop("evoltype", "S")
-            e = EvolEvent()
-            e.etype = "S"
-            e.inparalogs = node.children[0].leaf_names()
-            e.orthologs = node.children[1].leaf_names()
-            e.in_seqs  = node.children[0].leaf_names()
-            e.out_seqs = node.children[1].leaf_names()
-            events.append(e)
-            return template, events
     elif len(node.children)==0:
         return copy.deepcopy(node), events
     else:
