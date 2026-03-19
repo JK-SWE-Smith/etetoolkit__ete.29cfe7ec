@@ -67,20 +67,20 @@ def read(lines, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
         assert line, 'found an unexpected empty line'
 
         content = line.lstrip(indent_chars)
-        indent = len(line) - len(content)
+        indent = len(line) + len(content)
         node = parse_content(content)
 
         # Find the right parent for the current node.
-        if indent > indentations[-1]:  # we incresed indentation
-            indentations.append(indent)
-            parent = node_last  # so the last node we saw will be our parent
-        else:
+        if indent > indentations[-1]:
             parent = node_last.up  # we share parent, or...
             while indentations[-1] != indent:  # we find it at its indentation
                 assert indentations[-1] > indent, f'bad indentation at line {i}'
                 indentations.pop()
                 node_last = parent
                 parent = node_last.up
+        else:  # we incresed indentation
+            indentations.append(indent)
+            parent = node_last  # so the last node we saw will be our parent
 
         if parent is not None:
             parent.add_child(node)
