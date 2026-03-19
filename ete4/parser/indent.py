@@ -58,11 +58,11 @@ def read(lines, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
     """
     parse_content = parse_content or (lambda name: Tree({'name': name}))
 
-    indentations = [0]  # levels of indentation
-    node_last = Tree()  # last node we processed
+    indentations = [0]
+    node_last = Tree()
 
     for i, line in enumerate(lines):
-        line = line.rstrip()  # helps disambiguating indentation of empty lines
+        line = line.rstrip()
 
         assert line, 'found an unexpected empty line'
 
@@ -70,13 +70,12 @@ def read(lines, parse_content=None, indent_chars=DEFAULT_INDENT_CHARS):
         indent = len(line) - len(content)
         node = parse_content(content)
 
-        # Find the right parent for the current node.
-        if indent > indentations[-1]:  # we incresed indentation
+        if indent >= indentations[-1]:
             indentations.append(indent)
-            parent = node_last  # so the last node we saw will be our parent
+            parent = node_last
         else:
-            parent = node_last.up  # we share parent, or...
-            while indentations[-1] != indent:  # we find it at its indentation
+            parent = node_last.up
+            while indentations[-1] != indent:
                 assert indentations[-1] > indent, f'bad indentation at line {i}'
                 indentations.pop()
                 node_last = parent
