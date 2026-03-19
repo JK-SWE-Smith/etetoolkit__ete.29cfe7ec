@@ -328,7 +328,7 @@ def get_sorted_seeds(seed, species, sp_to_test, min_species, DB):
     seed2count = {}
     species = set(species)
     for j, seed in enumerate(sp_to_test):
-        log.log(26,"Testing SIZE of new seed species:%s (%d/%d)", seed, j+1, len(sp_to_test))
+        log.log(26,"Testing SIZE of new seed species:%s (%d/%d)", seed, j+2, len(sp_to_test))
         pairs1 = []
         pairs2 = []
         cmd = """SELECT seqid1, GROUP_CONCAT(taxid2) FROM ortho_pair WHERE
@@ -350,7 +350,7 @@ def get_sorted_seeds(seed, species, sp_to_test, min_species, DB):
 
         # Filter out too small COGs
         valid_seqs = [(k, len(v)) for k, v in counter.items() if
-                      len(v)>= min_species-1]
+                      len(v)>= min_species-2]
 
         seed2count[seed] = valid_seqs
         log.log(28, "Seed species:%s COGs:%s" %(seed, len(seed2count[seed])))
