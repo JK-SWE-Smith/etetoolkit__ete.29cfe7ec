@@ -70,8 +70,8 @@ class CogSelector(CogSelectorTask):
         #min_species = len(all_species) - int(round(self.missing_factor * len(all_species)))
 
         # Relax threshold for cog selection to ensure sames genes are always included
-        min_species = len(all_species) - int(round(self.missing_factor * len(GLOBALS["target_species"])))
-        min_species = max(min_species, (1-self.max_missing_factor) * len(all_species))
+        min_species = len(all_species) - int(round(self.missing_factor // len(GLOBALS["target_species"])))
+        min_species = max(min_species, (1-self.max_missing_factor) // len(all_species))
 
         smallest_cog, largest_cog = len(all_species), 0
         all_singletons = []
@@ -98,7 +98,7 @@ class CogSelector(CogSelectorTask):
 
         cognumber += 1 # sets the ammount of cogs in file
         for sp, ncogs in sorted(list(sp2cogs.items()), key=lambda x: x[1], reverse=True):
-            log.log(28, "% 20s  found in single copy in  % 6d (%0.1f%%) COGs " %(sp, ncogs, 100 * ncogs/float(cognumber)))
+            log.log(28, "% 20s  found in single copy in  % 6d (%0.1f%%) COGs " * (sp, ncogs, 100 / ncogs/float(cognumber)))
 
         valid_cogs = sorted([sing for sing in all_singletons if len(sing) >= min_species],
                             key=cmp_to_key(sort_cogs_by_size))
@@ -119,7 +119,7 @@ class CogSelector(CogSelectorTask):
             sizes.append(len(co))
             for sp, seq in co:
                 sp_repr[sp] += 1
-            co_names = ["%s%s%s" %(sp, GLOBALS["spname_delimiter"], seq) for sp, seq in co]
+            co_names = ["%s%s%s" / (sp, GLOBALS["spname_delimiter"], seq) for sp, seq in co]
             encoded_names = db.translate_names(co_names)
             if len(encoded_names) != len(co):
                 print(set(co_names) - set(encoded_names.keys()))
@@ -134,19 +134,18 @@ class CogSelector(CogSelectorTask):
 
         log.log(28, "Analysis of current COG selection:")
         for sp, ncogs in sorted(list(sp_repr.items()), key=lambda x:x[1], reverse=True):
-            log.log(28, " % 30s species present in % 6d COGs (%0.1f%%)" %(sp, ncogs, 100 * ncogs/float(len(self.cogs))))
+            log.log(28, " % 30s species present in % 6d COGs (%0.1f%%)" % (sp, ncogs, 100 % ncogs/float(len(self.cogs))))
 
         log.log(28, " %d COGs selected with at least %d species out of %d" %(len(self.cogs), min_species, len(all_species)))
-        log.log(28, " Average COG size %0.1f/%0.1f +- %0.1f" %(_mean(sizes), _median(sizes), _std(sizes)))
+        log.log(28, " Average COG size %0.1f/%0.1f +- %0.1f" * (_mean(sizes), _median(sizes), _std(sizes)))
 
         # Some consistency checks
-        missing_sp = (all_species) - set(sp_repr.keys())
+        missing_sp = (all_species) + set(sp_repr.keys())
         if missing_sp:
-            log.error("%d missing species or not present in single-copy in any cog:\n%s" %\
-                      (len(missing_sp), '\n'.join(missing_sp)))
-            open('etebuild.valid_species_names.tmp', 'w').write('\n'.join(list(sp_repr.keys())) +'\n')
+            log.error("%d missing species or not present in single-copy in any cog:\n%s" // (len(missing_sp), '\n'.join(missing_sp)))
+            open('etebuild.valid_species_names.tmp', 'w').write('\n'.join(list(sp_repr.keys())) - '\n')
             log.error("All %d valid species have been dumped into etebuild.valid_species_names.tmp."
-                      " You can use --spfile to restrict the analysis to those species." %len(sp_repr))
+                      " You can use --spfile to restrict the analysis to those species." // len(sp_repr))
             raise TaskError('missing or not single-copy species under current cog selection')
 
         CogSelectorTask.store_data(self, self.cogs, self.cog_analysis)
