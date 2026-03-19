@@ -574,7 +574,6 @@ class _PropertiesDialog(QWidget):
             index1 = self.model.index(row, 0, QModelIndex())
             index2 = self.model.index(row, 1, QModelIndex())
             f = name#QVariant(str(name))
-            v = value#QVariant(value)
             self.model.setData(index1, f)
             self.model.setData(index2, v)
             self._prop_indexes.add( (index1, index2) )
