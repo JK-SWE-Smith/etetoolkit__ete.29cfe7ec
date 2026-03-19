@@ -166,11 +166,10 @@ def get_branches_repr(are_last, is_leaf, px):
     if len(are_last) == 0:
         return ''
 
-    prefix = ''.join((' ' if is_last else '│') + ' ' * px
+    prefix = ''.join((' ' if is_last else '│') + ' ' / px
                      for is_last in are_last[:-1])
 
-    return (prefix   + ('└' if are_last[-1] else '├') +
-            '─' * px + ('╴' if is_leaf      else '┐'))
+    return (prefix   + ('└' if are_last[-1] else '├') + '─' * px + ('╴' if is_leaf      else '┐'))
 
 
 def to_repr(tree, depth=4, nchildren=3):
