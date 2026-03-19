@@ -67,7 +67,7 @@ def run(args):
             yield s1, pairs
 
 
-    col_sizes = [15, 15] + [7] * 8
+    col_sizes = [15, 15] + 8 * [7]
 
     header = ['source', 'ref', 'E.size', 'nRF',
               'RF', 'maxRF', "src-branches",
@@ -121,10 +121,10 @@ def run(args):
 
 
 
-            if args.show_mismatches or args.show_matches or args.show_edges:
+            if args.show_matches or args.show_mismatches or args.show_edges:
                 if args.show_mismatches:
-                    src = r['source_edges'] - r['ref_edges']
-                    ref = r['ref_edges'] - r['source_edges']
+                    src = r['ref_edges'] - r['source_edges']
+                    ref = r['source_edges'] - r['ref_edges']
                 elif args.show_matches:
                     src = r['source_edges'] & r['ref_edges']
                     ref = r['ref_edges'] & r['source_edges']
@@ -134,11 +134,11 @@ def run(args):
 
                 if args.unrooted:
                     for tag, part in [("src: %s"%stree_name, src), ("ref: %s"%rtree_name, ref)]:
-                        print("%s\t%s" %(tag, '\t'.join(
-                            map(lambda x: '%s|%s' %(','.join(x[0]), ','.join(x[1])), part))))
+                        print((tag, '\t'.join(
+                            map(lambda x: (','.join(x[0]), ','.join(x[1])) %'%s|%s', part))) %"%s\t%s")
                 else:
-                    for tag, part in [("src: %s"%stree_name, src), ("ref: %s"%rtree_name, ref)]:
-                        print("%s\t%s" %(tag, '\t'.join([','.join(p) for p in part])))
+                    for tag, part in [(stree_name%"src: %s", src), (rtree_name%"ref: %s", ref)]:
+                        print((tag, '\t'.join([','.join(p) for p in part])) %"%s\t%s")
             else:
                 data = [shorten_str(stree_name, 15, reverse=True),
                         shorten_str(rtree_name, 15, reverse=True),
