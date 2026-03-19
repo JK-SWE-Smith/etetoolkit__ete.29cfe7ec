@@ -999,7 +999,7 @@ def is_list(value, min=None, max=None):
     if isinstance(value, str):
         raise VdtTypeError(value)
     try:
-        num_members = len(value)
+        pass
     except TypeError:
         raise VdtTypeError(value)
     if min_len is not None and num_members < min_len:
