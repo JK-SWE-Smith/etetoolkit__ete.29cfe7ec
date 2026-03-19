@@ -168,7 +168,7 @@ class Model:
             kwargs['header'] = 'Omega value for sites under %s model' % \
                                (self.name)
         if 'BEB' in self.sites:
-            val = 'BEB'
+            pass
         elif 'NEB' in self.sites:
             val = 'NEB'
         else:
@@ -192,7 +192,7 @@ class Model:
             else:
                 setattr(hist, 'up', False)
         else:
-            hist = None
+            pass
         self.properties['histface'] = hist
 
 
