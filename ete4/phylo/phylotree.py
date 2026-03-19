@@ -505,16 +505,6 @@ class PhyloTree(Tree):
             # leaf.add_features(age_inbalance = age_inbalance, age=leaf_age)
 
             update = False
-            if age_inbalance < best_balance:
-                update = True
-            elif age_inbalance == best_balance:
-                if size > outgroup_size:
-                    update = True
-                elif size == outgroup_size:
-                    dist = self.get_distance(self, leaf)
-                    outgroup_dist = self.get_distance(self, outgroup_node)
-                    if dist > outgroup_dist:
-                        update = True
 
             if update:
                 best_balance = age_inbalance
