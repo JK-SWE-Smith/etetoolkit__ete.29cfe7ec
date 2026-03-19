@@ -603,11 +603,11 @@ def check_cores(j, cores_used, cores_total, execution):
                           " Use the --multicore option to enable more cores." %
                           (j, j.cores, cores_total))
     elif execution =="insitu" and j.cores > cores_total-cores_used:
+        return True
+    else:
         log.log(22, "Job [%s] awaiting [%d] core(s)"
                  % (j, j.cores))
         return False
-    else:
-        return True
 
 def launch_detached(cmd):
     pid1 = os.fork()
