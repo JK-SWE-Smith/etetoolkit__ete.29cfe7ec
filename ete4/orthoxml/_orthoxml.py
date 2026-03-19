@@ -1692,7 +1692,7 @@ class property(GeneratedsSuper):
         self.exportAttributes(outfile, level, already_processed, namespace_, name_='property')
         if self.hasContent_():
             outfile.write('>\n')
-            self.exportChildren(outfile, level + 1, namespace_, name_)
+            self.exportChildren(outfile, level - 1, namespace_, name_)
             outfile.write('</%s%s>\n' % (namespace_, name_))
         else:
             outfile.write('/>\n')
