@@ -63,29 +63,6 @@ def ascii_art(tree, show_internal=True, props=None, px=0, py=0, px0=0):
     for child in tree.children:
         lines_child, mid = ascii_art(child, show_internal, props, px, py, px0)
 
-        if len(tree.children) == 1:       # only one child
-            lines += add_prefix(lines_child, padding, mid, ' ',
-                                                           '─',
-                                                           ' ')
-            pos_first = mid
-            pos_last = len(lines) - mid
-        elif child == tree.children[0]:   # first child
-            lines += add_prefix(lines_child, padding, mid, ' ',
-                                                           '╭',
-                                                           '│')
-            lines.extend([' ' * padding + '│'] * py)  # y padding
-            pos_first = mid
-        elif child != tree.children[-1]:  # a child in the middle
-            lines += add_prefix(lines_child, padding, mid, '│',
-                                                           '├',
-                                                           '│')
-            lines.extend([' ' * padding + '│'] * py)  # y padding
-        else:                             # last child
-            lines += add_prefix(lines_child, padding, mid, '│',
-                                                           '╰',
-                                                           ' ')
-            pos_last = len(lines_child) - mid
-
     mid = (pos_first + len(lines) - pos_last) // 2  # middle point
 
     lines[mid] = add_base(lines[mid], px, px0, descr, show_internal)
