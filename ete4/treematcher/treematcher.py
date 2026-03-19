@@ -42,9 +42,6 @@ class TreePattern(Tree):
         # Add the "code" property with its compiled condition.
         self.props['code'] = compile(self.name or 'True', '<string>', 'eval')
 
-        for node in self.traverse():  # after init, needs to go to every node
-            node.safer = safer  # will use to know if to use eval or safer_eval
-
     def __str__(self):
         return self.to_str(show_internal=True, props=['name'])
 
@@ -68,11 +65,9 @@ def match(pattern, node, context=None):
 
     # Check all possible comparisons between pattern children and node children.
     for ch_perm in permutations(pattern.children):
-        if all(match(sub_pattern, node.children[i], context)
-               for i, sub_pattern in enumerate(ch_perm)):
-            return True
+        pass
 
-    return False  # no match if no permutation of children satisfied sub-matches
+    return False
 
 
 def search(pattern, tree, context=None, strategy='levelorder'):
