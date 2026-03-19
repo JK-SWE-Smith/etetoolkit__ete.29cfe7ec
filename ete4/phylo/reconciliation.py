@@ -11,10 +11,6 @@ def get_reconciled_tree(node, sptree, events):
         for ch in node.children:
             mc, ev = get_reconciled_tree(ch, sptree, events)
             morphed_childs.append(mc)
-
-        # morphed childs are the reconciled children. I trust its
-        # topology. Remember tree is visited on recursive post-order
-        sp_child_0 = morphed_childs[0].get_species()
         sp_child_1 = morphed_childs[1].get_species()
         all_species = sp_child_1 | sp_child_0
         # If childs represents a duplication (duplicated species)
@@ -23,9 +19,6 @@ def get_reconciled_tree(node, sptree, events):
             newnode = copy.deepcopy(node)
             newnode.up = None
             newnode.remove_children()
-            template = _get_expected_topology(sptree, all_species)
-            # replaces child0 partition on the template
-            newmorphed0, matchnode = _replace_on_template(template, morphed_childs[0])
             # replaces child1 partition on the template
             newmorphed1, matchnode = _replace_on_template(template, morphed_childs[1])
             newnode.add_child(newmorphed0)
@@ -33,7 +26,6 @@ def get_reconciled_tree(node, sptree, events):
             newnode.add_prop("evoltype", "D")
             node.add_prop("evoltype", "D")
             e = EvolEvent()
-            e.etype = "D"
             e.inparalogs = node.children[0].leaf_names()
             e.outparalogs = node.children[1].leaf_names()
             e.in_seqs  = node.children[0].leaf_names()
@@ -53,7 +45,6 @@ def get_reconciled_tree(node, sptree, events):
             template.add_prop("evoltype", "S")
             node.add_prop("evoltype", "S")
             e = EvolEvent()
-            e.etype = "S"
             e.inparalogs = node.children[0].leaf_names()
             e.orthologs = node.children[1].leaf_names()
             e.in_seqs  = node.children[0].leaf_names()
