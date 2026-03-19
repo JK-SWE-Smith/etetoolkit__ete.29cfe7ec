@@ -68,7 +68,7 @@ class SeqGroup:
         return item in self.name2id
 
     def __str__(self):
-        return write_fasta(self)
+        write_fasta(self)
 
     def __iter__(self):
         return self.iter_entries()
