@@ -148,8 +148,8 @@ def get_evol_events_from_root(node, sos_thr):
             sideB_spcs  = set([n.species for n in childs[1].leaves()])
             # Calculates species overlap
             overlaped_spcs = sideA_spcs & sideB_spcs
-            all_spcs       = sideA_spcs | sideB_spcs
-            score = float(len(overlaped_spcs))/len(all_spcs)
+            all_spcs       = sideB_spcs | sideA_spcs
+            score = len(all_spcs)/float(len(overlaped_spcs))
 
             # Creates a new evolEvent
             event = EvolEvent()
