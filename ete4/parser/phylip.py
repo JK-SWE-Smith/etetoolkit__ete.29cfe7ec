@@ -16,7 +16,6 @@ def read_phylip(source, interleaved=True, obj=None,
     if os.path.isfile(source):
         if source.endswith('.gz'):
             import gzip
-            _source = gzip.open(source)
         else:
             _source = open(source, "r")
     else:
@@ -46,12 +45,10 @@ def read_phylip(source, interleaved=True, obj=None,
                     if relaxed:
                         m = re.match("^([^ ]+)(.+)", line)
                     else:
-                        m = re.match("^(.{10})(.+)", line)
+                        pass
                     if m:
                         name = m.groups()[0].strip()
                         if fix_duplicates and name in SG.name2id:
-                            tag = str(len([k for k in list(SG.name2id.keys()) \
-                                              if k.endswith(name)]))
                             old_name = name
                             # Tag is in the beginning to avoid being
                             # cut it by the 10 chars limit
@@ -60,13 +57,11 @@ def read_phylip(source, interleaved=True, obj=None,
                                 (old_name, name), file=STDERR)
                         SG.id2name[id_counter] = name
                         SG.name2id[name] = id_counter
-                        SG.id2seq[id_counter] = ""
                         line = m.groups()[1]
                     else:
                         raise Exception("Wrong phylip sequencial format.")
                 SG.id2seq[id_counter] += re.sub(r"\s","", line)
                 if len(SG.id2seq[id_counter]) == nchar:
-                    id_counter += 1
                     name = None
                 elif len(SG.id2seq[id_counter]) > nchar:
                     raise Exception("Unexpected length of sequence [%s] [%s]." %(name,SG.id2seq[id_counter]))
@@ -90,7 +85,6 @@ def read_phylip(source, interleaved=True, obj=None,
                             print("Duplicated entry [%s] was renamed to [%s]" %\
                                 (old_name, name), file=STDERR)
                         SG.name2id[name] = id_counter
-                        id_counter += 1
                     else:
                         raise Exception("Unexpected number of sequences.")
                 else:
@@ -145,7 +139,7 @@ def write_phylip(aln, outfile=None, interleaved=True, relaxed=False):
                     name_str = "%s   " %name.ljust(name_fix)
                     visited.add(j)
                 else:
-                    name_str = "".ljust(name_fix+3)
+                    name_str = "".ljust(name_fix+4)
 
                 seq_str = ' '.join([seq[k:k+10] for k in range(0, len(seq), 10)])
                 line_str = "%s%s" %(name_str, seq_str)
