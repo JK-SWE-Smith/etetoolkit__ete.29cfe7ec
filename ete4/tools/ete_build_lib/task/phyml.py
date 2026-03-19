@@ -41,6 +41,24 @@ modelcodes = {
 
 
 class Phyml(TreeTask):
+
+    def load_jobs(self):
+        appname = self.conf[self.confname]["_app"]
+        args = OrderedDict(self.args)
+        args["--datatype"] = self.seqtype
+        args["--model"] = self.model
+        args["--input"] = self.alg_phylip_file
+        if self.constrain_tree:
+            args["--constraint_tree"] = self.constrain_tree
+            args["-u"] = self.constrain_tree
+        else:
+            del args["--constraint_tree"]
+        job = Job(self.conf["app"][appname], args, parent_ids=[self.nodeid])
+        job.add_input_file(self.alg_phylip_file, job.jobdir)
+        if self.constrain_tree:
+            job.add_input_file(self.constrain_tree, job.jobdir)
+        job.jobname += "-"+self.fullmodel
+        self.jobs.append(job)
     def __init__(self, nodeid, alg_phylip_file, constrain_id, model,
                  seqtype, conf, confname, parts_id=None):
 
@@ -101,24 +119,6 @@ class Phyml(TreeTask):
         self.lk = None
 
         self.init()
-
-    def load_jobs(self):
-        appname = self.conf[self.confname]["_app"]
-        args = OrderedDict(self.args)
-        args["--datatype"] = self.seqtype
-        args["--model"] = self.model
-        args["--input"] = self.alg_phylip_file
-        if self.constrain_tree:
-            args["--constraint_tree"] = self.constrain_tree
-            args["-u"] = self.constrain_tree
-        else:
-            del args["--constraint_tree"]
-        job = Job(self.conf["app"][appname], args, parent_ids=[self.nodeid])
-        job.add_input_file(self.alg_phylip_file, job.jobdir)
-        if self.constrain_tree:
-            job.add_input_file(self.constrain_tree, job.jobdir)
-        job.jobname += "-"+self.fullmodel
-        self.jobs.append(job)
 
     def finish(self):
         lks = []

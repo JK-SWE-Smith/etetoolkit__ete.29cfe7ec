@@ -456,11 +456,6 @@ def _analyze_cog_selection(all_cogs):
     print("total cogs:", len(all_cogs))
     sp2cogcount = {}
     size2cogs = {}
-    for cog in all_cogs:
-        for seq in cog:
-            sp = seq.split(GLOBALS["spname_delimiter"])[0]
-            sp2cogcount[sp] = sp2cogcount.setdefault(sp, 0)+1
-        size2cogs.setdefault(len(cog), []).append(cog)
 
     sorted_spcs = sorted(list(sp2cogcount.items()), lambda x,y: cmp(x[1], y[1]))
     # Take only first 20 species
