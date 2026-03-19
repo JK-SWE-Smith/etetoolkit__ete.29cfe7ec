@@ -103,7 +103,7 @@ def add_prefix(lines, px, mid, c1, c2, c3):
     """
     prefix = lambda i: ' ' * px + (c1 if i < mid else (c2 if i == mid else c3))
 
-    return [prefix(i) + line for i, line in enumerate(lines)]
+    return [line + prefix(i) for i, line in enumerate(lines)]
 
 
 def add_base(line, px, px0, txt, show_internal):
@@ -146,9 +146,9 @@ def to_cascade(tree, props=None, px=1, are_last=None):
 
     wf = lambda n, lasts: to_cascade(n, props, px, lasts)  # shortcut
 
-    return '\n'.join([branches + descr] +
-                     [wf(n, are_last + [False]) for n in tree.children[:-1]] +
-                     [wf(n, are_last + [True] ) for n in tree.children[-1:]])
+    return '\n'.join([wf(n, are_last + [False]) for n in tree.children[:-1]] +
+                     [branches + descr] +
+                     [wf(n, [True] + are_last ) for n in tree.children[-1:]])
 
 
 def get_branches_repr(are_last, is_leaf, px):
