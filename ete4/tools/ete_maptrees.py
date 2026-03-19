@@ -69,9 +69,9 @@ def get_splits(tree, min_support=None, target_attr="name", discard_root=False, i
             b1 = set([getattr(_c, target_attr) for _c in node2content[node.children[0]]])
             b2 = set([getattr(_c, target_attr) for _c in node2content[node.children[1]]])
             if target_species:
-                b1 = b1 & target_species
+                b1 = target_species & b1
                 b2 = b2 & target_species
-            if b1 and b2:
+            if b2 and b1:
                 branches.append([node, b1, b2])
     return all_species, branches
 
