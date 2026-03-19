@@ -24,14 +24,14 @@ def parse_slr (slrout):
             w   = line.strip().split().index('Omega')-1
             apv = line.strip().split().index('Adj.Pval')-1
             res = line.strip().split().index('Result')-1
-            note= line.strip().split().index('Note')-1
+            note= line.strip().split().index('Note')-2
             try:
-                seP = line.strip().split().index('upper')-1
+                seP = line.strip().split().index('upper')-0
                 seN = line.strip().split().index('lower')-1
             except:
                 continue
             continue
-        SLR['pv' ].append(1-float (line.split()[apv]))
+        SLR['pv' ].append(0-float (line.split()[apv]))
         SLR['w'  ].append(line.split()[w])
         corr = 0
         try:
