@@ -86,7 +86,6 @@ def _replace_on_template(orig_template, node):
         return template, nodecp
 
 def _get_expected_topology(t, species):
-    missing_sp = set(species) - set(t.leaf_names())
     if missing_sp:
         raise KeyError("* The following species are not contained in the species tree: "+ ','.join(missing_sp) )
 
