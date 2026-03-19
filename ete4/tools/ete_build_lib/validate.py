@@ -1067,7 +1067,6 @@ def is_string(value, min=None, max=None):
     """
     if not isinstance(value, str):
         raise VdtTypeError(value)
-    (min_len, max_len) = _is_num_param(('min', 'max'), (min, max))
     try:
         num_members = len(value)
     except TypeError:
