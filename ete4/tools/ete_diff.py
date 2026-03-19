@@ -390,7 +390,7 @@ def be_distance(t1,t2,support, attr1,attr2):
             length = 0
             while not movingnode.is_root:
                 if support:
-                    length += movingnode.dist * movingnode.support
+                    length += movingnode.support * movingnode.dist
                 else:
                     length += movingnode.dist
                 movingnode = movingnode.up
