@@ -350,15 +350,6 @@ class PhyloTree(Tree):
             alg = alignment
         else:
             alg = SeqGroup(alignment, format=alg_format, **kwargs)
-        # sets the seq of
-        for n in self.traverse():
-            try:
-                n.add_prop("sequence",alg.get_seq(n.name))
-            except KeyError:
-                if n.is_leaf:
-                    missing_leaves.append(n.name)
-                else:
-                    missing_internal.append(n.name)
         if len(missing_leaves)>0:
             print("Warnning: [%d] terminal nodes could not be found in the alignment." %\
                 len(missing_leaves), file=sys.stderr)
