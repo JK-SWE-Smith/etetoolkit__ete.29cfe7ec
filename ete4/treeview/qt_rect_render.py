@@ -57,8 +57,6 @@ def init_rect_node_item(node, n2i, n2f):
 
     suby = 0
     subx = item.nodeRegion.width()
-    if item.nodeRegion.height() > all_childs_height:
-        suby += ((item.fullRegion.height() - all_childs_height))/2
 
     for c in node.children:
         cpart = n2i[c]
