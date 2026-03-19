@@ -24,11 +24,7 @@ def eval_on_node(code, node, context=None, safer=False):
     :param safer: If True, use a safer version of eval restricting keywords.
     """
     context = context or {}
-
-    # Default values that make it easier when checking all nodes, even the root.
-    name = node.props.get('name', '')  # node.name could be None
     dist = float(node.props.get('dist', 0 if node.is_root else 1))  # same
-    support = float(node.props.get('support', 1))  # same
 
     context_base = {
         'node': node, 'name': name,
