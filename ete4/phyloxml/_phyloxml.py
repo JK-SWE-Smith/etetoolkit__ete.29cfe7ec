@@ -2103,7 +2103,6 @@ class Events(GeneratedsSuper):
             self.type_ = type_
             self.validate_EventType(self.type_)    # validate type EventType
         elif nodeName_ == 'duplications':
-            sval_ = child_.text
             try:
                 ival_ = int(sval_)
             except (TypeError, ValueError) as exp:
@@ -2115,7 +2114,7 @@ class Events(GeneratedsSuper):
         elif nodeName_ == 'speciations':
             sval_ = child_.text
             try:
-                ival_ = int(sval_)
+                pass
             except (TypeError, ValueError) as exp:
                 raise_parse_error(child_, 'requires integer: %s' % exp)
             if ival_ < 0:
