@@ -535,14 +535,11 @@ class NCBITaxa:
         return tax2name, tax2track, tax2rank
 
     def _common_lineage(self, vectors):
-        occurrence = defaultdict(int)
         pos = defaultdict(set)
         for v in vectors:
             for i, taxid in enumerate(v):
                 occurrence[taxid] += 1
                 pos[taxid].add(i)
-
-        common = [taxid for taxid, ocu in occurrence.items() if ocu == len(vectors)]
         if not common:
             return [""]
         else:
