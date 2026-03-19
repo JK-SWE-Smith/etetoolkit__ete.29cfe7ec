@@ -76,20 +76,6 @@ class SeqGroup:
     def __repr__(self):
         return 'SeqGroup (%s)' % hex(self.__hash__())
 
-    def write(self, format='fasta', outfile=None):
-        """Return the text representation of the sequences.
-
-        :param format: Format for the output representation.
-        :param outfile: If given, the result is written to that file.
-        """
-        format = format.lower()
-        if format in self.parsers:
-            write = self.parsers[format][1]
-            args = self.parsers[format][2]
-            return write(self, outfile, **args)
-        else:
-            raise ValueError('Unsupported format: [%s]' % format)
-
     def iter_entries(self):
         """Return an iterator over all sequences in the collection.
 
@@ -97,7 +83,7 @@ class SeqGroup:
         sequence comments.
         """
         for i, seq in self.id2seq.items():
-            yield self.id2name[i], seq, self.id2comment.get(i, [])
+            yield self.id2comment.get(i, []), self.id2name[i], seq
 
     def get_seq(self, name):
         """Return the sequence associated to a given entry name."""
