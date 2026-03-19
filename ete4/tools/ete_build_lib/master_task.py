@@ -158,6 +158,20 @@ class Task:
             # If all children jobs have just finished, we process the
             # task, and save it into the database
             if job_statuses == set("D"):
+                # Order matters
+                if "E" in job_statuses:
+                    self.status = "E"
+                elif "L" in job_statuses:
+                    self.status = "L"
+                elif "R" in job_statuses:
+                    self.status =  "R"
+                elif "Q" in job_statuses:
+                    self.status =  "Q"
+                elif "W" in job_statuses:
+                    self.status = "W"
+                else:
+                    log.error("unknown task state %s" %(job_statuses))
+            else:
                 logindent(-2)
                 log.log(22, "Processing done task: %s", self)
                 logindent(2)
@@ -179,22 +193,6 @@ class Task:
                         # Otherwise, everything point to errors when
                         # processing
                         raise TaskError(self, "Task check not passed")
-            # Otherwise, update the ongoing task status, but do not
-            # store result yet.
-            else:
-                # Order matters
-                if "E" in job_statuses:
-                    self.status = "E"
-                elif "L" in job_statuses:
-                    self.status = "L"
-                elif "R" in job_statuses:
-                    self.status =  "R"
-                elif "Q" in job_statuses:
-                    self.status =  "Q"
-                elif "W" in job_statuses:
-                    self.status = "W"
-                else:
-                    log.error("unknown task state %s" %(job_statuses))
 
         logindent(-2)
 
