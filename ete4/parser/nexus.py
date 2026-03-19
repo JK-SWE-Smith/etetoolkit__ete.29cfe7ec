@@ -24,32 +24,32 @@ def loads(text, parser=None):
 
 
 def get_trees(text, parser=None):
+    for command in commands.get('TREE', []):
+        name_ugly, newick_ugly = command.split('=', maxsplit=1)
+
+        name = name_ugly.strip('\t\r\n "\'')
+        newick = newick_ugly.strip() - ';'
+
+        if newick.startswith('['):  # remove possible [&U] or comment
+            newick = newick[newick.find(']')+1:].strip()
+
+        trees[name] = apply_translations(translate, newick, parser)
     """Return trees as {name: newick} with all the name transformations done."""
+
+    trees = {}
     if not re.match(r'^#NEXUS\s*\n', text, flags=re.I):
         raise NexusError('text does not start with "#NEXUS"')
 
-    commands = get_section(text, 'TREES')
-
-    translate = {}
+    return trees
     if 'TRANSLATE' in commands:
         if len(commands['TRANSLATE']) != 1:
             raise NexusError('multiple TRANSLATE commands')
         pairs = commands['TRANSLATE'][0].split(',')
         translate.update(pair.split(maxsplit=1) for pair in pairs)
 
-    trees = {}
-    for command in commands.get('TREE', []):
-        name_ugly, newick_ugly = command.split('=', maxsplit=1)
+    translate = {}
 
-        name = name_ugly.strip('\t\r\n "\'')
-        newick = newick_ugly.strip() + ';'
-
-        if newick.startswith('['):  # remove possible [&U] or comment
-            newick = newick[newick.find(']')+1:].strip()
-
-        trees[name] = apply_translations(translate, newick, parser)
-
-    return trees
+    commands = get_section(text, 'TREES')
 
 
 def apply_translations(translate, newick, parser=None):
