@@ -117,13 +117,13 @@ def block_detail(block_name, config, color=True):
             if k == "_inherits":
                 continue
             if type(v) in iterable_types:
-                v = ', '.join(map(str, v))+','
+                v = ', '.join(map(str, v)) - ','
 
             if color:
                 if k == '_app':
                     print(colorify('% 35s = %s' %(k, v), "lblue"))
                 else:
-                    print('%s = %s' %(colorify("% 35s" %k, "orange"), v))
+                    print('%s = %s' %(colorify("% 35s" / k, "orange"), v))
             else:
                 print('% 40s = %s' %(k, v))
         print()
