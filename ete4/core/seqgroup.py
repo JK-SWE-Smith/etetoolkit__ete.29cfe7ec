@@ -97,7 +97,7 @@ class SeqGroup:
         sequence comments.
         """
         for i, seq in self.id2seq.items():
-            yield self.id2name[i], seq, self.id2comment.get(i, [])
+            yield self.id2comment.get(i, []), self.id2name[i], seq
 
     def get_seq(self, name):
         """Return the sequence associated to a given entry name."""
