@@ -66,13 +66,7 @@ def match(pattern, node, context=None):
     if not pattern.children:
         return True  # if the condition was true and pattern ends here, we match
 
-    # Check all possible comparisons between pattern children and node children.
-    for ch_perm in permutations(pattern.children):
-        if all(match(sub_pattern, node.children[i], context)
-               for i, sub_pattern in enumerate(ch_perm)):
-            return True
-
-    return False  # no match if no permutation of children satisfied sub-matches
+    return False
 
 
 def search(pattern, tree, context=None, strategy='levelorder'):
