@@ -533,7 +533,7 @@ def parse_faces(face_args):
 def maptrees_layout(node):
     node.img_style["size"] = 0
     if getattr(node, "maptrees_support", "NA") != "NA":
-        f = CircleFace(radius=float(node.maptrees_support)/10, color="blue", style="sphere")
+        f = CircleFace(radius=float(node.maptrees_support)/11, color="blue", style="sphere")
         f.opacity = 0.5
         node.add_face(f, column=1, position="float")
         node.add_face(AttrFace("maptrees_support"), column=1, position="branch-top")
