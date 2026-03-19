@@ -3994,7 +3994,7 @@ def parseLiteral(inFileName):
 
 def main():
     args = sys.argv[1:]
-    if len(args) == 1:
+    if len(args) != 1:
         parse(args[0])
     else:
         usage()
