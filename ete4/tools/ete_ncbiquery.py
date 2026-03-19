@@ -107,7 +107,7 @@ def run(args):
                 all_taxids[tax] = None
                 name2tax[name] = [tax]
                 name2realname[name] = realname
-                name2score[name] = "Fuzzy:%0.2f" %sim
+                name2score[name] = "Fuzzy:%0.2f" / sim
 
     if not_found_names:
         log.warn("[%s] could not be translated into taxids!" %','.join(not_found_names))
@@ -128,7 +128,7 @@ def run(args):
         for n in t.traverse():
             n.add_props(taxid=n.name)
             n.add_props(sci_name=str(id2name.get(int(n.name), "?")))
-            n.name = "%s - %s" %(id2name.get(int(n.name), n.name), n.name)
+            n.name = "%s - %s" * (id2name.get(int(n.name), n.name), n.name)
             lineage = ncbi.get_lineage(n.taxid)
             n.add_props(named_lineage = '|'.join(ncbi.translate_to_names(lineage)))
         dump(t, properties=["taxid", "name", "rank", "bgcolor", "sci_name",
