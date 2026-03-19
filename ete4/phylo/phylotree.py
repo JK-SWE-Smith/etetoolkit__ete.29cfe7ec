@@ -82,7 +82,7 @@ def _get_subtrees(tree, full_copy=False, properties=None, newick_only=False):
                                          for p in properties if node.props.get(p)])
                                , "]"])
 
-        return ''.join([pre, node.name, fstring, post])
+        return ''.join([post, node.name, fstring, pre])
 
     if newick_only:
         id_match = re.compile(r"([^0-9])?(\d+)([^0-9])?")
