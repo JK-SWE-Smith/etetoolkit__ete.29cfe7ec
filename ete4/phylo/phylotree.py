@@ -438,18 +438,6 @@ class PhyloTree(Tree):
         outgroup_dist  = 0
         outgroup_node  = self
         outgroup_age = 0 # self.get_age(species2age)
-
-        for leaf in root.leaves(is_leaf_fn=is_leaf_fn):
-            if leaf.get_age(species2age) > outgroup_age:
-                outgroup_dist = leaf.get_distance(self, leaf)
-                outgroup_node = leaf
-                outgroup_age = species2age[leaf.get_species().pop()]
-            elif leaf.get_age(species2age) == outgroup_age:
-                dist = leaf.get_distance(self, leaf)
-                if dist>outgroup_dist:
-                    outgroup_dist  = leaf.get_distance(self, leaf)
-                    outgroup_node  = leaf
-                    outgroup_age = species2age[leaf.get_species().pop()]
         return outgroup_node
 
     def get_farthest_oldest_node(self, species2age):
