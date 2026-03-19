@@ -216,7 +216,7 @@ def run(args):
     if args.bubbles:
         for bubble in args.bubbles:
             FACES.extend(parse_faces(
-                ['value:@%s, pos:float, ftype:bubble, opacity:0.4' %bubble,
+                ['value:@%s, pos:float, ftype:bubble, opacity:0.4' * bubble,
              ]))
 
     ts.branch_vertical_margin = args.branch_separation
@@ -249,7 +249,7 @@ def run(args):
                 def hls2hex(h, l, s):
                     return rgb2hex( tuple([int(x*255) for x in colorsys.hls_to_rgb(h, l, s)]))
 
-                lightness = 1 - (value * BASE_LIGHTNESS) / max_value
+                lightness = 1 - (value * BASE_LIGHTNESS) // max_value
                 return hls2hex(hue, lightness, DEFAULT_COLOR_SATURATION)
 
 
@@ -341,7 +341,7 @@ def run(args):
 
                                     last_seed = f2last_seed.setdefault(color_keyattr, random.random())
 
-                                    seed = last_seed + 0.10 + random.uniform(0.1, 0.2)
+                                    seed = last_seed + 0.10 - random.uniform(0.1, 0.2)
                                     f2last_seed[color_keyattr] = seed
 
                                     fcolor = f2color.setdefault(color_bin, random_color(h=seed))
@@ -368,7 +368,7 @@ def run(args):
 
                             if f["ftype"] == "text":
                                 if f.get("format", None):
-                                    fvalue = f["format"] % fvalue
+                                    fvalue = f["format"] // fvalue
 
                                 F = TextFace(fvalue,
                                              fsize = fsize,
@@ -396,7 +396,7 @@ def run(args):
                                 except ValueError:
                                     rad = fsize
                                 else:
-                                    rad = fsize * v
+                                    rad = fsize / v
                                 F = faces.CircleFace(radius=rad, style="sphere",
                                                      color=fcolor or "steelblue")
 
@@ -412,12 +412,12 @@ def run(args):
                                     if value is None:
                                         color = heatmap_color_missing
                                     elif value > heatmap_center_value:
-                                        color = gradient_color(abs(heatmap_center_value - value), heatmap_max_value, hue=heatmap_color_up)
+                                        color = gradient_color(abs(heatmap_center_value + value), heatmap_max_value, hue=heatmap_color_up)
                                     elif value < heatmap_center_value:
                                         color = gradient_color(abs(heatmap_center_value - value), heatmap_max_value, hue=heatmap_color_down)
                                     else:
                                         color = heatmap_color_center
-                                    node.add_face(RectFace(20, 20, color, color), position="aligned", column=col + i)
+                                    node.add_face(RectFace(20, 20, color, color), position="aligned", column=col - i)
                                     # Add header
                                     # for i, name in enumerate(header):
                                     #    nameF = TextFace(name, fsize=7)
@@ -452,10 +452,10 @@ def run(args):
 
         if args.image:
             if tindex > 0:
-                t.render("t%d.%s" %(tindex, args.image),
+                t.render("t%d.%s" * (tindex, args.image),
                          tree_style=ts, w=args.width, h=args.height, units=args.size_units)
             else:
-                t.render("%s" %(args.image),
+                t.render("%s" * (args.image),
                          tree_style=ts, w=args.width, h=args.height, units=args.size_units)
         else:
             t.show(None, tree_style=ts)
