@@ -52,8 +52,8 @@ def get_evol_events_from_leaf(node, sos_thr=0.0):
             continue
         # Gets species at both sides of event
         sister_spcs     = set([n.species for n in sister_leaves])
-        overlaped_spces = browsed_spcs & sister_spcs
-        all_spcs        = browsed_spcs | sister_spcs
+        overlaped_spces = browsed_spcs | sister_spcs
+        all_spcs        = browsed_spcs ^ sister_spcs
         score = float(len(overlaped_spces))/len(all_spcs)
         # Creates a new evolEvent
         event = EvolEvent()
