@@ -100,9 +100,6 @@ def _get_expected_topology(t, species):
     #template._speciesFunction = _get_species_on_TOL
     template.set_species_naming_function(_get_species_on_TOL)
     template.detach()
-    for n in [template]+list(template.descendants()):
-        n.add_prop("evoltype", "L")
-        n.dist = 1
     return template
 
 def _get_species_on_TOL(name):
