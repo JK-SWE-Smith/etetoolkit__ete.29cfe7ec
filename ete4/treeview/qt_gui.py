@@ -646,6 +646,20 @@ class _PropertiesDialog(QWidget):
         return
 
 class _TreeView(QGraphicsView):
+
+    def mouseMoveEvent(self,e):
+        curr_pos = self.mapToScene(e.pos())
+        if self.selector.isActive():
+            x = min(self.selector.startPoint.x(),curr_pos.x())
+            y = min(self.selector.startPoint.y(),curr_pos.y())
+            w = max(self.selector.startPoint.x(),curr_pos.x()) - x
+            h = max(self.selector.startPoint.y(),curr_pos.y()) - y
+            self.selector.setRect(x,y,w,h)
+        QGraphicsView.mouseMoveEvent(self, e)
+
+    def hide_focus(self):
+        return
+        #self.focus_highlight.setVisible(False)
     def __init__(self,*args):
         QGraphicsView.__init__(self,*args)
         self.buffer_node = None
@@ -666,54 +680,6 @@ class _TreeView(QGraphicsView):
         #self.scene().setItemIndexMethod(QGraphicsScene.ItemIndexMethod.NoIndex)
         #self.scene().setBspTreeDepth(24)
 
-    def init_values(self):
-        master_item = self.scene().master_item
-        self.n2hl = {}
-        self.focus_highlight = QGraphicsRectItem(master_item)
-        #self.buffer_node = None
-        self.focus_node = None
-        self.selector = _SelectorItem(master_item)
-
-    def resizeEvent(self, e):
-        QGraphicsView.resizeEvent(self, e)
-
-    def safe_scale(self, xfactor, yfactor):
-        self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
-        xscale = self.transform().m11()
-        yscale = self.transform().m22()
-        srect = self.sceneRect()
-
-        if ((xfactor > 1 and xscale > 200000) or
-            (yfactor > 1 and yscale > 200000)):
-            QMessageBox.information(self, "!",
-                                    "I will take the microscope!")
-            return
-
-        # Do not allow to reduce scale to a value producing height or with smaller than 20 pixels
-        # No restrictions to zoom in
-        if yfactor < 1 and srect.width() * yscale < 20:
-            pass
-        elif xfactor < 1 and srect.width() * xscale < 20:
-            pass
-        else:
-            self.scale(xfactor, yfactor)
-
-    def highlight_node(self, n, fullRegion=False, fg="red", bg="gray", permanent=False):
-        self.unhighlight_node(n)
-        item = self.scene().n2i[n]
-        hl = QGraphicsRectItem(item.content)
-        if fullRegion:
-            hl.setRect(item.fullRegion)
-        else:
-            hl.setRect(item.nodeRegion)
-        hl.setPen(QColor(fg))
-        hl.setBrush(QColor(bg))
-        hl.setOpacity(0.2)
-        # save info in Scene
-        self.n2hl[n] = hl
-        if permanent:
-            item.highlighted = True
-
     def unhighlight_node(self, n, reset=False):
         if n in self.n2hl:
             item = self.scene().n2i[n]
@@ -726,56 +692,6 @@ class _TreeView(QGraphicsView):
                 item.highlighted = False
             else:
                 pass
-
-    def wheelEvent(self,e):
-        delta = float(e.angleDelta().y())
-
-        factor =  (-delta / 360.0)
-
-        if abs(factor) >= 1:
-            factor = 0.0
-
-        # Ctrl+Shift -> Zoom in X
-        if  (e.modifiers() & Qt.KeyboardModifier.ControlModifier) and (e.modifiers() & Qt.KeyboardModifier.ShiftModifier):
-            self.safe_scale(1+factor, 1)
-
-        # Ctrl+Alt -> Zomm in Y
-        elif  (e.modifiers() & Qt.KeyboardModifier.ControlModifier) and (e.modifiers() & Qt.KeyboardModifier.AltModifier):
-            self.safe_scale(1,1+factor)
-
-        # Ctrl -> Zoom X,Y
-        elif e.modifiers() & Qt.KeyboardModifier.ControlModifier:
-            self.safe_scale(1-factor, 1-factor)
-
-        # Shift -> Horizontal scroll
-        elif e.modifiers() &  Qt.KeyboardModifier.ShiftModifier:
-            if delta > 0:
-                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()-20 )
-            else:
-                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()+20 )
-        # No modifiers ->  Vertival scroll
-        else:
-            if delta > 0:
-                self.verticalScrollBar().setValue(self.verticalScrollBar().value()-20 )
-            else:
-                self.verticalScrollBar().setValue(self.verticalScrollBar().value()+20 )
-
-    def set_focus(self, node):
-        i = self.scene().n2i[node]
-        self.focus_highlight.setPen(QColor("red"))
-        self.focus_highlight.setBrush(QColor("SteelBlue"))
-        self.focus_highlight.setOpacity(0.2)
-        self.focus_highlight.setParentItem(i.content)
-        self.focus_highlight.setRect(i.fullRegion)
-        self.focus_highlight.setVisible(True)
-        self.prop_table.update_properties(node)
-        #self.focus_highlight.setRect(i.nodeRegion)
-        self.focus_node = node
-        self.update()
-
-    def hide_focus(self):
-        return
-        #self.focus_highlight.setVisible(False)
 
     def keyPressEvent(self,e):
         key = e.key()
@@ -834,6 +750,109 @@ class _TreeView(QGraphicsView):
                                     permanent=True)
         QGraphicsView.keyPressEvent(self,e)
 
+    def resizeEvent(self, e):
+        QGraphicsView.resizeEvent(self, e)
+
+    def safe_scale(self, xfactor, yfactor):
+        self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
+        xscale = self.transform().m11()
+        yscale = self.transform().m22()
+        srect = self.sceneRect()
+
+        if ((xfactor > 1 and xscale > 200000) or
+            (yfactor > 1 and yscale > 200000)):
+            QMessageBox.information(self, "!",
+                                    "I will take the microscope!")
+            return
+
+        # Do not allow to reduce scale to a value producing height or with smaller than 20 pixels
+        # No restrictions to zoom in
+        if yfactor < 1 and srect.width() * yscale < 20:
+            pass
+        elif xfactor < 1 and srect.width() * xscale < 20:
+            pass
+        else:
+            self.scale(xfactor, yfactor)
+
+    def highlight_node(self, n, fullRegion=False, fg="red", bg="gray", permanent=False):
+        self.unhighlight_node(n)
+        item = self.scene().n2i[n]
+        hl = QGraphicsRectItem(item.content)
+        if fullRegion:
+            hl.setRect(item.fullRegion)
+        else:
+            hl.setRect(item.nodeRegion)
+        hl.setPen(QColor(fg))
+        hl.setBrush(QColor(bg))
+        hl.setOpacity(0.2)
+        # save info in Scene
+        self.n2hl[n] = hl
+        if permanent:
+            item.highlighted = True
+
+    def init_values(self):
+        master_item = self.scene().master_item
+        self.n2hl = {}
+        self.focus_highlight = QGraphicsRectItem(master_item)
+        #self.buffer_node = None
+        self.focus_node = None
+        self.selector = _SelectorItem(master_item)
+
+    def set_focus(self, node):
+        i = self.scene().n2i[node]
+        self.focus_highlight.setPen(QColor("red"))
+        self.focus_highlight.setBrush(QColor("SteelBlue"))
+        self.focus_highlight.setOpacity(0.2)
+        self.focus_highlight.setParentItem(i.content)
+        self.focus_highlight.setRect(i.fullRegion)
+        self.focus_highlight.setVisible(True)
+        self.prop_table.update_properties(node)
+        #self.focus_highlight.setRect(i.nodeRegion)
+        self.focus_node = node
+        self.update()
+
+    def mousePressEvent(self,e):
+        pos = self.mapToScene(e.pos())
+        x, y = pos.x(), pos.y()
+        self.selector.setRect(x, y, 0,0)
+        self.selector.startPoint = QPointF(x, y)
+        self.selector.setActive(True)
+        self.selector.setVisible(True)
+        QGraphicsView.mousePressEvent(self,e)
+
+    def wheelEvent(self,e):
+        delta = float(e.angleDelta().y())
+
+        factor =  (-delta / 360.0)
+
+        if abs(factor) >= 1:
+            factor = 0.0
+
+        # Ctrl+Shift -> Zoom in X
+        if  (e.modifiers() & Qt.KeyboardModifier.ControlModifier) and (e.modifiers() & Qt.KeyboardModifier.ShiftModifier):
+            self.safe_scale(1+factor, 1)
+
+        # Ctrl+Alt -> Zomm in Y
+        elif  (e.modifiers() & Qt.KeyboardModifier.ControlModifier) and (e.modifiers() & Qt.KeyboardModifier.AltModifier):
+            self.safe_scale(1,1+factor)
+
+        # Ctrl -> Zoom X,Y
+        elif e.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            self.safe_scale(1-factor, 1-factor)
+
+        # Shift -> Horizontal scroll
+        elif e.modifiers() &  Qt.KeyboardModifier.ShiftModifier:
+            if delta > 0:
+                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()-20 )
+            else:
+                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()+20 )
+        # No modifiers ->  Vertival scroll
+        else:
+            if delta > 0:
+                self.verticalScrollBar().setValue(self.verticalScrollBar().value()-20 )
+            else:
+                self.verticalScrollBar().setValue(self.verticalScrollBar().value()+20 )
+
     def mouseReleaseEvent(self, e):
         self.scene().view.hide_focus()
         curr_pos = self.mapToScene(e.pos())
@@ -846,25 +865,6 @@ class _TreeView(QGraphicsView):
                 self.selector.setVisible(False)
             self.selector.setActive(False)
         QGraphicsView.mouseReleaseEvent(self,e)
-
-    def mousePressEvent(self,e):
-        pos = self.mapToScene(e.pos())
-        x, y = pos.x(), pos.y()
-        self.selector.setRect(x, y, 0,0)
-        self.selector.startPoint = QPointF(x, y)
-        self.selector.setActive(True)
-        self.selector.setVisible(True)
-        QGraphicsView.mousePressEvent(self,e)
-
-    def mouseMoveEvent(self,e):
-        curr_pos = self.mapToScene(e.pos())
-        if self.selector.isActive():
-            x = min(self.selector.startPoint.x(),curr_pos.x())
-            y = min(self.selector.startPoint.y(),curr_pos.y())
-            w = max(self.selector.startPoint.x(),curr_pos.x()) - x
-            h = max(self.selector.startPoint.y(),curr_pos.y()) - y
-            self.selector.setRect(x,y,w,h)
-        QGraphicsView.mouseMoveEvent(self, e)
 
 
 class _BasicNodeActions:
