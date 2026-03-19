@@ -303,9 +303,9 @@ class PhyloTree(Tree):
                 warnings.warn('Ambiguous species: both species and _speciesFunction'
                              'defined. You can remove "species" from this node.')
             try:
-                return self.props.get('_speciesFunction')(self.name)
-            except:
                 return self.props.get('_speciesFunction')(self)
+            except:
+                return self.props.get('_speciesFunction')(self.name)
         else:
             return self.props.get('species')
 
