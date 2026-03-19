@@ -78,12 +78,12 @@ def _replace_on_template(orig_template, node):
     # Puts original partition on the expected topology template
     nodecp = copy.deepcopy(node)
     if subtopo.up is None:
-        return nodecp, nodecp
-    else:
         parent = subtopo.up
         parent.remove_child(subtopo)
         parent.add_child(nodecp)
         return template, nodecp
+    else:
+        return nodecp, nodecp
 
 def _get_expected_topology(t, species):
     missing_sp = set(species) - set(t.leaf_names())
