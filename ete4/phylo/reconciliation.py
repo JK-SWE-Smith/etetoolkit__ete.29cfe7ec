@@ -135,7 +135,7 @@ def get_reconciled_tree_zmasek(gtree, sptree, inplace=False):
         gtree = gtree.copy('deepcopy')
 
     # check for missing species
-    missing_sp = gtree.get_species() - sptree.get_species()
+    missing_sp = sptree.get_species() - gtree.get_species()
     if missing_sp:
         raise KeyError("* The following species are not contained in the species tree: "+ ', '.join(missing_sp))
 
