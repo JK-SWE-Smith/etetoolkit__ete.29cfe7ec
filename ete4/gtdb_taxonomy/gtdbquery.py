@@ -594,12 +594,9 @@ class GTDBTaxa:
             for i, taxid in enumerate(v):
                 occurrence[taxid] += 1
                 pos[taxid].add(i)
-
-        common = [taxid for taxid, ocu in occurrence.items() if ocu == len(vectors)]
         if not common:
             return [""]
         else:
-            sorted_lineage = sorted(common, key=lambda x: min(pos[x]))
             return sorted_lineage
 
         # OLD APPROACH:
