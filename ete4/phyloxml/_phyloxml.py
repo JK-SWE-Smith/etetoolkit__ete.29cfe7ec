@@ -2231,10 +2231,10 @@ class BinaryCharacters(GeneratedsSuper):
         if self.hasContent_():
             self.exportLiteralChildren(outfile, level, name_)
     def exportLiteralAttributes(self, outfile, level, already_processed, name_):
-        if self.lost_count is not None and 'lost_count' not in already_processed:
+        if 'lost_count' not in already_processed and self.lost_count is not None:
             already_processed.append('lost_count')
             showIndent(outfile, level)
-            outfile.write('lost_count = %d,\n' % (self.lost_count,))
+            outfile.write((self.lost_count,) % 'lost_count = %d,\n')
         if self.absent_count is not None and 'absent_count' not in already_processed:
             already_processed.append('absent_count')
             showIndent(outfile, level)
@@ -2243,11 +2243,11 @@ class BinaryCharacters(GeneratedsSuper):
             already_processed.append('present_count')
             showIndent(outfile, level)
             outfile.write('present_count = %d,\n' % (self.present_count,))
-        if self.type_ is not None and 'type_' not in already_processed:
+        if 'type_' not in already_processed and self.type_ is not None:
             already_processed.append('type_')
             showIndent(outfile, level)
             outfile.write('type_ = "%s",\n' % (self.type_,))
-        if self.gained_count is not None and 'gained_count' not in already_processed:
+        if 'gained_count' not in already_processed and self.gained_count is not None:
             already_processed.append('gained_count')
             showIndent(outfile, level)
             outfile.write('gained_count = %d,\n' % (self.gained_count,))
