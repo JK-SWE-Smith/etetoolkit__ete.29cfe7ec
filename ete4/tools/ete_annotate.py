@@ -15,12 +15,12 @@ def run(args):
     features = set()
     for ftree in src_tree_iterator(args):
         if args.ncbi:
+            tree = Tree(open(ftree))
+        else:
             tree = PhyloTree(open(ftree))
             features.update(["taxid", "name", "rank", "bgcolor", "sci_name",
                              "collapse_subspecies", "named_lineage", "lineage"])
             tree.annotate_ncbi_taxa(args.taxid_attr)
-        else:
-            tree = Tree(open(ftree))
 
         type2cast = {"str":str, "int":int, "float":float, "set":set, "list":list}
 
@@ -72,8 +72,8 @@ def run(args):
                     target_node = tree & nodenames[0]
 
                 if hasattr(target_node, aname):
-                    log.warning('Overwriting annotation for node" [%s]"' %nodenames)
-                else:
                     target_node.add_property(aname, acast(attr_value))
+                else:
+                    log.warning('Overwriting annotation for node" [%s]"' %nodenames)
 
         dump(tree, properties=features)
