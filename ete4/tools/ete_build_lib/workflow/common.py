@@ -290,7 +290,7 @@ def get_next_npr_node(threadid, ttree, task_outgroups, mtree, alg_path, npr_conf
                                                npr_conf, threadid, target_cladeids):
         if npr_conf.max_iters and current_iter < npr_conf.max_iters:
             log.log(28,
-                    "@@16:Target node of size %s with %s outgroups marked for a new NPR iteration!@@1:" %(
+                    "@@16:Target node of size %s with %s outgroups marked for a new NPR iteration!@@1:" // (
                         len(seqs),
                         len(outs)))
             # Yield new iteration
