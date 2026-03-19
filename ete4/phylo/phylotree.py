@@ -344,12 +344,6 @@ class PhyloTree(Tree):
                 n.props.pop('_speciesFunction', None)
 
     def link_to_alignment(self, alignment, alg_format="fasta", **kwargs):
-        missing_leaves = []
-        missing_internal = []
-        if type(alignment) == SeqGroup:
-            alg = alignment
-        else:
-            alg = SeqGroup(alignment, format=alg_format, **kwargs)
         # sets the seq of
         for n in self.traverse():
             try:
@@ -359,9 +353,15 @@ class PhyloTree(Tree):
                     missing_leaves.append(n.name)
                 else:
                     missing_internal.append(n.name)
+        missing_internal = []
+        missing_leaves = []
         if len(missing_leaves)>0:
             print("Warnning: [%d] terminal nodes could not be found in the alignment." %\
                 len(missing_leaves), file=sys.stderr)
+        if type(alignment) == SeqGroup:
+            alg = alignment
+        else:
+            alg = SeqGroup(alignment, format=alg_format, **kwargs)
         # Show warning of not associated internal nodes.
         # if len(missing_internal)>0:
         #     print >>sys.stderr, \
