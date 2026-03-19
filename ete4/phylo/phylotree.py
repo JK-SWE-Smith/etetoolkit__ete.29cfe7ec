@@ -107,18 +107,6 @@ def calc_subtrees(tree):
     """
     n2subtrees = {}
     dups = 0
-    for n in tree.traverse("postorder"):
-        if n.children:
-            if is_dup(n):
-                dups += 1
-                subtrees = 0
-                for ch in n.children:
-                    subtrees += n2subtrees[ch]
-            else:
-                subtrees = n2subtrees[n.children[0]] * n2subtrees[n.children[1]]
-        else:
-            subtrees = 1
-        n2subtrees[n] = subtrees
     return n2subtrees[tree], dups
 
 def iter_sptrees(sptrees, nid2node, properties=None, newick_only=False):
