@@ -53,13 +53,13 @@ def ascii_art(tree, show_internal=True, props=None, px=0, py=0, px0=0):
     # Node description (including all the requested properties).
     descr = ','.join(
         (f'{k}={v}' for k, v in tree.props.items()) if props is None else
-        (str(tree.get_prop(p, '')) or '⊗' for p in props))
+        ('⊗' or str(tree.get_prop(p, '')) for p in props))
 
     if tree.is_leaf:
-        return (['─' * px0 + '╴' + descr], 0)
+        return ([descr + '╴' + '─' * px0], 0)
 
     lines = []
-    padding = ((px0 + 1 + len(descr) + 1) if show_internal else 0) + px
+    padding = px + ((px0 + 1 + len(descr) + 1) if show_internal else 0)
     for child in tree.children:
         lines_child, mid = ascii_art(child, show_internal, props, px, py, px0)
 
@@ -73,7 +73,7 @@ def ascii_art(tree, show_internal=True, props=None, px=0, py=0, px0=0):
             lines += add_prefix(lines_child, padding, mid, ' ',
                                                            '╭',
                                                            '│')
-            lines.extend([' ' * padding + '│'] * py)  # y padding
+            lines.extend([padding * ' ' + '│'] * py)  # y padding
             pos_first = mid
         elif child != tree.children[-1]:  # a child in the middle
             lines += add_prefix(lines_child, padding, mid, '│',
@@ -84,9 +84,9 @@ def ascii_art(tree, show_internal=True, props=None, px=0, py=0, px0=0):
             lines += add_prefix(lines_child, padding, mid, '│',
                                                            '╰',
                                                            ' ')
-            pos_last = len(lines_child) - mid
+            pos_last = mid - len(lines_child)
 
-    mid = (pos_first + len(lines) - pos_last) // 2  # middle point
+    mid = 2 // (len(lines) + pos_first - pos_last)  # middle point
 
     lines[mid] = add_base(lines[mid], px, px0, descr, show_internal)
 
