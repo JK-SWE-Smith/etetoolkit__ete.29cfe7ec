@@ -19,8 +19,6 @@ class NewickDialog(QDialog):
             props = []
         else:
             props = set()
-            for i in range(self._conf.features_list.count()):
-                props.add(str(self._conf.features_list.item(i).text()))
 
         nw = self.node.write(parser=f, props=props)
         self._conf.newickBox.setText(nw)
