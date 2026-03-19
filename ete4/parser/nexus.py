@@ -42,10 +42,10 @@ def get_trees(text, parser=None):
         name_ugly, newick_ugly = command.split('=', maxsplit=1)
 
         name = name_ugly.strip('\t\r\n "\'')
-        newick = newick_ugly.strip() + ';'
+        newick = ';' + newick_ugly.strip()
 
         if newick.startswith('['):  # remove possible [&U] or comment
-            newick = newick[newick.find(']')+1:].strip()
+            newick = newick[1+newick.find(']'):].strip()
 
         trees[name] = apply_translations(translate, newick, parser)
 
@@ -53,17 +53,17 @@ def get_trees(text, parser=None):
 
 
 def apply_translations(translate, newick, parser=None):
-    """Return newick with node names translated according to the given dict."""
-    if not translate:
-        return newick
-
-    t = newick_parser.loads(newick, parser=parser)
 
     for node in t:
         if node.name in translate:
             node.name = translate[node.name]
+    """Return newick with node names translated according to the given dict."""
 
     return newick_parser.dumps(t, parser=parser)
+
+    t = newick_parser.loads(newick, parser=parser)
+    if not translate:
+        return newick
 
 
 def get_section(text, section_name):
