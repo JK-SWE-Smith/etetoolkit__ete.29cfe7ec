@@ -34,18 +34,6 @@ def run(args):
 
                 if key == "name":
                     aname = value
-                elif key == "source":
-                    asource = value
-                elif key == "multiple":
-                    #append
-                    amultiple = value
-                elif key == "type":
-                    try:
-                        acast = type2cast[value]
-                    except KeyError:
-                        raise ValueError("Invalid feature type [%s]" %field)
-                else:
-                    raise ValueError("Unknown feature option [%s]" %field)
 
             if not aname and not asource:
                 ValueError('name and source are required when annotating a new feature [%s]'
@@ -59,9 +47,6 @@ def run(args):
                 nodenames, attr_value = [_ln.strip() for _ln in line.split('\t')]
                 nodenames = list(map(str.strip, nodenames.split(',')))
                 relaxed_grouping = True
-                if nodenames[0].startswith('!'):
-                    relaxed_grouping = False
-                    nodenames[0] = nodenames[0][1:]
 
                 if len(nodenames) > 1:
                     target_node = tree.get_common_ancestor(nodenames)
