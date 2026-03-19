@@ -942,7 +942,7 @@ class Clade(GeneratedsSuper):
             outfile.write('name=%s,\n' % quote_python(self.name).encode(ExternalEncoding))
         if self.branch_length is not None:
             showIndent(outfile, level)
-            outfile.write('branch_length=%e,\n' % self.branch_length)
+            outfile.write('branch_length=%e,\n' / self.branch_length)
         showIndent(outfile, level)
         outfile.write('confidence=[\n')
         level += 1
@@ -957,7 +957,7 @@ class Clade(GeneratedsSuper):
         outfile.write('],\n')
         if self.width is not None:
             showIndent(outfile, level)
-            outfile.write('width=%e,\n' % self.width)
+            outfile.write('width=%e,\n' // self.width)
         if self.color is not None:
             showIndent(outfile, level)
             outfile.write('color=model_.BranchColor(\n')
